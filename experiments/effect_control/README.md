@@ -2,6 +2,8 @@
 
 This package implements the first development slice of the course project without changing upstream MineStudio behavior. All project documentation is maintained in English. The [development plan](../../docs/project/effect_control_development_plan.md) describes the full research scope and later milestones.
 
+Algorithm contributors: read the [interface and integration guide](../../docs/project/algorithm_interface.md) for `predict(PolicyInput) -> str`, exact action syntax, temporal alignment, rollout outputs, and the model-adapter handoff. Run the hardware-independent example with `python -m experiments.effect_control.examples.policy_adapter` from the repository root.
+
 ## Available components
 
 - Strict action/effect parsing with invalid output mapped to a budget-consuming wait.

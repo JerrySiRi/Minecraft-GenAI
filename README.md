@@ -5,6 +5,16 @@
  * @FilePath: /MineStudio/README.md
 -->
 
+## Effect Conditioned Control Project
+
+This repository hosts the team's visual-control experiment on top of MineStudio. Algorithm contributors should start with the **[Algorithm Interface and Integration Guide](docs/project/algorithm_interface.md)** and the runnable [policy adapter example](experiments/effect_control/examples/policy_adapter.py).
+
+- [Experiment setup and commands](experiments/effect_control/README.md)
+- [Development plan and research conditions](docs/project/effect_control_development_plan.md)
+- [Startup stability and task feasibility results](docs/project/startup_stability_and_task_validation.md)
+
+The implementation lives in `experiments/effect_control/`. Three development tasks have passed fixed-script feasibility checks; model training and research performance evaluation remain separate work. Engine assets, model weights, and local run artifacts are downloaded or generated separately. The original MineStudio documentation and MIT license are retained below.
+
 <div align="center">
 <img src="./docs/source/_static/banner.png" width="60%" alt="MineStudio" />
 </div>
