@@ -2,6 +2,8 @@
 
 Date: November 14, 2026. This report describes development checks, not research results. The fixed arenas are integration fixtures; the final task distribution and human completion trials remain acceptance gates in the [development plan](effect_control_development_plan.md).
 
+Follow-up: [Startup Stability and Task Feasibility](startup_stability_and_task_validation.md) records the subsequent crash investigation, supervised launcher, and real-game task replays. The observations below describe the earlier implementation state.
+
 ## Installed environment
 
 | Component | Observed value |

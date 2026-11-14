@@ -52,6 +52,8 @@ def make_env(task: TaskSpec, seed: int):
     import sys
     if sys.platform != "linux":
         raise RuntimeError("Run the Minecraft backend in the dedicated Linux environment")
+    from .runtime import prepare_runtime
+    runtime = prepare_runtime()
     from minestudio.simulator import MinecraftSim
     from minestudio.simulator.callbacks import MinecraftCallback
     from minestudio.utils import get_mine_studio_dir
@@ -123,5 +125,7 @@ def make_env(task: TaskSpec, seed: int):
             info["effect_control_voxel_bounds"] = list(VOXEL_BOUNDS)
             return obs, reward, terminated, truncated, info
 
-    return MinecraftSim(action_type="env", obs_size=(448, 252), seed=seed,
-                        callbacks=[ProjectCallback()])
+    env = MinecraftSim(action_type="env", obs_size=(448, 252), seed=seed,
+                       callbacks=[ProjectCallback()])
+    env.effect_control_runtime = runtime
+    return env

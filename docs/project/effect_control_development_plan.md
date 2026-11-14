@@ -19,6 +19,8 @@ The first delivery is a reproducible control loop: initialize a specified task a
 
 The checkout is a shallow clone containing all tracked files at the upstream revision. Engine assets, weights, and datasets are separate downloads. The initial implementation covers protocol contracts, strict action parsing, four-step execution, finite history, conservative evaluators, development arenas, a sequential recorder, and a Qwen inference adapter. The README and runtime report distinguish tested behavior from pending integration and research milestones.
 
+The subsequent stability slice adds isolated supervised attempts, durable native diagnostics, fixed feasibility recipes, and independent physical audits. All three development tasks were completed on seeds 42 and 43 through the shared executor; see the [live validation report](startup_stability_and_task_validation.md). This establishes scripted reachability and control calibration, while human demonstration trials and research performance gates remain open.
+
 The research constraints originate in the team's proposal and `Plan.tex`. Development defaults are not completed experiment settings or results. In particular, the fixed development arenas are for integration checks, not the final held-out task distribution.
 
 ## Research protocol
@@ -246,7 +248,7 @@ The final runner reads a frozen `(condition, task, seed, initialization)` manife
 
 Deaths, timeouts, and invalid-output-induced failures remain in the success denominator. Engine crashes/OOM are infrastructure faults, retained as attempts and retried with the same episode specification. The planned maximum is two retries, frozen before testing. Do not replace difficult seeds or silently drop unresolved episodes. Include retry cost and report planned/completed/missing counts if fewer than 120 effective episodes finish.
 
-The initial runner executes one attempt and refuses to overwrite an existing directory. Manifest scheduling, automatic retries, and resume aggregation are later work. Stream decisions before executing them so a crash retains the triggering output; save raw frames, transitions, telemetry, evaluator states, and final status.
+The single-attempt runner refuses to overwrite an existing directory. The development launcher now supervises up to three isolated attempts with separate startup/episode deadlines, persistent native diagnostics, and descendant cleanup. It retries only infrastructure failures and preserves every attempt; a completed game failure is never retried. Manifest scheduling and resume aggregation remain later work. Stream decisions before executing them so a crash retains the triggering output; save raw frames, transitions, telemetry, evaluator states, and final status. See the [startup and task validation report](startup_stability_and_task_validation.md) for live evidence and remaining limitations.
 
 | Metric | Reporting rule |
 | --- | --- |

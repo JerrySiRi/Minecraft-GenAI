@@ -10,9 +10,11 @@ This package implements the first development slice of the course project withou
 - Conservative collection and digging/backfilling evaluators.
 - Clearly labelled development arenas, lazy Minecraft integration, and a Qwen adapter.
 - One-episode recording of decisions, primitive transitions, raw frames, telemetry, and outcomes.
+- Bounded supervised attempts with startup/episode deadlines and persistent native diagnostics.
+- Fixed task-feasibility recipes and an independent audit of recorded physical state.
 - Read-only environment reporting and protocol tests that do not launch Minecraft.
 
-The fixed arenas are integration fixtures, not the final benchmark. Human task completion, robust provenance in broader scenes, dataset conversion, annotation, LoRA training, manifest scheduling/retries, metrics aggregation, and STEVE-1 replication remain later work.
+The fixed arenas are integration fixtures, not the final benchmark. Human task completion, robust provenance in broader scenes, dataset conversion, annotation, LoRA training, manifest scheduling/resume, metrics aggregation, and STEVE-1 replication remain later work.
 
 ## Protocol checks
 
@@ -61,7 +63,7 @@ python -m minestudio.simulator.entry -y
 Once dependencies and engine assets are available, run an integration episode with wait actions:
 
 ```bash
-python -m experiments.effect_control.run \
+python -m experiments.effect_control.launch \
   --task collect_dirt --seed 42 --steps 20 --policy wait \
   --output /opt/minestudio-runtime/runs/dirt-wait-001
 ```
@@ -71,16 +73,35 @@ Supported tasks are `collect_dirt`, `collect_oak_logs`, and `dig3_fill1`. Wait c
 For the frozen Qwen B0 model:
 
 ```bash
-python -m experiments.effect_control.run \
+python -m experiments.effect_control.launch \
   --task collect_dirt --seed 42 --steps 20 --policy qwen --condition B0 \
   --output /opt/minestudio-runtime/runs/dirt-b0-001
 ```
 
 B1/B2/M require a trained `--adapter`; B0 rejects one. The output directory must be new, so previous attempts cannot be overwritten. A completed game failure returns success=false; infrastructure errors use a separate status and success=null. An exit code of zero means the run completed, not that the task succeeded.
 
+The recommended `launch` entry point allows at most three attempts, with a 180-second startup deadline and a separate 1,800-second episode deadline. Override these explicitly for measured workloads. It never retries a completed task failure. Each attempt has its own simulator bookkeeping and temporary world directory, preventing a killed worker's reset locks from blocking the next attempt. A session lock prevents overlapping model/simulator workers on this local runtime. The lower-level `run` command performs one attempt without a parent watchdog.
+
+Minecraft starts with master/music volume zero. This avoids opening menu audio streams before the engine's mission thread mutes sound. Persistent `hs_err_pid*.log` files and Minecraft logs remain outside disposable instance directories. The [stability and task report](../../docs/project/startup_stability_and_task_validation.md) distinguishes the evidence, mitigation, and remaining uncertainty.
+
+## Task feasibility validation
+
+Fixed, inspectable recipes exercise the same native action vocabulary, parser, four-step executor, budget, and evaluator as the model. They make no commands or teleports after task step zero. They are labelled as scripted validation, not research baselines or human demonstrations.
+
+```bash
+python -m experiments.effect_control.launch --task dig3_fill1 --seed 42 \
+  --policy recipe --max-attempts 1 --output /opt/minestudio-runtime/runs/dig-recipe-new
+python -m experiments.effect_control.validation.audit \
+  /opt/minestudio-runtime/runs/dig-recipe-new/attempt-00/episode
+```
+
+`validation/recipes.py` contains the complete action lists. Recipe budgets are their list lengths times four, capped at 600 primitive steps; omit `--steps` for this policy. The audit checks initial and final target cells, the excavation phase, mining/pickup/placement counters, inventory gains, and absence of in-episode commands against the reported result. A failed recipe is retained as a completed task failure and requires inspection; it is not automatically corrected by telemetry.
+
 ## Output
 
 Each attempt contains `metadata.json`, raw `frames/`, `decisions.jsonl`, `executions.jsonl`, `transitions.jsonl`, `telemetry.jsonl`, `evaluator.jsonl`, and `result.json`. Metadata includes the checkout revision, dirty status, and a hash of experiment source files. Telemetry is evaluation-only and never included in Qwen prompts. Images are lossless PNGs; video export can be derived later.
+
+With `launch`, episode files live in `attempt-00/episode/` (and subsequent numbered attempts). Each attempt also preserves `worker.log`, engine `logs/`, `diagnostics/`, and `attempt.json`. The root `summary.json` records all attempts and the selected completed result; infrastructure failures have `task_success=null`.
 
 The current collection evaluator assumes sanitized development scenes, no drop/craft actions, and valid mined/pickup/use counters. It subtracts possible placement recycling conservatively. Digging evaluation requires known initial solid cells, observed full excavation, and correct final geometry; absent voxel data is not treated as air.
 

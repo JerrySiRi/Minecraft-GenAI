@@ -86,6 +86,7 @@ def run_episode(env, policy, task, *, condition="B0", seed=0, max_steps=MAX_STEP
     recorder = EpisodeRecorder(output, frame_writer)
     config = {"task": asdict(task), "condition": condition, "seed": seed,
               "max_steps": max_steps, "protocol": PROTOCOL_VERSION,
+              "runtime": getattr(env, "effect_control_runtime", {}),
               "policy": getattr(policy, "metadata", {"class": type(policy).__name__})}
     canonical = json.dumps(config, sort_keys=True)
     recorder.write_json("metadata.json", {
@@ -172,6 +173,7 @@ def run_episode(env, policy, task, *, condition="B0", seed=0, max_steps=MAX_STEP
         "status": status, "success": evaluator.result.success if evaluator and status == "completed" else None,
         "stop_reason": reason, "error": error, "task_id": task.task_id,
         "condition": condition, "seed": seed, "steps": steps, "decisions": decisions,
+        "policy": config["policy"],
         "invalid_outputs": invalid, "latencies_seconds": latencies,
         "elapsed_seconds": time.perf_counter() - started,
         "metrics": evaluator.result.metrics if evaluator else {},

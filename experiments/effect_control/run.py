@@ -34,6 +34,12 @@ def main():
     if args.policy == "qwen" and ((args.condition == "B0" and args.adapter) or
                                  (args.condition != "B0" and not args.adapter)):
         parser.error("B0 must be frozen; B1/B2/M require a trained adapter")
+    from .runtime import exclusive_runtime
+    with exclusive_runtime():
+        return execute(args)
+
+
+def execute(args):
     if args.policy == "qwen":
         from .policies.qwen_policy import QwenPolicy
         policy = QwenPolicy(args.model, adapter=args.adapter)
