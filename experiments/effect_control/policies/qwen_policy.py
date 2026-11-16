@@ -32,25 +32,32 @@ def prompt_for(value: PolicyInput) -> str:
 
 class QwenPolicy:
     def __init__(self, model_path="Qwen/Qwen2.5-VL-3B-Instruct", *, adapter=None,
-                 device="cuda", max_new_tokens=128, local_files_only=False):
+                 device="cuda", max_new_tokens=128, local_files_only=False, dtype=None):
         import torch
         from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
         self.max_new_tokens = max_new_tokens
         self.processor = AutoProcessor.from_pretrained(model_path, local_files_only=local_files_only,
                                                       min_pixels=448 * 252, max_pixels=448 * 252)
         self.model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
-            model_path, torch_dtype=torch.float16 if device == "cuda" else torch.float32,
+            model_path, torch_dtype=dtype or (torch.float16 if device == "cuda" else torch.float32),
             device_map=device, attn_implementation="sdpa", local_files_only=local_files_only,
         )
         if adapter:
             from peft import PeftModel
             self.model = PeftModel.from_pretrained(self.model, adapter)
         self.model.eval()
+        self.model.requires_grad_(False)
         self.metadata = {"model": model_path, "adapter": adapter, "device": device,
                          "max_new_tokens": max_new_tokens,
                          "dtype": str(next(self.model.parameters()).dtype),
                          "attention": "sdpa", "do_sample": False,
                          "revision": getattr(self.model.config, "_commit_hash", None)}
+        from pathlib import Path
+        import json
+        provenance = Path(model_path) / "provenance.json"
+        if provenance.is_file():
+            saved = json.loads(provenance.read_text())
+            self.metadata.update(repo=saved["repo"], revision=saved["revision"])
 
     def predict(self, value: PolicyInput) -> str:
         import torch

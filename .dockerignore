@@ -1,0 +1,14 @@
+.git
+.venv
+__pycache__
+**/__pycache__
+**/*.pyc
+**/*.egg-info
+output
+outputs
+logs
+temp
+cn_docs
+*.tar
+*.tar.gz
+docker/quickstart/data

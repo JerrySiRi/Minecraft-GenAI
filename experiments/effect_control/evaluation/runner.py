@@ -16,6 +16,7 @@ from ..env_factory import read_telemetry
 from ..executor import ActionExecutor
 from ..history import HistoryBuffer
 from ..tasks.evaluators import make_evaluator
+from .episode_guard import EpisodeGuard
 
 
 def json_value(value):
@@ -87,7 +88,8 @@ def run_episode(env, policy, task, *, condition="B0", seed=0, max_steps=MAX_STEP
     config = {"task": asdict(task), "condition": condition, "seed": seed,
               "max_steps": max_steps, "protocol": PROTOCOL_VERSION,
               "runtime": getattr(env, "effect_control_runtime", {}),
-              "policy": getattr(policy, "metadata", {"class": type(policy).__name__})}
+              "policy": getattr(policy, "metadata", {"class": type(policy).__name__}),
+              "episode_guard": "v1: death, unexpected relocation, development-arena exit"}
     canonical = json.dumps(config, sort_keys=True)
     recorder.write_json("metadata.json", {
         **config, "config_sha256": hashlib.sha256(canonical.encode()).hexdigest(),
@@ -106,6 +108,7 @@ def run_episode(env, policy, task, *, condition="B0", seed=0, max_steps=MAX_STEP
         obs, info = env.reset()
         baseline = read_telemetry(info, require_blocks=bool(task.target_column))
         evaluator = make_evaluator(task, baseline)
+        episode_guard = EpisodeGuard(info, task)
         recorder.frame(0, obs["image"])
         recorder.write_json("initial_telemetry.json", {k: v for k, v in info.items() if k != "pov"})
         history.reset(obs["image"])
@@ -124,6 +127,10 @@ def run_episode(env, policy, task, *, condition="B0", seed=0, max_steps=MAX_STEP
             })
             telemetry = {k: v for k, v in transition.info.items() if k != "pov"}
             recorder.append("telemetry.jsonl", {"step": steps, "info": telemetry})
+            boundary = episode_guard.check(transition.info)
+            if boundary:
+                recorder.append("boundaries.jsonl", {"step": steps, "reason": boundary})
+                return boundary
             evaluation = evaluator.update(read_telemetry(transition.info, require_blocks=bool(task.target_column)))
             recorder.append("evaluator.jsonl", {"step": steps, **asdict(evaluation)})
             return evaluation.success

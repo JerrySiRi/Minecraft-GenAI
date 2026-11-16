@@ -1,0 +1,15 @@
+services:
+  minestudio:
+    image: minestudio-vpt-quickstart:3x
+    build:
+      context: ../..
+      dockerfile: docker/quickstart/Dockerfile
+    platform: linux/amd64
+    gpus: all
+    shm_size: 2gb
+    ports:
+      - "127.0.0.1:6080:6080"
+    volumes:
+      - "${MINESTUDIO_DATA_DIR:-/10623_GenAI/datah}:/datah"
+      - "${MINESTUDIO_MODELS_DIR:-/10623_GenAI/models}:/models"
+    restart: unless-stopped

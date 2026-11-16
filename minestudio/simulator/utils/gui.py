@@ -154,7 +154,7 @@ class MinecraftGUI:
     rendering of the POV display, and displaying informational messages.
     It also supports custom draw calls for additional visual elements.
     """
-    def __init__(self, extra_draw_call: List[Callable] = None, show_info = True, **kwargs):
+    def __init__(self, extra_draw_call: List[Callable] = None, show_info = True, show_chat = True, **kwargs):
         """
         Initializes the MinecraftGUI.
 
@@ -171,6 +171,7 @@ class MinecraftGUI:
         self.PygletRenderer = importlib.import_module('imgui.integrations.pyglet').PygletRenderer
         self.extra_draw_call = extra_draw_call
         self.show_info = show_info
+        self.show_chat = show_chat
         self.mode = 'normal'
         self.create_window()
     
@@ -337,7 +338,9 @@ class MinecraftGUI:
             multiline=True,
             wrap_lines=True,
         )
-        layout.update(x=self.window.width//2, y=self.window.height//2)
+        # TextLayout.update is absent in the pyglet version pinned by pyrender.
+        layout.x = self.window.width // 2
+        layout.y = self.window.height // 2
         layout.anchor_x = 'center'
         layout.anchor_y = 'center'
         layout.content_valign = 'center'
@@ -401,13 +404,14 @@ class MinecraftGUI:
         
         self.imgui.new_frame()
         
-        self.imgui.begin("Chat", False, self.imgui.WINDOW_ALWAYS_AUTO_RESIZE)
-        changed, command = self.imgui.input_text("Message", "")
-        self.command = command
-        if self.imgui.button("Send"):
-            self.chat_message = command
-            self.command = None
-        self.imgui.end()
+        if self.show_chat:
+            self.imgui.begin("Chat", False, self.imgui.WINDOW_ALWAYS_AUTO_RESIZE)
+            changed, command = self.imgui.input_text("Message", "")
+            self.command = command
+            if self.imgui.button("Send"):
+                self.chat_message = command
+                self.command = None
+            self.imgui.end()
 
         self.imgui.render()
         self.renderer.render(self.imgui.get_draw_data())

@@ -71,7 +71,7 @@ class GUIConstants:
         screen = pyglet.canvas.get_display().get_default_screen()
         ratio = 0.8
 
-        if screen.width < self.WINDOW_WIDTH * ratio or screen.height < self.WINDOW_HEIGHT * ratio:
+        if self.WINDOW_WIDTH > screen.width * ratio or self.WINDOW_HEIGHT > screen.height * ratio:
             scale = min(screen.width * ratio / self.WINDOW_WIDTH, screen.height * ratio / self.WINDOW_HEIGHT)
             self.WINDOW_WIDTH = int(self.WINDOW_WIDTH * scale)
             self.WINDOW_HEIGHT = int(self.WINDOW_HEIGHT * scale)

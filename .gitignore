@@ -190,3 +190,7 @@ logs
 
 # macOS
 .DS_Store
+
+# vibe coding
+cn_docs/
+temp/

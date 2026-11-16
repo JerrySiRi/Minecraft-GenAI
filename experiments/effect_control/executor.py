@@ -13,7 +13,7 @@ class ActionExecutor:
         self.env = env
 
     def execute(self, action: Action, image, start_step: int, remaining_steps: int,
-                observer: Callable[[Transition], bool] | None = None) -> ExecutionResult:
+                observer: Callable[[Transition], bool | str] | None = None) -> ExecutionResult:
         if type(start_step) is not int or start_step < 0:
             raise ValueError("start_step must be a nonnegative integer")
         if type(remaining_steps) is not int or remaining_steps <= 0:
@@ -30,9 +30,11 @@ class ActionExecutor:
                                     float(reward), bool(terminated), bool(truncated),
                                     deepcopy(info))
             transitions.append(transition)
-            success = bool(observer(transition)) if observer else False
+            observation_result = observer(transition) if observer else False
             before = deepcopy(after)
-            if success:
+            if isinstance(observation_result, str) and observation_result:
+                reason = observation_result
+            elif observation_result:
                 reason = "success"
             elif terminated:
                 reason = "environment_terminated"
