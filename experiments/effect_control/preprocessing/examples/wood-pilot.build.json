@@ -1,0 +1,44 @@
+{
+  "tasks": [
+    {
+      "task_id": "collect_logs",
+      "description": "Mine and collect 4 additional logs from trees."
+    }
+  ],
+  "sources": [
+    {
+      "id": "vpt_player21_wood",
+      "format": "vpt",
+      "episode": "Player21-f153ac423f61-20211208-192424",
+      "split_group": "Player21-f153ac423f61-20211208",
+      "split": "train",
+      "video": "recording.mp4",
+      "actions": "recording.jsonl",
+      "timing_evidence": "Original recording has 6000 consecutive client and server ticks, corroborated with the MineStudio excerpt.",
+      "source": {
+        "dataset": "Original VPT contractor 7xx, linked from MineStudio 7xx",
+        "video_url": "https://openaipublic.blob.core.windows.net/minecraft-rl/data/7.2/Player21-f153ac423f61-20211208-192424.mp4",
+        "action_url": "https://openaipublic.blob.core.windows.net/minecraft-rl/data/7.2/Player21-f153ac423f61-20211208-192424.jsonl",
+        "minestudio_revision": "6119bb9483ca7f36b6cef68fbbbbb154162d97af"
+      }
+    }
+  ],
+  "segments": [
+    {
+      "segment_id": "01-oak-early",
+      "recording_id": "vpt_player21_wood",
+      "start_step": 250,
+      "end_step_exclusive": 659,
+      "task_id": "collect_logs",
+      "review_status": "accepted"
+    },
+    {
+      "segment_id": "02-oak-later",
+      "recording_id": "vpt_player21_wood",
+      "start_step": 3380,
+      "end_step_exclusive": 3618,
+      "task_id": "collect_logs",
+      "review_status": "accepted"
+    }
+  ]
+}

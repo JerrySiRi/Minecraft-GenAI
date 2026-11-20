@@ -1,0 +1,5 @@
+{
+  "system_prompt_file": "example_system.txt",
+  "user_prompt_file": "example_user.txt",
+  "image_size": [448, 252]
+}

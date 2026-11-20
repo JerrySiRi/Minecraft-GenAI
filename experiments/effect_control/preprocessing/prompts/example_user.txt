@@ -1,0 +1,6 @@
+Task: $task
+
+Previous actions (actual controls, oldest first):
+$history
+
+$action_contract

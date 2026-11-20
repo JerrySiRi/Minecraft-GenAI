@@ -16,7 +16,13 @@ Algorithm contributors: read the [interface and integration guide](../../docs/pr
 - Fixed task-feasibility recipes and an independent audit of recorded physical state.
 - Read-only environment reporting and protocol tests that do not launch Minecraft.
 
-The fixed arenas are integration fixtures, not the final benchmark. Human task completion, robust provenance in broader scenes, dataset conversion, annotation, LoRA training, manifest scheduling/resume, metrics aggregation, and STEVE-1 replication remain later work.
+The fixed arenas are integration fixtures, not the final benchmark. Offline trajectory conversion now has an initial implementation described below. Human task completion, robust provenance in broader scenes, annotation, LoRA training, manifest scheduling/resume, metrics aggregation, and STEVE-1 replication remain later work.
+
+## Dataset preprocessing
+
+For Andrew's dataset work, start with the [preprocessing README](preprocessing/README.md).
+It covers the files, one example, the loader, and the model formatter.
+Build settings and older experiments are linked from there.
 
 ## Protocol checks
 
