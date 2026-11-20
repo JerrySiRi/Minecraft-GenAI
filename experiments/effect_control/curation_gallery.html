@@ -16,7 +16,7 @@
 </section>
 <div class="subgrid">
 <section class="details" aria-label="Selection details"><h2 id="source">Selection details</h2><p id="explanation"></p><p id="units" class="muted"></p><details id="decisionDetail" hidden><summary>Show decision start frames</summary><div id="decisions"></div></details>
-<div id="route" hidden><p id="routeStats"></p><p><button id="routeStart">路线起点</button> <button id="routeAction">首个接近动作</button> <button id="firstMine">首次挖掉方块</button></p></div>
+<div id="route" hidden><p id="routeStats"></p><p><button id="routeStart">Approach start</button> <button id="routeAction">First labeled approach action</button> <button id="firstMine">First block broken</button></p></div>
 <p class="links"><a id="localLink" target="_blank" rel="noopener" hidden>Full local preview</a><a id="original" target="_blank" rel="noopener noreferrer" hidden>Full-resolution source</a></p></section>
 <section class="list"><div class="listhead"><h2 id="listTitle">Retained clips</h2><small id="splitLabel"></small></div><div class="items" id="items" aria-busy="false"></div><div class="pager"><button id="prev" disabled>Previous</button><small id="pageInfo" aria-live="polite"></small><button id="next" disabled>Next</button></div></section>
 </div>
@@ -56,7 +56,7 @@ function mountPlayer(id,title){
  function select(clip,excluded){
   reset(id==="after"&&excluded?"No clip retained":"Select a clip to preview.");
   if(!clip)return;
-  if(id==="after"&&excluded){notice(clip.reason||"This interval has no retained action target.");label.textContent="0 samples";return;}
+  if(id==="after"&&excluded){notice("Excluded. Play the source footage under Before filtering.");label.textContent="0 samples";return;}
   const before=id==="before", fps=Number(clip.fps)||20;
   const first=before?(clip.before_start??clip.start):clip.start, stop=before?(clip.before_end??clip.end):clip.end;
   if(!Number.isFinite(first)||!Number.isFinite(stop)||stop<=first){notice("No usable frame range.");return;}
@@ -91,7 +91,7 @@ function mountPlayer(id,title){
  function seek(frame){pendingSeek=Math.max(0,Math.min((frame-firstFrame)/rate,end-start-1/rate));if(vid.readyState>=1)vid.currentTime=start+pendingSeek;}
  return {select,seek};
 }
-const before=mountPlayer("before","Before · 筛前上下文"),after=mountPlayer("after","After · 筛后片段");
+const before=mountPlayer("before","Before filtering"),after=mountPlayer("after","Kept interval");
 const cache=new Map(), loads=new Map(), PAGE=25;
 let task,version=0,displayPage=0,cursors=[],selection=[];
 function sourcePage(taskId,page){
@@ -110,7 +110,7 @@ function choose(index){
  const route=!excluded&&c?.approach;
  el("route").hidden=!route;
  if(route){
-  el("routeStats").textContent="首次挖掘前 "+dur((route.site_frame-c.start)/20)+" · 起点距采掘站位 "+route.start_distance_blocks+" 格 · "+c.approach_count+" 个可训练接近动作，最远 "+route.max_supervised_distance_blocks+" 格。";
+  el("routeStats").textContent="The clip starts "+dur((route.site_frame-c.start)/20)+" before the first break, "+route.start_distance_blocks+" blocks from the mining position. The farthest of the "+unit(c.approach_count,"labeled approach action")+" is "+route.max_supervised_distance_blocks+" blocks away.";
   el("routeStart").onclick=()=>after.seek(c.start);el("routeAction").onclick=()=>after.seek(c.approach_frames[0]);el("firstMine").onclick=()=>after.seek(route.site_frame);
  }
  el("explanation").textContent=typeof evidence==="string"?evidence:JSON.stringify(evidence);
@@ -128,7 +128,7 @@ function render(page,rows,more){
   const b=document.createElement("button"),title=document.createElement("b"),info=document.createElement("small");b.className="item";
   title.textContent=c.source;title.title=c.source;
   const first=excluded?c.before_start:c.start,stop=excluded?c.before_end:c.end;
-  info.textContent=frameRange(first,stop)+" · "+(excluded?"excluded":unit(c.samples,"sample"))+" · "+splitName(c.split)+(c.approach_count?" · 接近 "+c.approach_count+" 个动作":"");
+  info.textContent=frameRange(first,stop)+" · "+(excluded?"excluded":unit(c.samples,"sample"))+" · "+splitName(c.split)+(c.approach_count?" · "+unit(c.approach_count,"approach action"):"");
   b.append(title,info);b.onclick=()=>choose(i);el("items").append(b);
  });
  el("prev").disabled=page===0;el("next").disabled=!more;
@@ -160,7 +160,7 @@ function reset(id,pickMode=false){
  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.task===id)));
  const totals=split==="all"?info:info.splits?.[split];
  el("totals").textContent=rejected?unit(excludedForTask().filter(c=>split==="all"||split===c.split).length,"excluded example")+" · 0 trainable decisions":totals&&typeof totals==="object"?unit(totals.clips,"retained clip")+" · "+unit(totals.samples,"trainable four-step decision"):unit(info.clips,"retained clip")+" · "+unit(info.samples,"trainable four-step decision")+" across both splits";
- if(!rejected&&totals?.approach_samples)el("totals").textContent+=" · "+totals.approach_clips+" 条接近路线，"+totals.approach_samples+" 个接近动作";
+ if(!rejected&&totals?.approach_samples)el("totals").textContent+=" · "+unit(totals.approach_clips,"approach route")+" with "+unit(totals.approach_samples,"labeled action");
  el("listTitle").textContent=rejected?"Excluded examples":"Retained clips";el("splitLabel").textContent=split==="all"?"All splits":splitName(split);
  emptyList("Loading clips…");selection=[];choose(-1);showPage(0);
 }

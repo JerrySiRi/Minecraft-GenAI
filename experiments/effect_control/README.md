@@ -10,6 +10,7 @@ Algorithm contributors: read the [interface and integration guide](../../docs/pr
 - Four-step execution with camera totals, hotbar pulses, termination, and budget tails.
 - Three-frame/two-action history, padding masks, and a policy input without telemetry.
 - Conservative collection and digging/backfilling evaluators.
+- A VPT demonstration filter with [selection rules and pilot counts](curation/README.md) and [three offline video examples](curation/examples/index.html).
 - Clearly labelled development arenas, lazy Minecraft integration, and a Qwen adapter.
 - One-episode recording of decisions, primitive transitions, raw frames, telemetry, and outcomes.
 - Bounded supervised attempts with startup/episode deadlines and persistent native diagnostics.
