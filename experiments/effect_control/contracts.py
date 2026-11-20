@@ -10,6 +10,7 @@ MOVES = {
     "forward_right": ("forward", "right"),
     "back_left": ("back", "left"), "back_right": ("back", "right"),
 }
+# Retained for the legacy four-tick exporter, not a parser restriction.
 ANGLES = (-20, -5, 0, 5, 20)
 CONDITIONS = ("B0", "B1", "B2", "M")
 EFFECTS = ("progress", "stalled", "uncertain")
@@ -20,8 +21,8 @@ MAX_STEPS = 600
 @dataclass(frozen=True)
 class Action:
     move: str = "none"
-    pitch: int = 0
-    yaw: int = 0
+    pitch: float = 0
+    yaw: float = 0
     attack: bool = False
     use: bool = False
     jump: bool = False
@@ -30,8 +31,9 @@ class Action:
     def __post_init__(self):
         if self.move not in MOVES:
             raise ValueError("Unknown movement")
-        if any(type(v) is not int or v not in ANGLES for v in (self.pitch, self.yaw)):
-            raise ValueError("Camera angles must be members of the action vocabulary")
+        # Match MineRL's native camera range; decimals are not quantized.
+        if any(type(v) not in (int, float) or not -180 <= v <= 180 for v in (self.pitch, self.yaw)):
+            raise ValueError("Camera angles must be finite numbers between -180 and 180 degrees")
         if any(type(v) is not bool for v in (self.attack, self.use, self.jump)):
             raise ValueError("Button values must be booleans")
         if self.attack and self.use:
@@ -41,7 +43,9 @@ class Action:
 
     def to_text(self) -> str:
         slot = "none" if self.hotbar is None else str(self.hotbar)
-        return (f"action: move={self.move}; pitch={self.pitch}; yaw={self.yaw}; "
+        # Keep old integer spellings while preserving full decimal precision.
+        pitch, yaw = (str(int(v)) if v == int(v) else str(v) for v in (self.pitch, self.yaw))
+        return (f"action: move={self.move}; pitch={pitch}; yaw={yaw}; "
                 f"attack={int(self.attack)}; use={int(self.use)}; "
                 f"jump={int(self.jump)}; hotbar={slot}")
 

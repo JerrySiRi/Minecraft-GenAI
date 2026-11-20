@@ -11,7 +11,7 @@ import traceback
 
 from .. import PROTOCOL_VERSION
 from ..actions import parse_output
-from ..contracts import CONDITIONS, MAX_STEPS
+from ..contracts import ACTION_STEPS, CONDITIONS, MAX_STEPS
 from ..env_factory import read_telemetry
 from ..executor import ActionExecutor
 from ..history import HistoryBuffer
@@ -81,12 +81,17 @@ class EpisodeRecorder:
 
 
 def run_episode(env, policy, task, *, condition="B0", seed=0, max_steps=MAX_STEPS,
-                output: Path, frame_writer=save_png):
+                output: Path, frame_writer=save_png, action_steps=ACTION_STEPS):
     if condition not in CONDITIONS or type(max_steps) is not int or not 1 <= max_steps <= MAX_STEPS:
         raise ValueError("Invalid condition or step budget")
+    if type(action_steps) is not int or action_steps not in (1, 4):
+        raise ValueError("Action duration must be one or four simulator steps")
+    if getattr(policy, "action_steps", action_steps) != action_steps:
+        raise ValueError("Policy prompt and executor action durations disagree")
     recorder = EpisodeRecorder(output, frame_writer)
     config = {"task": asdict(task), "condition": condition, "seed": seed,
               "max_steps": max_steps, "protocol": PROTOCOL_VERSION,
+              "action_steps": action_steps,
               "runtime": getattr(env, "effect_control_runtime", {}),
               "policy": getattr(policy, "metadata", {"class": type(policy).__name__}),
               "episode_guard": "v1: death, unexpected relocation, development-arena exit"}
@@ -112,7 +117,7 @@ def run_episode(env, policy, task, *, condition="B0", seed=0, max_steps=MAX_STEP
         recorder.frame(0, obs["image"])
         recorder.write_json("initial_telemetry.json", {k: v for k, v in info.items() if k != "pov"})
         history.reset(obs["image"])
-        executor = ActionExecutor(env)
+        executor = ActionExecutor(env, action_steps=action_steps)
 
         def observe(transition):
             nonlocal steps

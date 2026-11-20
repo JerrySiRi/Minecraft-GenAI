@@ -1,9 +1,11 @@
 """Qwen adapter with finite multimodal context and optional LoRA loading."""
 
-from ..contracts import PolicyInput
+from ..contracts import ACTION_STEPS, PolicyInput
 
 
-def prompt_for(value: PolicyInput) -> str:
+def prompt_for(value: PolicyInput, *, action_steps=ACTION_STEPS) -> str:
+    if type(action_steps) is not int or action_steps not in (1, 4):
+        raise ValueError("Action duration must be one or four simulator steps")
     history = "\n".join(
         f"Previous action {i}: valid={valid}, start_step={record.start_step}, "
         f"executed_steps={record.executed_steps}, {record.action.to_text()}"
@@ -16,14 +18,16 @@ def prompt_for(value: PolicyInput) -> str:
         "task progress; stalled requires evidence of failed progress; otherwise use uncertain.\n"
         if value.condition == "M" else ""
     )
+    duration = "one simulator step" if action_steps == 1 else "four simulator steps"
+    camera_duration = "one step" if action_steps == 1 else "four steps"
     return (
         f"Task: {value.task_text}\nImages are chronological: {frames}\n{history}\n"
-        "Choose the next Minecraft keyboard/mouse action. Each decision lasts four simulator steps.\n"
+        f"Choose the next Minecraft keyboard/mouse action. Each decision lasts {duration}.\n"
         + effect +
         "Output exactly this action format, substituting allowed values:\n"
         "action: move=none; pitch=0; yaw=0; attack=0; use=0; jump=0; hotbar=none\n"
         "move: none, forward, back, left, right, forward_left, forward_right, back_left, back_right. "
-        "pitch and yaw: -20, -5, 0, 5, 20 degrees TOTAL across four steps. "
+        f"pitch and yaw: continuous numbers from -180 to 180 degrees TOTAL across {camera_duration}. "
         "Positive pitch looks down; positive yaw turns right. "
         "attack, use and jump: 0 or 1. Do not combine attack and use. hotbar: none or 1 through 9. "
         "Do not output explanations, Markdown or additional fields."
@@ -32,7 +36,11 @@ def prompt_for(value: PolicyInput) -> str:
 
 class QwenPolicy:
     def __init__(self, model_path="Qwen/Qwen2.5-VL-3B-Instruct", *, adapter=None,
-                 device="cuda", max_new_tokens=128, local_files_only=False, dtype=None):
+                 device="cuda", max_new_tokens=128, local_files_only=False, dtype=None,
+                 action_steps=ACTION_STEPS):
+        if type(action_steps) is not int or action_steps not in (1, 4):
+            raise ValueError("Action duration must be one or four simulator steps")
+        self.action_steps = action_steps
         import torch
         from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
         self.max_new_tokens = max_new_tokens
@@ -48,7 +56,7 @@ class QwenPolicy:
         self.model.eval()
         self.model.requires_grad_(False)
         self.metadata = {"model": model_path, "adapter": adapter, "device": device,
-                         "max_new_tokens": max_new_tokens,
+                         "max_new_tokens": max_new_tokens, "action_steps": action_steps,
                          "dtype": str(next(self.model.parameters()).dtype),
                          "attention": "sdpa", "do_sample": False,
                          "revision": getattr(self.model.config, "_commit_hash", None)}
@@ -65,7 +73,7 @@ class QwenPolicy:
         images = [im if isinstance(im, Image.Image) else Image.fromarray(im) for im in value.images]
         if any(image.size != (448, 252) for image in images):
             raise ValueError("Policy images must have width 448 and height 252")
-        content = [{"type": "image"} for _ in images] + [{"type": "text", "text": prompt_for(value)}]
+        content = [{"type": "image"} for _ in images] + [{"type": "text", "text": prompt_for(value, action_steps=self.action_steps)}]
         text = self.processor.apply_chat_template([{"role": "user", "content": content}],
                                                  tokenize=False, add_generation_prompt=True)
         inputs = self.processor(text=[text], images=images, padding=True, return_tensors="pt")

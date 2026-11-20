@@ -1,4 +1,4 @@
-"""Execute bounded four-step actions without hidden recovery or extra no-ops."""
+"""Execute bounded actions without hidden recovery or extra no-ops."""
 
 from copy import deepcopy
 from typing import Callable
@@ -7,10 +7,13 @@ from .contracts import ACTION_STEPS, Action, ExecutedAction, ExecutionResult, Tr
 
 
 class ActionExecutor:
-    def __init__(self, env):
+    def __init__(self, env, *, action_steps=ACTION_STEPS):
         if getattr(env, "action_type", "env") != "env":
             raise ValueError("The executor requires the native env action space")
         self.env = env
+        if type(action_steps) is not int or action_steps not in (1, 4):
+            raise ValueError("Action duration must be one or four simulator steps")
+        self.action_steps = action_steps
 
     def execute(self, action: Action, image, start_step: int, remaining_steps: int,
                 observer: Callable[[Transition], bool | str] | None = None) -> ExecutionResult:
@@ -21,8 +24,9 @@ class ActionExecutor:
         transitions = []
         before = deepcopy(image)
         reason = None
-        for offset in range(min(ACTION_STEPS, remaining_steps)):
-            submitted = step_action(action, self.env.noop_action(), offset)
+        for offset in range(min(self.action_steps, remaining_steps)):
+            submitted = step_action(action, self.env.noop_action(), offset,
+                                    action_steps=self.action_steps)
             snapshot = deepcopy(submitted)
             obs, reward, terminated, truncated, info = self.env.step(submitted)
             after = deepcopy(obs["image"])

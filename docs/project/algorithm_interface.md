@@ -86,8 +86,8 @@ action: move=none; pitch=0; yaw=0; attack=1; use=0; jump=0; hotbar=none
 | Field | Allowed values and semantics |
 | --- | --- |
 | `move` | `none`, `forward`, `back`, `left`, `right`, `forward_left`, `forward_right`, `back_left`, `back_right`; relative to the current view |
-| `pitch` | `-20`, `-5`, `0`, `5`, `20` degrees total across four steps; positive looks down |
-| `yaw` | Same angle set; positive turns right |
+| `pitch` | Continuous numbers from `-180` to `180` degrees total across the action interval; positive looks down |
+| `yaw` | Same continuous range; positive turns right |
 | `attack`, `use`, `jump` | Text `0` or `1`; `attack=1` and `use=1` cannot be combined |
 | `hotbar` | `none` or `1` through `9`; selects a slot with a pulse on the first primitive step |
 | `effect` | M only: `progress`, `stalled`, or `uncertain` |
@@ -99,6 +99,10 @@ Use `Action(...).to_text()` when producing decisions programmatically. Its Pytho
 ## Execution and error behavior
 
 One decision normally executes four primitive steps. Movement and buttons are held throughout them. Camera totals are divided by four; a `yaw=20` decision sends four `+5` degree increments. A two-step budget tail sends only two such increments, not two `+10` increments. Continuous attack across decisions has no inserted release step. Hotbar selection is not repeated on the remaining three steps.
+
+For native one-tick dataset actions, pass `action_steps=1` to `run_episode` (or
+`ActionExecutor`) and to `QwenPolicy` when using it. The full camera delta is then
+applied in one tick. The runner rejects a declared policy/executor duration mismatch.
 
 The cap is 600 primitive steps, normally 150 decisions. Initialization and settling occur before task step zero and are excluded. Execution stops at first observed success, death/termination, truncation, or budget exhaustion, including inside an action. The [executor](../../experiments/effect_control/executor.py) records the actual duration.
 
