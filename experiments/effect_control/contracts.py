@@ -12,6 +12,7 @@ MOVES = {
 }
 ANGLES = (-20, -5, 0, 5, 20)
 CONDITIONS = ("B0", "B1", "B2", "M")
+ROLLOUT_CONDITIONS = (*CONDITIONS, "T16", "G1", "G16")
 EFFECTS = ("progress", "stalled", "uncertain")
 ACTION_STEPS = 4
 MAX_STEPS = 600
@@ -74,6 +75,7 @@ class PolicyInput:
     frame_valid: tuple[bool, ...]
     previous_actions: tuple[ExecutedAction, ExecutedAction]
     action_valid: tuple[bool, bool]
+    window_actions: tuple[ExecutedAction, ...] = ()
 
 
 @dataclass(frozen=True)

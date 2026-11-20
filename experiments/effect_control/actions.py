@@ -1,7 +1,7 @@
 """Strict text parsing and the shared decision-to-step action mapping."""
 
 import re
-from .contracts import ACTION_STEPS, CONDITIONS, EFFECTS, MOVES, Action, ParsedOutput
+from .contracts import ACTION_STEPS, ROLLOUT_CONDITIONS, EFFECTS, MOVES, Action, ParsedOutput
 
 _ACTION = re.compile(
     r"action: move=(\w+); pitch=(-?\d+); yaw=(-?\d+); "
@@ -9,9 +9,11 @@ _ACTION = re.compile(
 )
 
 
-def parse_output(text: str, condition: str) -> ParsedOutput:
-    if condition not in CONDITIONS:
+def parse_output(text: str | ParsedOutput, condition: str) -> ParsedOutput:
+    if condition not in ROLLOUT_CONDITIONS:
         raise ValueError("Unknown experimental condition")
+    if isinstance(text, ParsedOutput):
+        return text
     lines = text.strip().splitlines()
     effect = None
     if condition == "M":

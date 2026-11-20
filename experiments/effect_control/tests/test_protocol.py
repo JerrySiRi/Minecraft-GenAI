@@ -118,6 +118,18 @@ class ProtocolTests(unittest.TestCase):
             ActionExecutor(env).execute(Action(), [0], 600, 0)
         self.assertEqual(env.step_count, 0)
 
+    def test_primitive_history_padding_and_rolling_window(self):
+        history = HistoryBuffer(primitive_history=True)
+        history.reset(0)
+        for start in range(0, 24, 4):
+            value = history.build_input("task", "T16")
+            real = list(range(max(0, start - 15), start + 1))
+            padding = 16 - len(real)
+            self.assertEqual(list(value.images), [0] * padding + real)
+            self.assertEqual(value.images, value.frame_steps)
+            self.assertEqual(list(value.frame_valid), [False] * padding + [True] * len(real))
+            history.append(ExecutedAction(Action(), start, 4), start + 4, range(start + 1, start + 4))
+
     def test_initial_history_padding(self):
         history = HistoryBuffer()
         history.reset([0])
@@ -150,7 +162,7 @@ class ProtocolTests(unittest.TestCase):
 
     def test_policy_contract_has_no_privileged_fields(self):
         self.assertEqual({f.name for f in fields(PolicyInput)}, {
-            "task_text", "condition", "images", "frame_steps", "frame_valid", "previous_actions", "action_valid"})
+            "task_text", "condition", "images", "frame_steps", "frame_valid", "previous_actions", "action_valid", "window_actions"})
 
     def test_inventory_is_not_new_collection(self):
         evaluator = CollectionEvaluator("dirt", state(inventory=64))

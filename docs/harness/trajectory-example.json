@@ -1,0 +1,5616 @@
+{
+  "schema_version": 1,
+  "paths_relative_to": "outputs/minecraft/runs/grounded-schema-wSaZjy1D/Qwen3.5-4B-native/episode",
+  "model": "Qwen3.5-4B",
+  "seed": 42,
+  "task": "Mine and collect four new dirt blocks.",
+  "condition": "G16",
+  "enable_thinking": true,
+  "initial_observation": "frames/000000.png",
+  "turns": [
+    {
+      "decision_index": 0,
+      "start_step": 0,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You play Minecraft using first-person RGB observations and a bounded keyboard/mouse controller. Use the user's objective and the newest image to choose one short intent. Earlier images show the effects of controls already executed. The center crosshair is your aim, not a default answer. Judge the previous action using visible change; if evidence is missing use uncertain. Growing cracks support continuing to mine. A broken block and a collected drop are distinct. Report one short sentence of observable evidence in note. Return only one JSON object with keys note, effect, intent, target, point. effect: progress, stalled, or uncertain. intent: mine, pickup, approach, place, search, wait, or equip_1 through equip_9. target: block for mine/place, drop for pickup, block or drop for approach, none for search. A drop is a small loose item. point: center of ONE chosen target in the newest full image, [x,y] scaled from 0 to 1000 left to right and top to bottom. Use null when there is no target. Exclude the HUD and held tool. The controller aims first, then mines, moves forward to approach or pick up, or places against a block. Re-localize after turns. If repeated attempts visibly fail, reassess the target, reach and tool."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"task\":\"Mine and collect four new dirt blocks.\",\"current_step\":0,\"last_prediction\":null,\"executed\":[]}"
+            },
+            {
+              "type": "text",
+              "text": "Frame 0 (CURRENT)"
+            },
+            {
+              "type": "image",
+              "image": "frames/000000.png"
+            },
+            {
+              "type": "text",
+              "text": "Assess the last executed action and select your next target in CURRENT."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "{\"note\":\"The dirt patch is clearly visible and ready for mining.\",\"effect\":\"progress\",\"intent\":\"mine\",\"target\":\"block\",\"point\":[400,200]}"
+        }
+      ],
+      "valid": true,
+      "error": null,
+      "generation": {
+        "input_tokens": 427,
+        "generated_tokens": 277,
+        "reasoning_forced_close": false,
+        "reasoning_complete": true,
+        "reasoning_tokens": 239,
+        "final_tokens": 38,
+        "model_calls": 1
+      },
+      "grounding_pixels": {
+        "note": "The dirt patch is clearly visible and ready for mining.",
+        "effect": "progress",
+        "intent": "mine",
+        "target": "block",
+        "point": [
+          179,
+          50
+        ]
+      },
+      "phase": "aim",
+      "executed": {
+        "action": {
+          "move": "none",
+          "pitch": -20,
+          "yaw": -20,
+          "attack": false,
+          "use": false,
+          "jump": false,
+          "hotbar": null
+        },
+        "start_step": 0,
+        "executed_steps": 4
+      },
+      "primitive_actions": [
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -5.0,
+            -5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -5.0,
+            -5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -5.0,
+            -5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -5.0,
+            -5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "next_step": 4,
+      "next_image": "frames/000004.png",
+      "stop_reason": null
+    },
+    {
+      "decision_index": 1,
+      "start_step": 4,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You play Minecraft using first-person RGB observations and a bounded keyboard/mouse controller. Use the user's objective and the newest image to choose one short intent. Earlier images show the effects of controls already executed. The center crosshair is your aim, not a default answer. Judge the previous action using visible change; if evidence is missing use uncertain. Growing cracks support continuing to mine. A broken block and a collected drop are distinct. Report one short sentence of observable evidence in note. Return only one JSON object with keys note, effect, intent, target, point. effect: progress, stalled, or uncertain. intent: mine, pickup, approach, place, search, wait, or equip_1 through equip_9. target: block for mine/place, drop for pickup, block or drop for approach, none for search. A drop is a small loose item. point: center of ONE chosen target in the newest full image, [x,y] scaled from 0 to 1000 left to right and top to bottom. Use null when there is no target. Exclude the HUD and held tool. The controller aims first, then mines, moves forward to approach or pick up, or places against a block. Re-localize after turns. If repeated attempts visibly fail, reassess the target, reach and tool."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"task\":\"Mine and collect four new dirt blocks.\",\"current_step\":4,\"last_prediction\":{\"intent\":\"mine\",\"effect\":\"progress\",\"note\":\"The dirt patch is clearly visible and ready for mining.\"},\"executed\":[{\"action\":{\"move\":\"none\",\"pitch\":-20,\"yaw\":-20,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":0,\"executed_steps\":4}]}"
+            },
+            {
+              "type": "text",
+              "text": "Frame 0"
+            },
+            {
+              "type": "image",
+              "image": "frames/000000.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 1"
+            },
+            {
+              "type": "image",
+              "image": "frames/000001.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 2"
+            },
+            {
+              "type": "image",
+              "image": "frames/000002.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 3"
+            },
+            {
+              "type": "image",
+              "image": "frames/000003.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 4 (CURRENT)"
+            },
+            {
+              "type": "image",
+              "image": "frames/000004.png"
+            },
+            {
+              "type": "text",
+              "text": "Assess the last executed action and select your next target in CURRENT."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "{\"note\":\"The dirt patch remains partially intact and ready for mining.\",\"effect\":\"progress\",\"intent\":\"mine\",\"target\":\"block\",\"point\":[650,400]}"
+        }
+      ],
+      "valid": true,
+      "error": null,
+      "generation": {
+        "input_tokens": 903,
+        "generated_tokens": 677,
+        "reasoning_forced_close": true,
+        "reasoning_complete": true,
+        "reasoning_tokens": 640,
+        "final_tokens": 37,
+        "model_calls": 1
+      },
+      "grounding_pixels": {
+        "note": "The dirt patch remains partially intact and ready for mining.",
+        "effect": "progress",
+        "intent": "mine",
+        "target": "block",
+        "point": [
+          291,
+          100
+        ]
+      },
+      "phase": "aim",
+      "executed": {
+        "action": {
+          "move": "none",
+          "pitch": -5,
+          "yaw": 20,
+          "attack": false,
+          "use": false,
+          "jump": false,
+          "hotbar": null
+        },
+        "start_step": 4,
+        "executed_steps": 4
+      },
+      "primitive_actions": [
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "next_step": 8,
+      "next_image": "frames/000008.png",
+      "stop_reason": null
+    },
+    {
+      "decision_index": 2,
+      "start_step": 8,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You play Minecraft using first-person RGB observations and a bounded keyboard/mouse controller. Use the user's objective and the newest image to choose one short intent. Earlier images show the effects of controls already executed. The center crosshair is your aim, not a default answer. Judge the previous action using visible change; if evidence is missing use uncertain. Growing cracks support continuing to mine. A broken block and a collected drop are distinct. Report one short sentence of observable evidence in note. Return only one JSON object with keys note, effect, intent, target, point. effect: progress, stalled, or uncertain. intent: mine, pickup, approach, place, search, wait, or equip_1 through equip_9. target: block for mine/place, drop for pickup, block or drop for approach, none for search. A drop is a small loose item. point: center of ONE chosen target in the newest full image, [x,y] scaled from 0 to 1000 left to right and top to bottom. Use null when there is no target. Exclude the HUD and held tool. The controller aims first, then mines, moves forward to approach or pick up, or places against a block. Re-localize after turns. If repeated attempts visibly fail, reassess the target, reach and tool."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"task\":\"Mine and collect four new dirt blocks.\",\"current_step\":8,\"last_prediction\":{\"intent\":\"mine\",\"effect\":\"progress\",\"note\":\"The dirt patch remains partially intact and ready for mining.\"},\"executed\":[{\"action\":{\"move\":\"none\",\"pitch\":-20,\"yaw\":-20,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":0,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":20,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":4,\"executed_steps\":4}]}"
+            },
+            {
+              "type": "text",
+              "text": "Frame 0"
+            },
+            {
+              "type": "image",
+              "image": "frames/000000.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 1"
+            },
+            {
+              "type": "image",
+              "image": "frames/000001.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 2"
+            },
+            {
+              "type": "image",
+              "image": "frames/000002.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 3"
+            },
+            {
+              "type": "image",
+              "image": "frames/000003.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 4"
+            },
+            {
+              "type": "image",
+              "image": "frames/000004.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 5"
+            },
+            {
+              "type": "image",
+              "image": "frames/000005.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 6"
+            },
+            {
+              "type": "image",
+              "image": "frames/000006.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 7"
+            },
+            {
+              "type": "image",
+              "image": "frames/000007.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 8 (CURRENT)"
+            },
+            {
+              "type": "image",
+              "image": "frames/000008.png"
+            },
+            {
+              "type": "text",
+              "text": "Assess the last executed action and select your next target in CURRENT."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "{\"note\":\"Aiming at the center dirt block to mine.\",\"effect\":\"progress\",\"intent\":\"mine\",\"target\":\"block\",\"point\":[500,500]}"
+        }
+      ],
+      "valid": true,
+      "error": null,
+      "generation": {
+        "input_tokens": 1358,
+        "generated_tokens": 676,
+        "reasoning_forced_close": true,
+        "reasoning_complete": true,
+        "reasoning_tokens": 640,
+        "final_tokens": 36,
+        "model_calls": 1
+      },
+      "grounding_pixels": {
+        "note": "Aiming at the center dirt block to mine.",
+        "effect": "progress",
+        "intent": "mine",
+        "target": "block",
+        "point": [
+          224,
+          126
+        ]
+      },
+      "phase": "mine",
+      "executed": {
+        "action": {
+          "move": "none",
+          "pitch": 0,
+          "yaw": 0,
+          "attack": true,
+          "use": false,
+          "jump": false,
+          "hotbar": null
+        },
+        "start_step": 8,
+        "executed_steps": 4
+      },
+      "primitive_actions": [
+        {
+          "attack": 1,
+          "back": 0,
+          "camera": [
+            0.0,
+            0.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 1,
+          "back": 0,
+          "camera": [
+            0.0,
+            0.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 1,
+          "back": 0,
+          "camera": [
+            0.0,
+            0.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 1,
+          "back": 0,
+          "camera": [
+            0.0,
+            0.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "next_step": 12,
+      "next_image": "frames/000012.png",
+      "stop_reason": null
+    },
+    {
+      "decision_index": 3,
+      "start_step": 12,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You play Minecraft using first-person RGB observations and a bounded keyboard/mouse controller. Use the user's objective and the newest image to choose one short intent. Earlier images show the effects of controls already executed. The center crosshair is your aim, not a default answer. Judge the previous action using visible change; if evidence is missing use uncertain. Growing cracks support continuing to mine. A broken block and a collected drop are distinct. Report one short sentence of observable evidence in note. Return only one JSON object with keys note, effect, intent, target, point. effect: progress, stalled, or uncertain. intent: mine, pickup, approach, place, search, wait, or equip_1 through equip_9. target: block for mine/place, drop for pickup, block or drop for approach, none for search. A drop is a small loose item. point: center of ONE chosen target in the newest full image, [x,y] scaled from 0 to 1000 left to right and top to bottom. Use null when there is no target. Exclude the HUD and held tool. The controller aims first, then mines, moves forward to approach or pick up, or places against a block. Re-localize after turns. If repeated attempts visibly fail, reassess the target, reach and tool."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"task\":\"Mine and collect four new dirt blocks.\",\"current_step\":12,\"last_prediction\":{\"intent\":\"mine\",\"effect\":\"progress\",\"note\":\"Aiming at the center dirt block to mine.\"},\"executed\":[{\"action\":{\"move\":\"none\",\"pitch\":-20,\"yaw\":-20,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":0,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":20,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":4,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":0,\"yaw\":0,\"attack\":true,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":8,\"executed_steps\":4}]}"
+            },
+            {
+              "type": "text",
+              "text": "Frame 0"
+            },
+            {
+              "type": "image",
+              "image": "frames/000000.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 1"
+            },
+            {
+              "type": "image",
+              "image": "frames/000001.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 2"
+            },
+            {
+              "type": "image",
+              "image": "frames/000002.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 3"
+            },
+            {
+              "type": "image",
+              "image": "frames/000003.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 4"
+            },
+            {
+              "type": "image",
+              "image": "frames/000004.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 5"
+            },
+            {
+              "type": "image",
+              "image": "frames/000005.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 6"
+            },
+            {
+              "type": "image",
+              "image": "frames/000006.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 7"
+            },
+            {
+              "type": "image",
+              "image": "frames/000007.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 8"
+            },
+            {
+              "type": "image",
+              "image": "frames/000008.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 9"
+            },
+            {
+              "type": "image",
+              "image": "frames/000009.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 10"
+            },
+            {
+              "type": "image",
+              "image": "frames/000010.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 11"
+            },
+            {
+              "type": "image",
+              "image": "frames/000011.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 12 (CURRENT)"
+            },
+            {
+              "type": "image",
+              "image": "frames/000012.png"
+            },
+            {
+              "type": "text",
+              "text": "Assess the last executed action and select your next target in CURRENT."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "{\"note\":\"Aiming at the center block of the dirt patch to mine.\",\"effect\":\"progress\",\"intent\":\"mine\",\"target\":\"block\",\"point\":[500,500]}"
+        }
+      ],
+      "valid": true,
+      "error": null,
+      "generation": {
+        "input_tokens": 1815,
+        "generated_tokens": 680,
+        "reasoning_forced_close": true,
+        "reasoning_complete": true,
+        "reasoning_tokens": 640,
+        "final_tokens": 40,
+        "model_calls": 1
+      },
+      "grounding_pixels": {
+        "note": "Aiming at the center block of the dirt patch to mine.",
+        "effect": "progress",
+        "intent": "mine",
+        "target": "block",
+        "point": [
+          224,
+          126
+        ]
+      },
+      "phase": "mine",
+      "executed": {
+        "action": {
+          "move": "none",
+          "pitch": 0,
+          "yaw": 0,
+          "attack": true,
+          "use": false,
+          "jump": false,
+          "hotbar": null
+        },
+        "start_step": 12,
+        "executed_steps": 4
+      },
+      "primitive_actions": [
+        {
+          "attack": 1,
+          "back": 0,
+          "camera": [
+            0.0,
+            0.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 1,
+          "back": 0,
+          "camera": [
+            0.0,
+            0.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 1,
+          "back": 0,
+          "camera": [
+            0.0,
+            0.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 1,
+          "back": 0,
+          "camera": [
+            0.0,
+            0.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "next_step": 16,
+      "next_image": "frames/000016.png",
+      "stop_reason": null
+    },
+    {
+      "decision_index": 4,
+      "start_step": 16,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You play Minecraft using first-person RGB observations and a bounded keyboard/mouse controller. Use the user's objective and the newest image to choose one short intent. Earlier images show the effects of controls already executed. The center crosshair is your aim, not a default answer. Judge the previous action using visible change; if evidence is missing use uncertain. Growing cracks support continuing to mine. A broken block and a collected drop are distinct. Report one short sentence of observable evidence in note. Return only one JSON object with keys note, effect, intent, target, point. effect: progress, stalled, or uncertain. intent: mine, pickup, approach, place, search, wait, or equip_1 through equip_9. target: block for mine/place, drop for pickup, block or drop for approach, none for search. A drop is a small loose item. point: center of ONE chosen target in the newest full image, [x,y] scaled from 0 to 1000 left to right and top to bottom. Use null when there is no target. Exclude the HUD and held tool. The controller aims first, then mines, moves forward to approach or pick up, or places against a block. Re-localize after turns. If repeated attempts visibly fail, reassess the target, reach and tool."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"task\":\"Mine and collect four new dirt blocks.\",\"current_step\":16,\"last_prediction\":{\"intent\":\"mine\",\"effect\":\"progress\",\"note\":\"Aiming at the center block of the dirt patch to mine.\"},\"executed\":[{\"action\":{\"move\":\"none\",\"pitch\":-20,\"yaw\":-20,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":0,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":20,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":4,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":0,\"yaw\":0,\"attack\":true,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":8,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":0,\"yaw\":0,\"attack\":true,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":12,\"executed_steps\":4}]}"
+            },
+            {
+              "type": "text",
+              "text": "Frame 1"
+            },
+            {
+              "type": "image",
+              "image": "frames/000001.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 2"
+            },
+            {
+              "type": "image",
+              "image": "frames/000002.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 3"
+            },
+            {
+              "type": "image",
+              "image": "frames/000003.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 4"
+            },
+            {
+              "type": "image",
+              "image": "frames/000004.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 5"
+            },
+            {
+              "type": "image",
+              "image": "frames/000005.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 6"
+            },
+            {
+              "type": "image",
+              "image": "frames/000006.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 7"
+            },
+            {
+              "type": "image",
+              "image": "frames/000007.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 8"
+            },
+            {
+              "type": "image",
+              "image": "frames/000008.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 9"
+            },
+            {
+              "type": "image",
+              "image": "frames/000009.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 10"
+            },
+            {
+              "type": "image",
+              "image": "frames/000010.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 11"
+            },
+            {
+              "type": "image",
+              "image": "frames/000011.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 12"
+            },
+            {
+              "type": "image",
+              "image": "frames/000012.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 13"
+            },
+            {
+              "type": "image",
+              "image": "frames/000013.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 14"
+            },
+            {
+              "type": "image",
+              "image": "frames/000014.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 15"
+            },
+            {
+              "type": "image",
+              "image": "frames/000015.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 16 (CURRENT)"
+            },
+            {
+              "type": "image",
+              "image": "frames/000016.png"
+            },
+            {
+              "type": "text",
+              "text": "Assess the last executed action and select your next target in CURRENT."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "{\"note\":\"A hole is visible in the dirt patch, indicating a block was successfully mined in the previous step.\",\"effect\":\"progress\",\"intent\":\"mine\",\"target\":\"block\",\"point\":[550,400]}"
+        }
+      ],
+      "valid": true,
+      "error": null,
+      "generation": {
+        "input_tokens": 2174,
+        "generated_tokens": 686,
+        "reasoning_forced_close": true,
+        "reasoning_complete": true,
+        "reasoning_tokens": 640,
+        "final_tokens": 46,
+        "model_calls": 1
+      },
+      "grounding_pixels": {
+        "note": "A hole is visible in the dirt patch, indicating a block was successfully mined in the previous step.",
+        "effect": "progress",
+        "intent": "mine",
+        "target": "block",
+        "point": [
+          246,
+          100
+        ]
+      },
+      "phase": "aim",
+      "executed": {
+        "action": {
+          "move": "none",
+          "pitch": -5,
+          "yaw": 5,
+          "attack": false,
+          "use": false,
+          "jump": false,
+          "hotbar": null
+        },
+        "start_step": 16,
+        "executed_steps": 4
+      },
+      "primitive_actions": [
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            1.25
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            1.25
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            1.25
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            1.25
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "next_step": 20,
+      "next_image": "frames/000020.png",
+      "stop_reason": null
+    },
+    {
+      "decision_index": 5,
+      "start_step": 20,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You play Minecraft using first-person RGB observations and a bounded keyboard/mouse controller. Use the user's objective and the newest image to choose one short intent. Earlier images show the effects of controls already executed. The center crosshair is your aim, not a default answer. Judge the previous action using visible change; if evidence is missing use uncertain. Growing cracks support continuing to mine. A broken block and a collected drop are distinct. Report one short sentence of observable evidence in note. Return only one JSON object with keys note, effect, intent, target, point. effect: progress, stalled, or uncertain. intent: mine, pickup, approach, place, search, wait, or equip_1 through equip_9. target: block for mine/place, drop for pickup, block or drop for approach, none for search. A drop is a small loose item. point: center of ONE chosen target in the newest full image, [x,y] scaled from 0 to 1000 left to right and top to bottom. Use null when there is no target. Exclude the HUD and held tool. The controller aims first, then mines, moves forward to approach or pick up, or places against a block. Re-localize after turns. If repeated attempts visibly fail, reassess the target, reach and tool."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"task\":\"Mine and collect four new dirt blocks.\",\"current_step\":20,\"last_prediction\":{\"intent\":\"mine\",\"effect\":\"progress\",\"note\":\"A hole is visible in the dirt patch, indicating a block was successfully mined in the previous step.\"},\"executed\":[{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":20,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":4,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":0,\"yaw\":0,\"attack\":true,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":8,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":0,\"yaw\":0,\"attack\":true,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":12,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":5,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":16,\"executed_steps\":4}]}"
+            },
+            {
+              "type": "text",
+              "text": "Frame 5"
+            },
+            {
+              "type": "image",
+              "image": "frames/000005.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 6"
+            },
+            {
+              "type": "image",
+              "image": "frames/000006.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 7"
+            },
+            {
+              "type": "image",
+              "image": "frames/000007.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 8"
+            },
+            {
+              "type": "image",
+              "image": "frames/000008.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 9"
+            },
+            {
+              "type": "image",
+              "image": "frames/000009.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 10"
+            },
+            {
+              "type": "image",
+              "image": "frames/000010.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 11"
+            },
+            {
+              "type": "image",
+              "image": "frames/000011.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 12"
+            },
+            {
+              "type": "image",
+              "image": "frames/000012.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 13"
+            },
+            {
+              "type": "image",
+              "image": "frames/000013.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 14"
+            },
+            {
+              "type": "image",
+              "image": "frames/000014.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 15"
+            },
+            {
+              "type": "image",
+              "image": "frames/000015.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 16"
+            },
+            {
+              "type": "image",
+              "image": "frames/000016.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 17"
+            },
+            {
+              "type": "image",
+              "image": "frames/000017.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 18"
+            },
+            {
+              "type": "image",
+              "image": "frames/000018.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 19"
+            },
+            {
+              "type": "image",
+              "image": "frames/000019.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 20 (CURRENT)"
+            },
+            {
+              "type": "image",
+              "image": "frames/000020.png"
+            },
+            {
+              "type": "text",
+              "text": "Assess the last executed action and select your next target in CURRENT."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "{\"note\":\"A hole is visible in the center of the dirt patch, indicating previous mining progress.\",\"effect\":\"progress\",\"intent\":\"mine\",\"target\":\"block\",\"point\":[650,450]}"
+        }
+      ],
+      "valid": true,
+      "error": null,
+      "generation": {
+        "input_tokens": 2184,
+        "generated_tokens": 683,
+        "reasoning_forced_close": true,
+        "reasoning_complete": true,
+        "reasoning_tokens": 640,
+        "final_tokens": 43,
+        "model_calls": 1
+      },
+      "grounding_pixels": {
+        "note": "A hole is visible in the center of the dirt patch, indicating previous mining progress.",
+        "effect": "progress",
+        "intent": "mine",
+        "target": "block",
+        "point": [
+          291,
+          113
+        ]
+      },
+      "phase": "aim",
+      "executed": {
+        "action": {
+          "move": "none",
+          "pitch": -5,
+          "yaw": 20,
+          "attack": false,
+          "use": false,
+          "jump": false,
+          "hotbar": null
+        },
+        "start_step": 20,
+        "executed_steps": 4
+      },
+      "primitive_actions": [
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "next_step": 24,
+      "next_image": "frames/000024.png",
+      "stop_reason": null
+    },
+    {
+      "decision_index": 6,
+      "start_step": 24,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You play Minecraft using first-person RGB observations and a bounded keyboard/mouse controller. Use the user's objective and the newest image to choose one short intent. Earlier images show the effects of controls already executed. The center crosshair is your aim, not a default answer. Judge the previous action using visible change; if evidence is missing use uncertain. Growing cracks support continuing to mine. A broken block and a collected drop are distinct. Report one short sentence of observable evidence in note. Return only one JSON object with keys note, effect, intent, target, point. effect: progress, stalled, or uncertain. intent: mine, pickup, approach, place, search, wait, or equip_1 through equip_9. target: block for mine/place, drop for pickup, block or drop for approach, none for search. A drop is a small loose item. point: center of ONE chosen target in the newest full image, [x,y] scaled from 0 to 1000 left to right and top to bottom. Use null when there is no target. Exclude the HUD and held tool. The controller aims first, then mines, moves forward to approach or pick up, or places against a block. Re-localize after turns. If repeated attempts visibly fail, reassess the target, reach and tool."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"task\":\"Mine and collect four new dirt blocks.\",\"current_step\":24,\"last_prediction\":{\"intent\":\"mine\",\"effect\":\"progress\",\"note\":\"A hole is visible in the center of the dirt patch, indicating previous mining progress.\"},\"executed\":[{\"action\":{\"move\":\"none\",\"pitch\":0,\"yaw\":0,\"attack\":true,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":8,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":0,\"yaw\":0,\"attack\":true,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":12,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":5,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":16,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":20,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":20,\"executed_steps\":4}]}"
+            },
+            {
+              "type": "text",
+              "text": "Frame 9"
+            },
+            {
+              "type": "image",
+              "image": "frames/000009.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 10"
+            },
+            {
+              "type": "image",
+              "image": "frames/000010.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 11"
+            },
+            {
+              "type": "image",
+              "image": "frames/000011.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 12"
+            },
+            {
+              "type": "image",
+              "image": "frames/000012.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 13"
+            },
+            {
+              "type": "image",
+              "image": "frames/000013.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 14"
+            },
+            {
+              "type": "image",
+              "image": "frames/000014.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 15"
+            },
+            {
+              "type": "image",
+              "image": "frames/000015.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 16"
+            },
+            {
+              "type": "image",
+              "image": "frames/000016.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 17"
+            },
+            {
+              "type": "image",
+              "image": "frames/000017.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 18"
+            },
+            {
+              "type": "image",
+              "image": "frames/000018.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 19"
+            },
+            {
+              "type": "image",
+              "image": "frames/000019.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 20"
+            },
+            {
+              "type": "image",
+              "image": "frames/000020.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 21"
+            },
+            {
+              "type": "image",
+              "image": "frames/000021.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 22"
+            },
+            {
+              "type": "image",
+              "image": "frames/000022.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 23"
+            },
+            {
+              "type": "image",
+              "image": "frames/000023.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 24 (CURRENT)"
+            },
+            {
+              "type": "image",
+              "image": "frames/000024.png"
+            },
+            {
+              "type": "text",
+              "text": "Assess the last executed action and select your next target in CURRENT."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "{\"note\":\"A hole is visible in the dirt patch, indicating previous mining progress.\",\"effect\":\"progress\",\"intent\":\"mine\",\"target\":\"block\",\"point\":[500,450]}"
+        }
+      ],
+      "valid": true,
+      "error": null,
+      "generation": {
+        "input_tokens": 2186,
+        "generated_tokens": 680,
+        "reasoning_forced_close": true,
+        "reasoning_complete": true,
+        "reasoning_tokens": 640,
+        "final_tokens": 40,
+        "model_calls": 1
+      },
+      "grounding_pixels": {
+        "note": "A hole is visible in the dirt patch, indicating previous mining progress.",
+        "effect": "progress",
+        "intent": "mine",
+        "target": "block",
+        "point": [
+          224,
+          113
+        ]
+      },
+      "phase": "aim",
+      "executed": {
+        "action": {
+          "move": "none",
+          "pitch": -5,
+          "yaw": 0,
+          "attack": false,
+          "use": false,
+          "jump": false,
+          "hotbar": null
+        },
+        "start_step": 24,
+        "executed_steps": 4
+      },
+      "primitive_actions": [
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            0.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            0.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            0.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            0.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "next_step": 28,
+      "next_image": "frames/000028.png",
+      "stop_reason": null
+    },
+    {
+      "decision_index": 7,
+      "start_step": 28,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You play Minecraft using first-person RGB observations and a bounded keyboard/mouse controller. Use the user's objective and the newest image to choose one short intent. Earlier images show the effects of controls already executed. The center crosshair is your aim, not a default answer. Judge the previous action using visible change; if evidence is missing use uncertain. Growing cracks support continuing to mine. A broken block and a collected drop are distinct. Report one short sentence of observable evidence in note. Return only one JSON object with keys note, effect, intent, target, point. effect: progress, stalled, or uncertain. intent: mine, pickup, approach, place, search, wait, or equip_1 through equip_9. target: block for mine/place, drop for pickup, block or drop for approach, none for search. A drop is a small loose item. point: center of ONE chosen target in the newest full image, [x,y] scaled from 0 to 1000 left to right and top to bottom. Use null when there is no target. Exclude the HUD and held tool. The controller aims first, then mines, moves forward to approach or pick up, or places against a block. Re-localize after turns. If repeated attempts visibly fail, reassess the target, reach and tool."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"task\":\"Mine and collect four new dirt blocks.\",\"current_step\":28,\"last_prediction\":{\"intent\":\"mine\",\"effect\":\"progress\",\"note\":\"A hole is visible in the dirt patch, indicating previous mining progress.\"},\"executed\":[{\"action\":{\"move\":\"none\",\"pitch\":0,\"yaw\":0,\"attack\":true,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":12,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":5,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":16,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":20,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":20,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":0,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":24,\"executed_steps\":4}]}"
+            },
+            {
+              "type": "text",
+              "text": "Frame 13"
+            },
+            {
+              "type": "image",
+              "image": "frames/000013.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 14"
+            },
+            {
+              "type": "image",
+              "image": "frames/000014.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 15"
+            },
+            {
+              "type": "image",
+              "image": "frames/000015.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 16"
+            },
+            {
+              "type": "image",
+              "image": "frames/000016.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 17"
+            },
+            {
+              "type": "image",
+              "image": "frames/000017.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 18"
+            },
+            {
+              "type": "image",
+              "image": "frames/000018.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 19"
+            },
+            {
+              "type": "image",
+              "image": "frames/000019.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 20"
+            },
+            {
+              "type": "image",
+              "image": "frames/000020.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 21"
+            },
+            {
+              "type": "image",
+              "image": "frames/000021.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 22"
+            },
+            {
+              "type": "image",
+              "image": "frames/000022.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 23"
+            },
+            {
+              "type": "image",
+              "image": "frames/000023.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 24"
+            },
+            {
+              "type": "image",
+              "image": "frames/000024.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 25"
+            },
+            {
+              "type": "image",
+              "image": "frames/000025.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 26"
+            },
+            {
+              "type": "image",
+              "image": "frames/000026.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 27"
+            },
+            {
+              "type": "image",
+              "image": "frames/000027.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 28 (CURRENT)"
+            },
+            {
+              "type": "image",
+              "image": "frames/000028.png"
+            },
+            {
+              "type": "text",
+              "text": "Assess the last executed action and select your next target in CURRENT."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "{\"note\":\"A hole is visible in the dirt patch, indicating previous mining progress.\",\"effect\":\"progress\",\"intent\":\"mine\",\"target\":\"block\",\"point\":[580,420]}"
+        }
+      ],
+      "valid": true,
+      "error": null,
+      "generation": {
+        "input_tokens": 2185,
+        "generated_tokens": 680,
+        "reasoning_forced_close": true,
+        "reasoning_complete": true,
+        "reasoning_tokens": 640,
+        "final_tokens": 40,
+        "model_calls": 1
+      },
+      "grounding_pixels": {
+        "note": "A hole is visible in the dirt patch, indicating previous mining progress.",
+        "effect": "progress",
+        "intent": "mine",
+        "target": "block",
+        "point": [
+          259,
+          105
+        ]
+      },
+      "phase": "aim",
+      "executed": {
+        "action": {
+          "move": "none",
+          "pitch": -5,
+          "yaw": 5,
+          "attack": false,
+          "use": false,
+          "jump": false,
+          "hotbar": null
+        },
+        "start_step": 28,
+        "executed_steps": 4
+      },
+      "primitive_actions": [
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            1.25
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            1.25
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            1.25
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            1.25
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "next_step": 32,
+      "next_image": "frames/000032.png",
+      "stop_reason": null
+    },
+    {
+      "decision_index": 8,
+      "start_step": 32,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You play Minecraft using first-person RGB observations and a bounded keyboard/mouse controller. Use the user's objective and the newest image to choose one short intent. Earlier images show the effects of controls already executed. The center crosshair is your aim, not a default answer. Judge the previous action using visible change; if evidence is missing use uncertain. Growing cracks support continuing to mine. A broken block and a collected drop are distinct. Report one short sentence of observable evidence in note. Return only one JSON object with keys note, effect, intent, target, point. effect: progress, stalled, or uncertain. intent: mine, pickup, approach, place, search, wait, or equip_1 through equip_9. target: block for mine/place, drop for pickup, block or drop for approach, none for search. A drop is a small loose item. point: center of ONE chosen target in the newest full image, [x,y] scaled from 0 to 1000 left to right and top to bottom. Use null when there is no target. Exclude the HUD and held tool. The controller aims first, then mines, moves forward to approach or pick up, or places against a block. Re-localize after turns. If repeated attempts visibly fail, reassess the target, reach and tool."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"task\":\"Mine and collect four new dirt blocks.\",\"current_step\":32,\"last_prediction\":{\"intent\":\"mine\",\"effect\":\"progress\",\"note\":\"A hole is visible in the dirt patch, indicating previous mining progress.\"},\"executed\":[{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":5,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":16,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":20,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":20,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":0,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":24,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":5,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":28,\"executed_steps\":4}]}"
+            },
+            {
+              "type": "text",
+              "text": "Frame 17"
+            },
+            {
+              "type": "image",
+              "image": "frames/000017.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 18"
+            },
+            {
+              "type": "image",
+              "image": "frames/000018.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 19"
+            },
+            {
+              "type": "image",
+              "image": "frames/000019.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 20"
+            },
+            {
+              "type": "image",
+              "image": "frames/000020.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 21"
+            },
+            {
+              "type": "image",
+              "image": "frames/000021.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 22"
+            },
+            {
+              "type": "image",
+              "image": "frames/000022.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 23"
+            },
+            {
+              "type": "image",
+              "image": "frames/000023.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 24"
+            },
+            {
+              "type": "image",
+              "image": "frames/000024.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 25"
+            },
+            {
+              "type": "image",
+              "image": "frames/000025.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 26"
+            },
+            {
+              "type": "image",
+              "image": "frames/000026.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 27"
+            },
+            {
+              "type": "image",
+              "image": "frames/000027.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 28"
+            },
+            {
+              "type": "image",
+              "image": "frames/000028.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 29"
+            },
+            {
+              "type": "image",
+              "image": "frames/000029.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 30"
+            },
+            {
+              "type": "image",
+              "image": "frames/000030.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 31"
+            },
+            {
+              "type": "image",
+              "image": "frames/000031.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 32 (CURRENT)"
+            },
+            {
+              "type": "image",
+              "image": "frames/000032.png"
+            },
+            {
+              "type": "text",
+              "text": "Assess the last executed action and select your next target in CURRENT."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "{\"note\":\"A hole is visible in the dirt patch, indicating previous mining progress.\",\"effect\":\"progress\",\"intent\":\"mine\",\"target\":\"block\",\"point\":[500,500]}"
+        }
+      ],
+      "valid": true,
+      "error": null,
+      "generation": {
+        "input_tokens": 2185,
+        "generated_tokens": 680,
+        "reasoning_forced_close": true,
+        "reasoning_complete": true,
+        "reasoning_tokens": 640,
+        "final_tokens": 40,
+        "model_calls": 1
+      },
+      "grounding_pixels": {
+        "note": "A hole is visible in the dirt patch, indicating previous mining progress.",
+        "effect": "progress",
+        "intent": "mine",
+        "target": "block",
+        "point": [
+          224,
+          126
+        ]
+      },
+      "phase": "mine",
+      "executed": {
+        "action": {
+          "move": "none",
+          "pitch": 0,
+          "yaw": 0,
+          "attack": true,
+          "use": false,
+          "jump": false,
+          "hotbar": null
+        },
+        "start_step": 32,
+        "executed_steps": 4
+      },
+      "primitive_actions": [
+        {
+          "attack": 1,
+          "back": 0,
+          "camera": [
+            0.0,
+            0.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 1,
+          "back": 0,
+          "camera": [
+            0.0,
+            0.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 1,
+          "back": 0,
+          "camera": [
+            0.0,
+            0.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 1,
+          "back": 0,
+          "camera": [
+            0.0,
+            0.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "next_step": 36,
+      "next_image": "frames/000036.png",
+      "stop_reason": null
+    },
+    {
+      "decision_index": 9,
+      "start_step": 36,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You play Minecraft using first-person RGB observations and a bounded keyboard/mouse controller. Use the user's objective and the newest image to choose one short intent. Earlier images show the effects of controls already executed. The center crosshair is your aim, not a default answer. Judge the previous action using visible change; if evidence is missing use uncertain. Growing cracks support continuing to mine. A broken block and a collected drop are distinct. Report one short sentence of observable evidence in note. Return only one JSON object with keys note, effect, intent, target, point. effect: progress, stalled, or uncertain. intent: mine, pickup, approach, place, search, wait, or equip_1 through equip_9. target: block for mine/place, drop for pickup, block or drop for approach, none for search. A drop is a small loose item. point: center of ONE chosen target in the newest full image, [x,y] scaled from 0 to 1000 left to right and top to bottom. Use null when there is no target. Exclude the HUD and held tool. The controller aims first, then mines, moves forward to approach or pick up, or places against a block. Re-localize after turns. If repeated attempts visibly fail, reassess the target, reach and tool."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"task\":\"Mine and collect four new dirt blocks.\",\"current_step\":36,\"last_prediction\":{\"intent\":\"mine\",\"effect\":\"progress\",\"note\":\"A hole is visible in the dirt patch, indicating previous mining progress.\"},\"executed\":[{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":20,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":20,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":0,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":24,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":5,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":28,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":0,\"yaw\":0,\"attack\":true,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":32,\"executed_steps\":4}]}"
+            },
+            {
+              "type": "text",
+              "text": "Frame 21"
+            },
+            {
+              "type": "image",
+              "image": "frames/000021.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 22"
+            },
+            {
+              "type": "image",
+              "image": "frames/000022.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 23"
+            },
+            {
+              "type": "image",
+              "image": "frames/000023.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 24"
+            },
+            {
+              "type": "image",
+              "image": "frames/000024.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 25"
+            },
+            {
+              "type": "image",
+              "image": "frames/000025.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 26"
+            },
+            {
+              "type": "image",
+              "image": "frames/000026.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 27"
+            },
+            {
+              "type": "image",
+              "image": "frames/000027.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 28"
+            },
+            {
+              "type": "image",
+              "image": "frames/000028.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 29"
+            },
+            {
+              "type": "image",
+              "image": "frames/000029.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 30"
+            },
+            {
+              "type": "image",
+              "image": "frames/000030.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 31"
+            },
+            {
+              "type": "image",
+              "image": "frames/000031.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 32"
+            },
+            {
+              "type": "image",
+              "image": "frames/000032.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 33"
+            },
+            {
+              "type": "image",
+              "image": "frames/000033.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 34"
+            },
+            {
+              "type": "image",
+              "image": "frames/000034.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 35"
+            },
+            {
+              "type": "image",
+              "image": "frames/000035.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 36 (CURRENT)"
+            },
+            {
+              "type": "image",
+              "image": "frames/000036.png"
+            },
+            {
+              "type": "text",
+              "text": "Assess the last executed action and select your next target in CURRENT."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "{\"note\":\"The hole in the dirt patch has expanded significantly, with several blocks removed, leaving a few dirt blocks remaining around.\",\"effect\":\"progress\",\"intent\":\"mine\",\"target\":\"block\",\"point\":[500,500]}"
+        }
+      ],
+      "valid": true,
+      "error": null,
+      "generation": {
+        "input_tokens": 2185,
+        "generated_tokens": 690,
+        "reasoning_forced_close": true,
+        "reasoning_complete": true,
+        "reasoning_tokens": 640,
+        "final_tokens": 50,
+        "model_calls": 1
+      },
+      "grounding_pixels": {
+        "note": "The hole in the dirt patch has expanded significantly, with several blocks removed, leaving a few dirt blocks remaining around.",
+        "effect": "progress",
+        "intent": "mine",
+        "target": "block",
+        "point": [
+          224,
+          126
+        ]
+      },
+      "phase": "mine",
+      "executed": {
+        "action": {
+          "move": "none",
+          "pitch": 0,
+          "yaw": 0,
+          "attack": true,
+          "use": false,
+          "jump": false,
+          "hotbar": null
+        },
+        "start_step": 36,
+        "executed_steps": 4
+      },
+      "primitive_actions": [
+        {
+          "attack": 1,
+          "back": 0,
+          "camera": [
+            0.0,
+            0.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 1,
+          "back": 0,
+          "camera": [
+            0.0,
+            0.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 1,
+          "back": 0,
+          "camera": [
+            0.0,
+            0.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 1,
+          "back": 0,
+          "camera": [
+            0.0,
+            0.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "next_step": 40,
+      "next_image": "frames/000040.png",
+      "stop_reason": null
+    },
+    {
+      "decision_index": 10,
+      "start_step": 40,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You play Minecraft using first-person RGB observations and a bounded keyboard/mouse controller. Use the user's objective and the newest image to choose one short intent. Earlier images show the effects of controls already executed. The center crosshair is your aim, not a default answer. Judge the previous action using visible change; if evidence is missing use uncertain. Growing cracks support continuing to mine. A broken block and a collected drop are distinct. Report one short sentence of observable evidence in note. Return only one JSON object with keys note, effect, intent, target, point. effect: progress, stalled, or uncertain. intent: mine, pickup, approach, place, search, wait, or equip_1 through equip_9. target: block for mine/place, drop for pickup, block or drop for approach, none for search. A drop is a small loose item. point: center of ONE chosen target in the newest full image, [x,y] scaled from 0 to 1000 left to right and top to bottom. Use null when there is no target. Exclude the HUD and held tool. The controller aims first, then mines, moves forward to approach or pick up, or places against a block. Re-localize after turns. If repeated attempts visibly fail, reassess the target, reach and tool."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"task\":\"Mine and collect four new dirt blocks.\",\"current_step\":40,\"last_prediction\":{\"intent\":\"mine\",\"effect\":\"progress\",\"note\":\"The hole in the dirt patch has expanded significantly, with several blocks removed, leaving a few dirt blocks remaining around.\"},\"executed\":[{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":0,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":24,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":5,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":28,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":0,\"yaw\":0,\"attack\":true,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":32,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":0,\"yaw\":0,\"attack\":true,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":36,\"executed_steps\":4}]}"
+            },
+            {
+              "type": "text",
+              "text": "Frame 25"
+            },
+            {
+              "type": "image",
+              "image": "frames/000025.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 26"
+            },
+            {
+              "type": "image",
+              "image": "frames/000026.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 27"
+            },
+            {
+              "type": "image",
+              "image": "frames/000027.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 28"
+            },
+            {
+              "type": "image",
+              "image": "frames/000028.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 29"
+            },
+            {
+              "type": "image",
+              "image": "frames/000029.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 30"
+            },
+            {
+              "type": "image",
+              "image": "frames/000030.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 31"
+            },
+            {
+              "type": "image",
+              "image": "frames/000031.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 32"
+            },
+            {
+              "type": "image",
+              "image": "frames/000032.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 33"
+            },
+            {
+              "type": "image",
+              "image": "frames/000033.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 34"
+            },
+            {
+              "type": "image",
+              "image": "frames/000034.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 35"
+            },
+            {
+              "type": "image",
+              "image": "frames/000035.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 36"
+            },
+            {
+              "type": "image",
+              "image": "frames/000036.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 37"
+            },
+            {
+              "type": "image",
+              "image": "frames/000037.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 38"
+            },
+            {
+              "type": "image",
+              "image": "frames/000038.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 39"
+            },
+            {
+              "type": "image",
+              "image": "frames/000039.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 40 (CURRENT)"
+            },
+            {
+              "type": "image",
+              "image": "frames/000040.png"
+            },
+            {
+              "type": "text",
+              "text": "Assess the last executed action and select your next target in CURRENT."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "{\"note\":\"The hole in the dirt patch has expanded, leaving two dirt blocks remaining near the bottom left.\",\"effect\":\"progress\",\"intent\":\"mine\",\"target\":\"block\",\"point\":[450,700]}"
+        }
+      ],
+      "valid": true,
+      "error": null,
+      "generation": {
+        "input_tokens": 2193,
+        "generated_tokens": 685,
+        "reasoning_forced_close": true,
+        "reasoning_complete": true,
+        "reasoning_tokens": 640,
+        "final_tokens": 45,
+        "model_calls": 1
+      },
+      "grounding_pixels": {
+        "note": "The hole in the dirt patch has expanded, leaving two dirt blocks remaining near the bottom left.",
+        "effect": "progress",
+        "intent": "mine",
+        "target": "block",
+        "point": [
+          201,
+          176
+        ]
+      },
+      "phase": "aim",
+      "executed": {
+        "action": {
+          "move": "none",
+          "pitch": 20,
+          "yaw": -5,
+          "attack": false,
+          "use": false,
+          "jump": false,
+          "hotbar": null
+        },
+        "start_step": 40,
+        "executed_steps": 4
+      },
+      "primitive_actions": [
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            5.0,
+            -1.25
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            5.0,
+            -1.25
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            5.0,
+            -1.25
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            5.0,
+            -1.25
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "next_step": 44,
+      "next_image": "frames/000044.png",
+      "stop_reason": null
+    },
+    {
+      "decision_index": 11,
+      "start_step": 44,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You play Minecraft using first-person RGB observations and a bounded keyboard/mouse controller. Use the user's objective and the newest image to choose one short intent. Earlier images show the effects of controls already executed. The center crosshair is your aim, not a default answer. Judge the previous action using visible change; if evidence is missing use uncertain. Growing cracks support continuing to mine. A broken block and a collected drop are distinct. Report one short sentence of observable evidence in note. Return only one JSON object with keys note, effect, intent, target, point. effect: progress, stalled, or uncertain. intent: mine, pickup, approach, place, search, wait, or equip_1 through equip_9. target: block for mine/place, drop for pickup, block or drop for approach, none for search. A drop is a small loose item. point: center of ONE chosen target in the newest full image, [x,y] scaled from 0 to 1000 left to right and top to bottom. Use null when there is no target. Exclude the HUD and held tool. The controller aims first, then mines, moves forward to approach or pick up, or places against a block. Re-localize after turns. If repeated attempts visibly fail, reassess the target, reach and tool."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"task\":\"Mine and collect four new dirt blocks.\",\"current_step\":44,\"last_prediction\":{\"intent\":\"mine\",\"effect\":\"progress\",\"note\":\"The hole in the dirt patch has expanded, leaving two dirt blocks remaining near the bottom left.\"},\"executed\":[{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":5,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":28,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":0,\"yaw\":0,\"attack\":true,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":32,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":0,\"yaw\":0,\"attack\":true,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":36,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":20,\"yaw\":-5,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":40,\"executed_steps\":4}]}"
+            },
+            {
+              "type": "text",
+              "text": "Frame 29"
+            },
+            {
+              "type": "image",
+              "image": "frames/000029.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 30"
+            },
+            {
+              "type": "image",
+              "image": "frames/000030.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 31"
+            },
+            {
+              "type": "image",
+              "image": "frames/000031.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 32"
+            },
+            {
+              "type": "image",
+              "image": "frames/000032.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 33"
+            },
+            {
+              "type": "image",
+              "image": "frames/000033.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 34"
+            },
+            {
+              "type": "image",
+              "image": "frames/000034.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 35"
+            },
+            {
+              "type": "image",
+              "image": "frames/000035.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 36"
+            },
+            {
+              "type": "image",
+              "image": "frames/000036.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 37"
+            },
+            {
+              "type": "image",
+              "image": "frames/000037.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 38"
+            },
+            {
+              "type": "image",
+              "image": "frames/000038.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 39"
+            },
+            {
+              "type": "image",
+              "image": "frames/000039.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 40"
+            },
+            {
+              "type": "image",
+              "image": "frames/000040.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 41"
+            },
+            {
+              "type": "image",
+              "image": "frames/000041.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 42"
+            },
+            {
+              "type": "image",
+              "image": "frames/000042.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 43"
+            },
+            {
+              "type": "image",
+              "image": "frames/000043.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 44 (CURRENT)"
+            },
+            {
+              "type": "image",
+              "image": "frames/000044.png"
+            },
+            {
+              "type": "text",
+              "text": "Assess the last executed action and select your next target in CURRENT."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "{\"note\":\"The middle dirt block has been removed, leaving two dirt blocks remaining in the row.\",\"effect\":\"progress\",\"intent\":\"mine\",\"target\":\"block\",\"point\":[650,450]}"
+        }
+      ],
+      "valid": true,
+      "error": null,
+      "generation": {
+        "input_tokens": 2190,
+        "generated_tokens": 683,
+        "reasoning_forced_close": true,
+        "reasoning_complete": true,
+        "reasoning_tokens": 640,
+        "final_tokens": 43,
+        "model_calls": 1
+      },
+      "grounding_pixels": {
+        "note": "The middle dirt block has been removed, leaving two dirt blocks remaining in the row.",
+        "effect": "progress",
+        "intent": "mine",
+        "target": "block",
+        "point": [
+          291,
+          113
+        ]
+      },
+      "phase": "aim",
+      "executed": {
+        "action": {
+          "move": "none",
+          "pitch": -5,
+          "yaw": 20,
+          "attack": false,
+          "use": false,
+          "jump": false,
+          "hotbar": null
+        },
+        "start_step": 44,
+        "executed_steps": 4
+      },
+      "primitive_actions": [
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "next_step": 48,
+      "next_image": "frames/000048.png",
+      "stop_reason": null
+    },
+    {
+      "decision_index": 12,
+      "start_step": 48,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You play Minecraft using first-person RGB observations and a bounded keyboard/mouse controller. Use the user's objective and the newest image to choose one short intent. Earlier images show the effects of controls already executed. The center crosshair is your aim, not a default answer. Judge the previous action using visible change; if evidence is missing use uncertain. Growing cracks support continuing to mine. A broken block and a collected drop are distinct. Report one short sentence of observable evidence in note. Return only one JSON object with keys note, effect, intent, target, point. effect: progress, stalled, or uncertain. intent: mine, pickup, approach, place, search, wait, or equip_1 through equip_9. target: block for mine/place, drop for pickup, block or drop for approach, none for search. A drop is a small loose item. point: center of ONE chosen target in the newest full image, [x,y] scaled from 0 to 1000 left to right and top to bottom. Use null when there is no target. Exclude the HUD and held tool. The controller aims first, then mines, moves forward to approach or pick up, or places against a block. Re-localize after turns. If repeated attempts visibly fail, reassess the target, reach and tool."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"task\":\"Mine and collect four new dirt blocks.\",\"current_step\":48,\"last_prediction\":{\"intent\":\"mine\",\"effect\":\"progress\",\"note\":\"The middle dirt block has been removed, leaving two dirt blocks remaining in the row.\"},\"executed\":[{\"action\":{\"move\":\"none\",\"pitch\":0,\"yaw\":0,\"attack\":true,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":32,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":0,\"yaw\":0,\"attack\":true,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":36,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":20,\"yaw\":-5,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":40,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":20,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":44,\"executed_steps\":4}]}"
+            },
+            {
+              "type": "text",
+              "text": "Frame 33"
+            },
+            {
+              "type": "image",
+              "image": "frames/000033.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 34"
+            },
+            {
+              "type": "image",
+              "image": "frames/000034.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 35"
+            },
+            {
+              "type": "image",
+              "image": "frames/000035.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 36"
+            },
+            {
+              "type": "image",
+              "image": "frames/000036.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 37"
+            },
+            {
+              "type": "image",
+              "image": "frames/000037.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 38"
+            },
+            {
+              "type": "image",
+              "image": "frames/000038.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 39"
+            },
+            {
+              "type": "image",
+              "image": "frames/000039.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 40"
+            },
+            {
+              "type": "image",
+              "image": "frames/000040.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 41"
+            },
+            {
+              "type": "image",
+              "image": "frames/000041.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 42"
+            },
+            {
+              "type": "image",
+              "image": "frames/000042.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 43"
+            },
+            {
+              "type": "image",
+              "image": "frames/000043.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 44"
+            },
+            {
+              "type": "image",
+              "image": "frames/000044.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 45"
+            },
+            {
+              "type": "image",
+              "image": "frames/000045.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 46"
+            },
+            {
+              "type": "image",
+              "image": "frames/000046.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 47"
+            },
+            {
+              "type": "image",
+              "image": "frames/000047.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 48 (CURRENT)"
+            },
+            {
+              "type": "image",
+              "image": "frames/000048.png"
+            },
+            {
+              "type": "text",
+              "text": "Assess the last executed action and select your next target in CURRENT."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "{\"note\":\"The middle dirt block is gone, leaving two dirt blocks remaining on the left and right of the hole.\",\"effect\":\"progress\",\"intent\":\"mine\",\"target\":\"block\",\"point\":[350,750]}"
+        }
+      ],
+      "valid": true,
+      "error": null,
+      "generation": {
+        "input_tokens": 2189,
+        "generated_tokens": 687,
+        "reasoning_forced_close": true,
+        "reasoning_complete": true,
+        "reasoning_tokens": 640,
+        "final_tokens": 47,
+        "model_calls": 1
+      },
+      "grounding_pixels": {
+        "note": "The middle dirt block is gone, leaving two dirt blocks remaining on the left and right of the hole.",
+        "effect": "progress",
+        "intent": "mine",
+        "target": "block",
+        "point": [
+          156,
+          188
+        ]
+      },
+      "phase": "aim",
+      "executed": {
+        "action": {
+          "move": "none",
+          "pitch": 20,
+          "yaw": -20,
+          "attack": false,
+          "use": false,
+          "jump": false,
+          "hotbar": null
+        },
+        "start_step": 48,
+        "executed_steps": 4
+      },
+      "primitive_actions": [
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            5.0,
+            -5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            5.0,
+            -5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            5.0,
+            -5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            5.0,
+            -5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "next_step": 52,
+      "next_image": "frames/000052.png",
+      "stop_reason": null
+    },
+    {
+      "decision_index": 13,
+      "start_step": 52,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You play Minecraft using first-person RGB observations and a bounded keyboard/mouse controller. Use the user's objective and the newest image to choose one short intent. Earlier images show the effects of controls already executed. The center crosshair is your aim, not a default answer. Judge the previous action using visible change; if evidence is missing use uncertain. Growing cracks support continuing to mine. A broken block and a collected drop are distinct. Report one short sentence of observable evidence in note. Return only one JSON object with keys note, effect, intent, target, point. effect: progress, stalled, or uncertain. intent: mine, pickup, approach, place, search, wait, or equip_1 through equip_9. target: block for mine/place, drop for pickup, block or drop for approach, none for search. A drop is a small loose item. point: center of ONE chosen target in the newest full image, [x,y] scaled from 0 to 1000 left to right and top to bottom. Use null when there is no target. Exclude the HUD and held tool. The controller aims first, then mines, moves forward to approach or pick up, or places against a block. Re-localize after turns. If repeated attempts visibly fail, reassess the target, reach and tool."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"task\":\"Mine and collect four new dirt blocks.\",\"current_step\":52,\"last_prediction\":{\"intent\":\"mine\",\"effect\":\"progress\",\"note\":\"The middle dirt block is gone, leaving two dirt blocks remaining on the left and right of the hole.\"},\"executed\":[{\"action\":{\"move\":\"none\",\"pitch\":0,\"yaw\":0,\"attack\":true,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":36,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":20,\"yaw\":-5,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":40,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":20,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":44,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":20,\"yaw\":-20,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":48,\"executed_steps\":4}]}"
+            },
+            {
+              "type": "text",
+              "text": "Frame 37"
+            },
+            {
+              "type": "image",
+              "image": "frames/000037.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 38"
+            },
+            {
+              "type": "image",
+              "image": "frames/000038.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 39"
+            },
+            {
+              "type": "image",
+              "image": "frames/000039.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 40"
+            },
+            {
+              "type": "image",
+              "image": "frames/000040.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 41"
+            },
+            {
+              "type": "image",
+              "image": "frames/000041.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 42"
+            },
+            {
+              "type": "image",
+              "image": "frames/000042.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 43"
+            },
+            {
+              "type": "image",
+              "image": "frames/000043.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 44"
+            },
+            {
+              "type": "image",
+              "image": "frames/000044.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 45"
+            },
+            {
+              "type": "image",
+              "image": "frames/000045.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 46"
+            },
+            {
+              "type": "image",
+              "image": "frames/000046.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 47"
+            },
+            {
+              "type": "image",
+              "image": "frames/000047.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 48"
+            },
+            {
+              "type": "image",
+              "image": "frames/000048.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 49"
+            },
+            {
+              "type": "image",
+              "image": "frames/000049.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 50"
+            },
+            {
+              "type": "image",
+              "image": "frames/000050.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 51"
+            },
+            {
+              "type": "image",
+              "image": "frames/000051.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 52 (CURRENT)"
+            },
+            {
+              "type": "image",
+              "image": "frames/000052.png"
+            },
+            {
+              "type": "text",
+              "text": "Assess the last executed action and select your next target in CURRENT."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "{\"note\":\"The dirt block on the right of the hole is visible and ready to be mined.\",\"effect\":\"progress\",\"intent\":\"mine\",\"target\":\"block\",\"point\":[650,450]}"
+        }
+      ],
+      "valid": true,
+      "error": null,
+      "generation": {
+        "input_tokens": 2195,
+        "generated_tokens": 683,
+        "reasoning_forced_close": true,
+        "reasoning_complete": true,
+        "reasoning_tokens": 640,
+        "final_tokens": 43,
+        "model_calls": 1
+      },
+      "grounding_pixels": {
+        "note": "The dirt block on the right of the hole is visible and ready to be mined.",
+        "effect": "progress",
+        "intent": "mine",
+        "target": "block",
+        "point": [
+          291,
+          113
+        ]
+      },
+      "phase": "aim",
+      "executed": {
+        "action": {
+          "move": "none",
+          "pitch": -5,
+          "yaw": 20,
+          "attack": false,
+          "use": false,
+          "jump": false,
+          "hotbar": null
+        },
+        "start_step": 52,
+        "executed_steps": 4
+      },
+      "primitive_actions": [
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "next_step": 56,
+      "next_image": "frames/000056.png",
+      "stop_reason": null
+    },
+    {
+      "decision_index": 14,
+      "start_step": 56,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You play Minecraft using first-person RGB observations and a bounded keyboard/mouse controller. Use the user's objective and the newest image to choose one short intent. Earlier images show the effects of controls already executed. The center crosshair is your aim, not a default answer. Judge the previous action using visible change; if evidence is missing use uncertain. Growing cracks support continuing to mine. A broken block and a collected drop are distinct. Report one short sentence of observable evidence in note. Return only one JSON object with keys note, effect, intent, target, point. effect: progress, stalled, or uncertain. intent: mine, pickup, approach, place, search, wait, or equip_1 through equip_9. target: block for mine/place, drop for pickup, block or drop for approach, none for search. A drop is a small loose item. point: center of ONE chosen target in the newest full image, [x,y] scaled from 0 to 1000 left to right and top to bottom. Use null when there is no target. Exclude the HUD and held tool. The controller aims first, then mines, moves forward to approach or pick up, or places against a block. Re-localize after turns. If repeated attempts visibly fail, reassess the target, reach and tool."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"task\":\"Mine and collect four new dirt blocks.\",\"current_step\":56,\"last_prediction\":{\"intent\":\"mine\",\"effect\":\"progress\",\"note\":\"The dirt block on the right of the hole is visible and ready to be mined.\"},\"executed\":[{\"action\":{\"move\":\"none\",\"pitch\":20,\"yaw\":-5,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":40,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":20,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":44,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":20,\"yaw\":-20,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":48,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":20,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":52,\"executed_steps\":4}]}"
+            },
+            {
+              "type": "text",
+              "text": "Frame 41"
+            },
+            {
+              "type": "image",
+              "image": "frames/000041.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 42"
+            },
+            {
+              "type": "image",
+              "image": "frames/000042.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 43"
+            },
+            {
+              "type": "image",
+              "image": "frames/000043.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 44"
+            },
+            {
+              "type": "image",
+              "image": "frames/000044.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 45"
+            },
+            {
+              "type": "image",
+              "image": "frames/000045.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 46"
+            },
+            {
+              "type": "image",
+              "image": "frames/000046.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 47"
+            },
+            {
+              "type": "image",
+              "image": "frames/000047.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 48"
+            },
+            {
+              "type": "image",
+              "image": "frames/000048.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 49"
+            },
+            {
+              "type": "image",
+              "image": "frames/000049.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 50"
+            },
+            {
+              "type": "image",
+              "image": "frames/000050.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 51"
+            },
+            {
+              "type": "image",
+              "image": "frames/000051.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 52"
+            },
+            {
+              "type": "image",
+              "image": "frames/000052.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 53"
+            },
+            {
+              "type": "image",
+              "image": "frames/000053.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 54"
+            },
+            {
+              "type": "image",
+              "image": "frames/000054.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 55"
+            },
+            {
+              "type": "image",
+              "image": "frames/000055.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 56 (CURRENT)"
+            },
+            {
+              "type": "image",
+              "image": "frames/000056.png"
+            },
+            {
+              "type": "text",
+              "text": "Assess the last executed action and select your next target in CURRENT."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "{\"note\":\"The dirt block on the left of the hole is visible and ready to be mined.\",\"effect\":\"progress\",\"intent\":\"mine\",\"target\":\"block\",\"point\":[100,500]}"
+        }
+      ],
+      "valid": true,
+      "error": null,
+      "generation": {
+        "input_tokens": 2192,
+        "generated_tokens": 683,
+        "reasoning_forced_close": true,
+        "reasoning_complete": true,
+        "reasoning_tokens": 640,
+        "final_tokens": 43,
+        "model_calls": 1
+      },
+      "grounding_pixels": {
+        "note": "The dirt block on the left of the hole is visible and ready to be mined.",
+        "effect": "progress",
+        "intent": "mine",
+        "target": "block",
+        "point": [
+          45,
+          126
+        ]
+      },
+      "phase": "aim",
+      "executed": {
+        "action": {
+          "move": "none",
+          "pitch": 0,
+          "yaw": -20,
+          "attack": false,
+          "use": false,
+          "jump": false,
+          "hotbar": null
+        },
+        "start_step": 56,
+        "executed_steps": 4
+      },
+      "primitive_actions": [
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            0.0,
+            -5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            0.0,
+            -5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            0.0,
+            -5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            0.0,
+            -5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "next_step": 60,
+      "next_image": "frames/000060.png",
+      "stop_reason": null
+    },
+    {
+      "decision_index": 15,
+      "start_step": 60,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You play Minecraft using first-person RGB observations and a bounded keyboard/mouse controller. Use the user's objective and the newest image to choose one short intent. Earlier images show the effects of controls already executed. The center crosshair is your aim, not a default answer. Judge the previous action using visible change; if evidence is missing use uncertain. Growing cracks support continuing to mine. A broken block and a collected drop are distinct. Report one short sentence of observable evidence in note. Return only one JSON object with keys note, effect, intent, target, point. effect: progress, stalled, or uncertain. intent: mine, pickup, approach, place, search, wait, or equip_1 through equip_9. target: block for mine/place, drop for pickup, block or drop for approach, none for search. A drop is a small loose item. point: center of ONE chosen target in the newest full image, [x,y] scaled from 0 to 1000 left to right and top to bottom. Use null when there is no target. Exclude the HUD and held tool. The controller aims first, then mines, moves forward to approach or pick up, or places against a block. Re-localize after turns. If repeated attempts visibly fail, reassess the target, reach and tool."
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"task\":\"Mine and collect four new dirt blocks.\",\"current_step\":60,\"last_prediction\":{\"intent\":\"mine\",\"effect\":\"progress\",\"note\":\"The dirt block on the left of the hole is visible and ready to be mined.\"},\"executed\":[{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":20,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":44,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":20,\"yaw\":-20,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":48,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":-5,\"yaw\":20,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":52,\"executed_steps\":4},{\"action\":{\"move\":\"none\",\"pitch\":0,\"yaw\":-20,\"attack\":false,\"use\":false,\"jump\":false,\"hotbar\":null},\"start_step\":56,\"executed_steps\":4}]}"
+            },
+            {
+              "type": "text",
+              "text": "Frame 45"
+            },
+            {
+              "type": "image",
+              "image": "frames/000045.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 46"
+            },
+            {
+              "type": "image",
+              "image": "frames/000046.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 47"
+            },
+            {
+              "type": "image",
+              "image": "frames/000047.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 48"
+            },
+            {
+              "type": "image",
+              "image": "frames/000048.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 49"
+            },
+            {
+              "type": "image",
+              "image": "frames/000049.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 50"
+            },
+            {
+              "type": "image",
+              "image": "frames/000050.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 51"
+            },
+            {
+              "type": "image",
+              "image": "frames/000051.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 52"
+            },
+            {
+              "type": "image",
+              "image": "frames/000052.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 53"
+            },
+            {
+              "type": "image",
+              "image": "frames/000053.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 54"
+            },
+            {
+              "type": "image",
+              "image": "frames/000054.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 55"
+            },
+            {
+              "type": "image",
+              "image": "frames/000055.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 56"
+            },
+            {
+              "type": "image",
+              "image": "frames/000056.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 57"
+            },
+            {
+              "type": "image",
+              "image": "frames/000057.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 58"
+            },
+            {
+              "type": "image",
+              "image": "frames/000058.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 59"
+            },
+            {
+              "type": "image",
+              "image": "frames/000059.png"
+            },
+            {
+              "type": "text",
+              "text": "Frame 60 (CURRENT)"
+            },
+            {
+              "type": "image",
+              "image": "frames/000060.png"
+            },
+            {
+              "type": "text",
+              "text": "Assess the last executed action and select your next target in CURRENT."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "{\"note\":\"The dirt block to the left of the hole is visible and ready to be mined.\",\"effect\":\"progress\",\"intent\":\"mine\",\"target\":\"block\",\"point\":[150,450]}"
+        }
+      ],
+      "valid": true,
+      "error": null,
+      "generation": {
+        "input_tokens": 2192,
+        "generated_tokens": 683,
+        "reasoning_forced_close": true,
+        "reasoning_complete": true,
+        "reasoning_tokens": 640,
+        "final_tokens": 43,
+        "model_calls": 1
+      },
+      "grounding_pixels": {
+        "note": "The dirt block to the left of the hole is visible and ready to be mined.",
+        "effect": "progress",
+        "intent": "mine",
+        "target": "block",
+        "point": [
+          67,
+          113
+        ]
+      },
+      "phase": "aim",
+      "executed": {
+        "action": {
+          "move": "none",
+          "pitch": -5,
+          "yaw": -20,
+          "attack": false,
+          "use": false,
+          "jump": false,
+          "hotbar": null
+        },
+        "start_step": 60,
+        "executed_steps": 4
+      },
+      "primitive_actions": [
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            -5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            -5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            -5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "attack": 0,
+          "back": 0,
+          "camera": [
+            -1.25,
+            -5.0
+          ],
+          "chat": "",
+          "forward": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "inventory": 0,
+          "jump": 0,
+          "left": 0,
+          "mobs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pickItem": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "use": 0,
+          "voxels": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "next_step": 64,
+      "next_image": "frames/000064.png",
+      "stop_reason": "step_limit"
+    }
+  ],
+  "evaluation_after_episode": {
+    "steps": 64,
+    "decisions": 16,
+    "invalid": 0,
+    "phases": {
+      "aim": 12,
+      "mine": 4
+    },
+    "mined": 1,
+    "pickup": 0,
+    "inventory_dirt": 0,
+    "first_event_step": {
+      "mine_block": 20,
+      "pickup": null
+    },
+    "success": false,
+    "confirmed_new_items": 0,
+    "stop_reason": "step_limit",
+    "native_forced_close": 15
+  }
+}

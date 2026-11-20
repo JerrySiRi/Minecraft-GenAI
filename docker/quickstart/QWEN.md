@@ -1,5 +1,7 @@
 # Qwen2.5-VL-3B-Instruct inference deployment
 
+For the Delta A40 environment with Qwen2.5-VL-3B, Qwen3.5-2B and Qwen3.5-4B, see the [Delta simulator, GUI and 16-frame rollout instructions](../../experiments/quickstart/delta/README.md).
+
 Measured runtime evidence and limitations are recorded in [VALIDATION_QWEN.md](VALIDATION_QWEN.md).
 
 This deployment follows the proposal's frozen **B0** condition: one current full-frame RGB observation (448×252), the task text, and the last two executed actions with padding validity. Greedy decoding produces the existing strict action format. The executor applies each decision for up to four simulator steps, with a maximum 600-step episode. Invalid outputs consume a wait; there are no scripted action corrections. Environment telemetry is used only by the evaluator, never supplied to the model.

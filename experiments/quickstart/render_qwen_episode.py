@@ -36,6 +36,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--fps", type=int, default=20)
+    parser.add_argument("--annotated-only", action="store_true", help="Write just annotated.mp4")
     args = parser.parse_args()
     root, episode = args.run, args.run / "episode"
     if args.fps < 1:
@@ -62,11 +63,15 @@ def main():
             assert step not in by_step
             by_step[step] = decision
     assert len(by_step) == steps
-    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 18)
+    font = ImageFont.truetype("DejaVuSans.ttf", 18)
+
+    source_decisions = {row["start_step"]: row for row in decisions}
+    grounded = metadata["policy"].get("strategy") == "grounded"
+    canvas_size = (896, 752 if grounded else 672)
 
     def annotate(index):
         with Image.open(paths[index]) as source:
-            canvas = Image.new("RGB", (896, 672), "#111827")
+            canvas = Image.new("RGB", canvas_size, "#111827")
             canvas.paste(source.convert("RGB").resize((896, 504)), (0, 36))
         decision = by_step.get(index)
         if decision:
@@ -78,11 +83,25 @@ def main():
         else:
             description, buttons, latency = "Initial observation before the first model action", "", ""
         draw = ImageDraw.Draw(canvas)
-        label = metadata['policy'].get('display_label', 'Qwen2.5-VL-3B-Instruct')
-        lines = [(8, f"{label} | Step {index}/{steps}"),
+        label = metadata['policy'].get('display_label') or Path(metadata['policy'].get('model', 'Qwen2.5-VL-3B-Instruct')).name
+        window = metadata["policy"].get("history_frames")
+        context = f" | {window}-frame input" if window else ""
+        lines = [(8, f"{label}{context} | Step {index}/{steps}"),
                  (546, f"Task: {metadata['task']['text']}"), (571, description),
                  (596, buttons), (621, latency),
                  (646, f"Actual executed rollout | {args.fps} FPS replay; model thinking pauses omitted")]
+        if grounded:
+            issued = source_decisions.get(index)
+            active = issued or decision
+            metrics = active["model_metrics"]
+            grounding = metrics.get("grounding") or {}
+            point = grounding.get("point")
+            if issued and point:
+                x, y = point[0] * 2, 36 + point[1] * 2
+                draw.ellipse((x-7, y-7, x+7, y+7), outline="#31ffcc", width=3)
+            timing = f"Decision from frame {active['start_step']}"
+            lines.extend([(673, f"{timing} | phase={metrics['harness_phase']} | target={grounding.get('target')} | point={point}"),
+                          (698, f"Prior effect: {grounding.get('effect')} | {grounding.get('note', metrics.get('grounding_error') or '')}"[:88])])
         for y, text in lines:
             draw.text((12, y), text, font=font, fill="white")
         return canvas
@@ -92,8 +111,13 @@ def main():
             with Image.open(path) as source:
                 yield source.convert("RGB")
 
+    if args.annotated_only:
+        video = encode(root / "annotated.mp4", (annotate(i) for i in range(steps + 1)), canvas_size, args.fps)
+        assert video["frames"] == steps + 1
+        print(json.dumps(video))
+        return
     videos = [encode(root / "rollout.mp4", raw_frames(), (448, 252), args.fps),
-              encode(root / "annotated.mp4", (annotate(i) for i in range(steps + 1)), (896, 672), args.fps)]
+              encode(root / "annotated.mp4", (annotate(i) for i in range(steps + 1)), canvas_size, args.fps)]
     assert all(v["frames"] == steps + 1 for v in videos)
     annotate(0).save(root / "preview.png")
     shutil.copy2(paths[0], root / "initial.png")
@@ -114,7 +138,7 @@ def main():
         "previous_executed_actions": 2,
         "steps_per_decision_max": 4, "video": videos, "frame_action_alignment_verified": True,
         "versions": {p: importlib.metadata.version(p) for p in ("torch", "transformers", "accelerate", "av", "Pillow")},
-        "note": "Fresh closed-loop rollout: model actions were executed in the simulator. Video is a fixed-FPS replay of every saved observation, omitting model thinking pauses. Frozen base model, no Minecraft finetuning; this run is not a benchmark. Another Qwen process was resident on the same GPU.",
+        "note": "Fresh closed-loop rollout: model actions were executed in the simulator. Video is a fixed-FPS replay of every saved observation, omitting model thinking pauses. Frozen base model, no Minecraft finetuning; this run is not a benchmark.",
     }
     (root / "recording_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2), flush=True)

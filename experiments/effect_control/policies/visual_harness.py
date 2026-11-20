@@ -1,24 +1,28 @@
-"""Frozen Qwen grounding plus explicit, bounded visual control mechanics.
+"""Visual target selection and bounded keyboard/mouse control for frozen Qwen."""
 
-This is a separate system experiment, not the original B0/B2 policy or an SFT model.
-The only policy inputs are RGB images, task text and executed action history.
-"""
-
-from dataclasses import asdict
 import json
 import math
-import time
 
-from ..contracts import Action
+from dataclasses import asdict
+
+from ..contracts import Action, ParsedOutput
 
 
-def parse_grounding(text):
+INTENTS = {"mine", "pickup", "approach", "place", "search", "wait"}
+EQUIP = {f"equip_{slot}" for slot in range(1, 10)}
+
+
+def parse_grounding(text, *, model_output=False):
+    """Validate a model decision (0..1000 coordinates) or a legacy pixel record."""
     cleaned = text.strip()
     if cleaned.startswith('```') and cleaned.endswith('```'):
         cleaned = '\n'.join(cleaned.splitlines()[1:-1])
     value = json.loads(cleaned)
-    if not isinstance(value, dict) or set(value) != {'target', 'point', 'effect', 'note'}:
-        raise ValueError('Expected target, point, effect and note fields')
+    fields = {'target', 'point', 'effect', 'note'}
+    if model_output:
+        fields.add('intent')
+    if not isinstance(value, dict) or set(value) != fields:
+        raise ValueError(f'Expected fields {sorted(fields)}')
     if value['target'] not in ('block', 'drop', 'none'):
         raise ValueError('Unknown target type')
     if value['effect'] not in ('progress', 'stalled', 'uncertain'):
@@ -32,123 +36,123 @@ def parse_grounding(text):
     else:
         if not isinstance(point, list) or len(point) != 2:
             raise ValueError('Expected [x,y] point')
-        for component, limit in zip(point, (448, 252)):
-            if type(component) not in (int, float) or not math.isfinite(component) or not 0 <= component < limit:
+        limits = (1000, 1000) if model_output else (447, 251)
+        for component, limit in zip(point, limits):
+            if type(component) not in (int, float) or not math.isfinite(component) or not 0 <= component <= limit:
                 raise ValueError('Point outside the full image')
+        if model_output:
+            value['point'] = [round(point[0] * 447 / 1000), round(point[1] * 251 / 1000)]
+    if model_output:
+        intent = value['intent']
+        if not isinstance(intent, str) or intent not in INTENTS | EQUIP:
+            raise ValueError('Unknown intent')
+        allowed = {'mine': ('block',), 'place': ('block',), 'pickup': ('drop',),
+                   'approach': ('block', 'drop'), 'search': ('none',)}
+        if intent in allowed and value['target'] not in allowed[intent]:
+            raise ValueError('Intent and target disagree')
     return value
 
 
 def grounding_to_action(grounding):
-    """Camera angles derived from full-frame pixels and the configured 70-degree FOV."""
-    if grounding['target'] == 'none':
+    target = grounding['target']
+    intent = grounding.get('intent') or {'none': 'search', 'drop': 'pickup', 'block': 'mine'}[target]
+    if intent == 'wait':
+        return Action(), 'wait'
+    if intent in EQUIP:
+        return Action(hotbar=int(intent[-1])), 'equip'
+    if intent == 'search':
         return Action(yaw=20), 'search'
     x, y = grounding['point']
-    focal = 448 / (2 * math.tan(math.radians(70 / 2)))
-    yaw = math.degrees(math.atan((x - 224) / focal))
-    pitch = math.degrees(math.atan((y - 126) / focal))
+    # Minecraft's 70-degree vertical FOV projects the full 448 x 252 view.
+    focal = 126 / math.tan(math.radians(35))
 
-    def quantize(angle):
+    def quantize(offset):
+        angle = math.degrees(math.atan(offset / focal))
         if abs(angle) <= 3:
             return 0
         return (1 if angle > 0 else -1) * min((5, 20), key=lambda v: abs(abs(angle) - v))
 
-    pitch, yaw = quantize(pitch), quantize(yaw)
+    pitch, yaw = quantize(y - 126), quantize(x - 224)
+    # Walking into a nearby drop collects it, even when the item is below the crosshair.
+    if intent in ('pickup', 'approach') and abs(yaw) <= 5:
+        return Action(move='forward', pitch=pitch, yaw=yaw), intent
     if pitch or yaw:
         return Action(pitch=pitch, yaw=yaw), 'aim'
-    if grounding['target'] == 'block':
+    if intent == 'mine':
         return Action(attack=True), 'mine'
-    return Action(move='forward'), 'pickup'
+    if intent == 'place':
+        return Action(use=True), 'place'
+    return Action(move='forward'), intent
+
+
+SYSTEM_PROMPT = (
+    "You play Minecraft using first-person RGB observations and a bounded keyboard/mouse controller. "
+    "Use the user's objective and the newest image to choose one short intent. Earlier images show "
+    "the effects of controls already executed. The center crosshair is your aim, not a default answer. "
+    "Judge the previous action using visible change; if evidence is missing use uncertain. "
+    "Growing cracks support continuing to mine. A broken block and a collected drop are distinct. "
+    "Report one short sentence of observable evidence in note. "
+    "Return only one JSON object with keys note, effect, intent, target, point. "
+    "effect: progress, stalled, or uncertain. intent: mine, pickup, approach, place, search, wait, "
+    "or equip_1 through equip_9. target: block for mine/place, drop for pickup, block or drop "
+    "for approach, none for search. A drop is a small loose item. "
+    "point: center of ONE chosen target in the newest full image, [x,y] scaled from 0 to 1000 "
+    "left to right and top to bottom. Use null when there is no target. Exclude the HUD and held tool. "
+    "The controller aims first, then mines, moves forward to approach or pick up, or places against a block. "
+    "Re-localize after turns. If repeated attempts visibly fail, reassess the target, reach and tool."
+)
+
+
+def grounded_messages(value, previous):
+    history = value.window_actions or [r for r, valid in zip(value.previous_actions, value.action_valid) if valid]
+    # Reinsert only compact past predictions. Coordinates become stale after camera motion.
+    past = {k: previous[k] for k in ('intent', 'effect', 'note')} if previous else None
+    context = {'task': value.task_text, 'current_step': value.frame_steps[-1],
+               'last_prediction': past, 'executed': [asdict(record) for record in history]}
+    content = [{'type': 'text', 'text': json.dumps(context, separators=(',', ':'))}]
+    frames, steps = [], []
+    for image, step, valid in zip(value.images, value.frame_steps, value.frame_valid):
+        if valid:
+            frames.append(image)
+            steps.append(step)
+            label = f'Frame {step}' + (' (CURRENT)' if step == value.frame_steps[-1] else '')
+            content.extend([{'type': 'text', 'text': label}, {'type': 'image'}])
+    content.append({'type': 'text', 'text': 'Assess the last executed action and select your next target in CURRENT.'})
+    return frames, steps, [{'role': 'system', 'content': SYSTEM_PROMPT}, {'role': 'user', 'content': content}]
 
 
 class VisualHarnessPolicy:
-    def __init__(self, base_policy):
+    def __init__(self, base_policy, *, native_thinking=False, constrain=False):
         self.base = base_policy
-        self.previous_grounding = None
-        self.metadata = {**base_policy.metadata, 'name': 'qwen_visual_grounding_harness_v2',
-                         'display_label': 'Qwen VL 3B + visual harness',
-                         'experiment': 'frozen_Qwen_plus_visual_skill_controller_not_trained_B2',
-                         'controller': 'pixel-to-camera, centered block->attack, centered drop->forward, no target->scan',
-                         'raw_privileged_telemetry_input': False, 'max_new_tokens': 160,
-                         'max_format_retries': 1, 'image_history': 'previous and current full images; no crop or previous predicted coordinates',
-                         'horizontal_fov_degrees': 70,
-                         'aim_deadband_degrees': 3, 'primitive_steps_per_action_max': 4}
+        self.native_thinking = native_thinking
+        if native_thinking and base_policy.model.config.model_type != 'qwen3_5':
+            raise ValueError('Native thinking requires a Qwen3.5 checkpoint')
+        self.vocabulary = None
+        if constrain:
+            from llguidance.hf import from_tokenizer
+            vocab_size = base_policy.model.get_output_embeddings().weight.shape[0]
+            self.vocabulary = from_tokenizer(base_policy.processor.tokenizer, n_vocab=vocab_size)
+        self.metadata = {**base_policy.metadata, 'constrained_decoding': constrain, 'strategy': 'grounded',
+                         'experiment': 'frozen_visual_skill_controller', 'max_format_retries': 0,
+                         'coordinate_system': 'normalized 0..1000 to full-frame 448x252',
+                         'vertical_fov_degrees': 70, 'enable_thinking': native_thinking, 'prompt_version': 'grounded-roles-v1'}
         self.last_metrics = {}
 
     def predict(self, value):
-        import torch
-        from PIL import Image
-        # Remove padding; preserve each real decision boundary exactly once.
-        selected = []
-        seen = set()
-        for image, step, valid in zip(value.images, value.frame_steps, value.frame_valid):
-            if valid and step not in seen:
-                selected.append((step, image if isinstance(image, Image.Image) else Image.fromarray(image)))
-                seen.add(step)
-        selected = selected[-2:]
-        current = selected[-1][1]
-        if current.size != (448,252):
-            raise ValueError('Harness expects a 448x252 full view')
-        history = [{'action': asdict(a.action), 'steps': a.executed_steps, 'valid': valid}
-                   for a, valid in zip(value.previous_actions, value.action_valid)]
-        repeated = (all(value.action_valid) and value.previous_actions[0].action == value.previous_actions[1].action)
-        prompt = (
-            f'Task: {value.task_text}\n'
-            'You select a visible target for an external Minecraft controller. Do not output keyboard actions.\n'
-            'For collecting dirt, target an intact BROWN SPECKLED DIRT block, not gray stone, grass, or the held shovel. '
-            'A drop is a small loose item on the ground, not an intact floor block. '
-            'Prioritize loose target drops when visible; otherwise choose an accessible target block. '
-            'If no target is visible, say none so the controller looks around instead of walking blindly.\n'
-            'Return the CENTER of the selected target in the CURRENT FULL image, pixels x=0..447, y=0..251. '
-            'The crosshair is at (224,126). Choose the center of a visible BROWN target, not the crosshair or held tool. '
-            'The controller turns toward this point; when centered it holds LEFT mouse to mine a block, '
-            'or approaches a drop to pick it up automatically. Right click is NOT pickup. '
-            'Attack must continue across decisions until the block breaks; a partially mined block is not automatically stalled.\n'
-            f'Actually executed recent actions: {json.dumps(history)}\n'
-            f'Recent actions repeated: {repeated}. Use image changes to assess progress, not repetition alone. '
-            'If the selected target disappeared, find another visible target rather than reusing stale coordinates.\n'
-            'After turning right, a stationary target shifts LEFT in the image; after turning down it shifts UP. '
-            'When comparing images, always localize in the LAST image, which is CURRENT.\n'
-            'Return a JSON object with exactly four keys. '
-            'target: choose ONE word from block, drop, none. '
-            'point: two pixel NUMBERS [x,y] if a target is visible; otherwise null. '
-            'effect: choose ONE word from progress, stalled, uncertain. '
-            'note: a short description of the visible target. '
-            'Never copy a list of alternatives as a value. Do not output Markdown or extra keys.'
-        )
-        content, images = [], []
-        for step, image in selected:
-            content.extend([{'type':'text','text':f'Full image at step {step}' + (' (CURRENT)' if step==selected[-1][0] else '')}, {'type':'image'}])
-            images.append(image)
-        attempts = []
-        start = time.perf_counter()
-        grounding, error = None, None
-        for retry in range(2):
-            instruction = prompt if retry == 0 else prompt + '\nYour previous output had invalid structure. Return only the required JSON object.'
-            messages = [{'role':'user','content':content + [{'type':'text','text':instruction}]}]
-            text = self.base.processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-            inputs = self.base.processor(text=[text], images=images, padding=True, return_tensors='pt').to(self.base.model.device)
-            with torch.inference_mode():
-                generated = self.base.model.generate(**inputs, do_sample=False, max_new_tokens=160)
-            raw = self.base.processor.batch_decode(generated[:, inputs.input_ids.shape[1]:], skip_special_tokens=True)[0]
-            attempts.append({'raw_text':raw,'input_tokens':int(inputs.input_ids.shape[1]),
-                             'generated_tokens':int(generated.shape[1]-inputs.input_ids.shape[1]),
-                             'image_grid_thw':inputs.image_grid_thw.tolist()})
-            try:
-                grounding = parse_grounding(raw)
-                error = None
-                break
-            except (ValueError, TypeError) as exc:
-                error = str(exc)
-        if grounding is None:
-            action, phase = Action(), 'invalid_grounding_wait'
-        else:
+        current_step = value.frame_steps[-1]
+        previous = self.last_metrics.get('grounding') if current_step else None
+        frames, steps, messages = grounded_messages(value, previous)
+        raw = self.base.generate(frames, messages, native_thinking=self.native_thinking, vocabulary=self.vocabulary)
+        grounding = None
+        try:
+            grounding = parse_grounding(raw, model_output=True)
             action, phase = grounding_to_action(grounding)
-            self.previous_grounding = grounding
-        self.last_metrics = {'harness_phase':phase, 'grounding':grounding, 'grounding_error':error,
-                             'grounding_valid':grounding is not None, 'attempts':attempts,
-                             'image_count':len(images), 'history_frame_steps':[s for s,_ in selected],
-                             'prompt':prompt, 'seconds':time.perf_counter()-start,
-                             'input_tokens':attempts[-1]['input_tokens'],
-                             'generated_tokens':sum(a['generated_tokens'] for a in attempts)}
-        print(f"HARNESS step={value.frame_steps[-1]} phase={phase} target={grounding} action={action.to_text()}",flush=True)
-        return action.to_text()
+            result = ParsedOutput(raw, action, grounding['effect'])
+        except ValueError as exc:
+            phase = 'invalid_grounding_wait'
+            result = ParsedOutput(raw, Action(), error='reasoning_budget_exhausted' if self.base.last_metrics.get('reasoning_complete') is False else str(exc))
+        self.last_metrics = {**self.base.last_metrics, 'harness_phase': phase, 'grounding': grounding,
+                             'grounding_error': result.error, 'grounding_valid': result.valid,
+                             'image_count': len(frames), 'history_frame_steps': steps,
+                             'messages': messages, 'model_calls': 1}
+        return result

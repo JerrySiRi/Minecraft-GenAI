@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 from dataclasses import asdict
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -46,7 +47,7 @@ def main():
     parser.add_argument('--steps', type=int, default=256)
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--task', choices=TASKS, default='collect_dirt')
-    parser.add_argument('--model', type=Path, default=Path('/10623_GenAI/models/Qwen2.5-VL-3B-Instruct'))
+    parser.add_argument('--model', type=Path, default=Path(os.environ.get('MODEL_ROOT', '/models')) / 'Qwen2.5-VL-3B-Instruct')
     args = parser.parse_args()
     if not 1 <= args.steps <= 600 or len(set(args.modes)) != len(args.modes):
         parser.error('Use a 1..600 step budget and unique modes')
@@ -58,7 +59,7 @@ def main():
                                        'shared_guard':'death, unexpected relocation, arena exit',
                                        'harness_uses_privileged_policy_inputs':False,'training_performed':False})
     source_root = Path(__file__).resolve().parents[1]
-    for name in ['evaluation/episode_guard.py','evaluation/runner.py','executor.py','policies/visual_harness.py']:
+    for name in ['evaluation/episode_guard.py','evaluation/runner.py','executor.py','policies/visual_harness.py','policies/grounded_format.py']:
         destination=args.output/'source'/name
         destination.parent.mkdir(parents=True,exist_ok=True)
         shutil.copy2(source_root/'effect_control'/name,destination)
@@ -78,7 +79,7 @@ def main():
                     torch.cuda.synchronize()
                     deployment={'model':base.metadata,'parameters':sum(p.numel() for p in base.model.parameters()),
                                 'load_seconds':time.perf_counter()-start,'device':torch.cuda.get_device_name()}
-                policy=base if mode=='baseline' else VisualHarnessPolicy(base)
+                policy=base if mode=='baseline' else VisualHarnessPolicy(base, constrain=True)
                 save(folder/'deployment.json',deployment)
             logged=LoggedPolicy(policy,mode)
             env=None
@@ -86,7 +87,7 @@ def main():
             try:
                 env=make_env(task,args.seed)
                 torch.cuda.reset_peak_memory_stats()
-                result=run_episode(env,logged,task,condition='B2' if mode=='harness' else 'B0',
+                result=run_episode(env,logged,task,condition='G16' if mode=='harness' else 'T16',
                                    seed=args.seed,max_steps=args.steps,output=folder/'episode')
                 result['peak_cuda_bytes']=torch.cuda.max_memory_allocated()
                 save(folder/'result.json',result)

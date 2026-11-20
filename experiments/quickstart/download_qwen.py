@@ -13,9 +13,12 @@ import urllib.request
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--models-root", type=Path, default=Path(os.environ.get("MODEL_ROOT", "/models")))
+    manifests = {"Qwen2.5-VL-3B-Instruct": "qwen-assets.json",
+                 "Qwen3.5-2B": "Qwen3.5-2B-assets.json", "Qwen3.5-4B": "Qwen3.5-4B-assets.json"}
+    parser.add_argument("--model", choices=manifests, default="Qwen2.5-VL-3B-Instruct")
     args = parser.parse_args()
-    manifest = json.loads((Path(__file__).resolve().parents[2] / "docker/quickstart/qwen-assets.json").read_text())
-    root = args.models_root / "Qwen2.5-VL-3B-Instruct"
+    manifest = json.loads((Path(__file__).resolve().parents[2] / "docker/quickstart" / manifests[args.model]).read_text())
+    root = args.models_root / args.model
     root.mkdir(parents=True, exist_ok=True)
 
     def verify(path, entry):

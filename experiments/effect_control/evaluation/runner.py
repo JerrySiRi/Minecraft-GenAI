@@ -11,7 +11,7 @@ import traceback
 
 from .. import PROTOCOL_VERSION
 from ..actions import parse_output
-from ..contracts import CONDITIONS, MAX_STEPS
+from ..contracts import ROLLOUT_CONDITIONS, MAX_STEPS
 from ..env_factory import read_telemetry
 from ..executor import ActionExecutor
 from ..history import HistoryBuffer
@@ -80,9 +80,33 @@ class EpisodeRecorder:
         return name
 
 
+def trajectory_turn(index, metrics, decision, execution):
+    """Reconstruct the chat with episode-relative RGB paths and append observed consequences."""
+    messages = []
+    frames = iter(metrics["history_frame_steps"])
+    for message in metrics["messages"]:
+        content = message["content"]
+        if isinstance(content, list):
+            content = [({**part, "image": f"frames/{next(frames):06d}.png"}
+                        if part["type"] == "image" else part) for part in content]
+        messages.append({**message, "content": content})
+    messages.append({"role": "assistant", "content": decision.raw_text})
+    generation = {k: metrics[k] for k in ("model_calls", "input_tokens", "generated_tokens", "final_tokens",
+                                         "reasoning_tokens", "reasoning_complete", "reasoning_forced_close")
+                  if k in metrics}
+    record = execution.executed
+    end = record.start_step + record.executed_steps
+    return {"decision_index": index, "start_step": record.start_step, "messages": messages,
+            "valid": decision.valid, "error": decision.error, "generation": generation,
+            "grounding_pixels": metrics["grounding"],
+            "phase": metrics["harness_phase"], "executed": asdict(record),
+            "primitive_actions": [t.action for t in execution.transitions],
+            "next_step": end, "next_image": f"frames/{end:06d}.png", "stop_reason": execution.stop_reason}
+
+
 def run_episode(env, policy, task, *, condition="B0", seed=0, max_steps=MAX_STEPS,
                 output: Path, frame_writer=save_png):
-    if condition not in CONDITIONS or type(max_steps) is not int or not 1 <= max_steps <= MAX_STEPS:
+    if condition not in ROLLOUT_CONDITIONS or type(max_steps) is not int or not 1 <= max_steps <= MAX_STEPS:
         raise ValueError("Invalid condition or step budget")
     recorder = EpisodeRecorder(output, frame_writer)
     config = {"task": asdict(task), "condition": condition, "seed": seed,
@@ -101,7 +125,7 @@ def run_episode(env, policy, task, *, condition="B0", seed=0, max_steps=MAX_STEP
     steps, decisions, invalid = 0, 0, 0
     latencies = []
     evaluator = None
-    history = HistoryBuffer()
+    history = HistoryBuffer(primitive_history=condition in ("T16", "G16"))
     reason = "step_limit"
     status, error = "completed", None
     try:
@@ -149,7 +173,7 @@ def run_episode(env, policy, task, *, condition="B0", seed=0, max_steps=MAX_STEP
                 "decision_index": decisions, "start_step": start_step,
                 "frame_steps": value.frame_steps, "frame_valid": value.frame_valid,
                 "previous_actions": [asdict(a) for a in value.previous_actions],
-                "action_valid": value.action_valid, "raw_text": text, "effect": parsed.effect,
+                "action_valid": value.action_valid, "raw_text": parsed.raw_text, "effect": parsed.effect,
                 "parse_error": parsed.error, "action": asdict(parsed.action), "latency_seconds": elapsed,
                 "model_metrics": getattr(policy, "last_metrics", {}),
             })
@@ -160,7 +184,11 @@ def run_episode(env, policy, task, *, condition="B0", seed=0, max_steps=MAX_STEP
                 "decision_index": decisions - 1, **asdict(execution.executed),
                 "stop_reason": execution.stop_reason,
             })
-            history.append(execution.executed, execution.last_image)
+            metrics = getattr(policy, "last_metrics", {})
+            if "messages" in metrics and "grounding" in metrics:
+                recorder.append("trajectory.jsonl", trajectory_turn(decisions - 1, metrics, parsed, execution))
+            intermediate = [t.after_image for t in execution.transitions[:-1]] if history.primitive_history else ()
+            history.append(execution.executed, execution.last_image, intermediate)
             obs = {"image": execution.last_image}
             if execution.stop_reason:
                 reason = execution.stop_reason
