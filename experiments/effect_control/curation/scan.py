@@ -39,10 +39,16 @@ NAMES = [
     "dirt_use",
     "dirt_drop",
     "grass_mine",
+    "gui",
+    "interactions",
 ]
-TYPES = ["i4", "i4", "u2", "i2", "i2", "f4", "f4", "f4", "f4", "f4", "f4", "i4", "i4"] + ["i4"] * 9
+TYPES = (
+    ["i4", "i4", "u2", "i2", "i2", "f4", "f4", "f4", "f4", "f4", "f4", "i4", "i4"]
+    + ["i4"] * 9
+    + ["u1", "i4"]
+)
 DT = np.dtype(list(zip(NAMES, TYPES)))
-PACK = Struct("<iiHhhffffff" + "i" * 11)
+PACK = Struct("<iiHhhffffff" + "i" * 11 + "Bi")
 assert PACK.size == DT.itemsize
 FIELDS = STAT_KEYS + ("minecraft.mine_block:minecraft.grass_block",)
 MOVES = {"w": 1, "s": 2, "a": 4, "d": 8, "space": 16}
@@ -95,6 +101,20 @@ def compact(row, correction):
     stats = row["stats"]
     vals = [stats.get(k, 0) for k in FIELDS]
     vals[-1] += sum(stats.get(k, 0) for k in COMPETING)
+    interactions = sum(
+        v
+        for k, v in stats.items()
+        if k.startswith(
+            (
+                "minecraft.mine_block:",
+                "minecraft.craft_item:",
+                "minecraft.use_item:",
+                "minecraft.kill_entity:",
+                "minecraft.drop:",
+                "minecraft.pickup:",
+            )
+        )
+    )
     result = PACK.pack(
         row["tick"],
         row["serverTick"],
@@ -109,6 +129,8 @@ def compact(row, correction):
         row["pitch"],
         *inv,
         *vals,
+        row["isGuiOpen"],
+        interactions,
     )
     return result, correction
 

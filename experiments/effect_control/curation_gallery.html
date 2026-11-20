@@ -16,6 +16,7 @@
 </section>
 <div class="subgrid">
 <section class="details" aria-label="Selection details"><h2 id="source">Selection details</h2><p id="explanation"></p><p id="units" class="muted"></p><details id="decisionDetail" hidden><summary>Show decision start frames</summary><div id="decisions"></div></details>
+<div id="route" hidden><p id="routeStats"></p><p><button id="routeStart">路线起点</button> <button id="routeAction">首个接近动作</button> <button id="firstMine">首次挖掉方块</button></p></div>
 <p class="links"><a id="localLink" target="_blank" rel="noopener" hidden>Full local preview</a><a id="original" target="_blank" rel="noopener noreferrer" hidden>Full-resolution source</a></p></section>
 <section class="list"><div class="listhead"><h2 id="listTitle">Retained clips</h2><small id="splitLabel"></small></div><div class="items" id="items" aria-busy="false"></div><div class="pager"><button id="prev" disabled>Previous</button><small id="pageInfo" aria-live="polite"></small><button id="next" disabled>Next</button></div></section>
 </div>
@@ -41,11 +42,11 @@ function mountPlayer(id,title){
  container.querySelector("h2").textContent=title;
  const label=container.querySelector("small"),button=container.querySelector("button"),slider=container.querySelector("input"),clock=container.querySelector("output"),message=container.querySelector("p");
  slider.setAttribute("aria-label",title+" playback position");button.setAttribute("aria-label","Play "+title);
- let vid=container.querySelector("video"),start=0,end=0,run=0,mediaSerial=0;
+ let vid=container.querySelector("video"),start=0,end=0,run=0,mediaSerial=0,firstFrame=0,rate=20,pendingSeek=0;
  function notice(text){message.textContent=text;message.hidden=!text;}
  function controls(available){button.disabled=slider.disabled=!available;}
  function reset(text){
-  run++;mediaSerial++;vid.pause();const fresh=vid.cloneNode(false);
+  run++;mediaSerial++;pendingSeek=0;vid.pause();const fresh=vid.cloneNode(false);
   fresh.removeAttribute("src");fresh.removeAttribute("poster");vid.replaceWith(fresh);vid=fresh;
   slider.value=0;slider.max=1;clock.textContent="—";button.textContent="Play";controls(false);label.textContent="";notice(text);
  }
@@ -59,6 +60,7 @@ function mountPlayer(id,title){
   const before=id==="before", fps=Number(clip.fps)||20;
   const first=before?(clip.before_start??clip.start):clip.start, stop=before?(clip.before_end??clip.end):clip.end;
   if(!Number.isFinite(first)||!Number.isFinite(stop)||stop<=first){notice("No usable frame range.");return;}
+  firstFrame=first;rate=fps;
   label.textContent=frameRange(first,stop);
   const poster=url(before?clip.before_poster:clip.after_poster);
   if(poster)vid.poster=poster.href;
@@ -72,7 +74,7 @@ function mountPlayer(id,title){
    start=current.offset;end=start+(stop-first)/fps;slider.max=end-start;slider.value=0;clock.textContent="0s / "+dur(end-start);
    const source=new URL(current.href);source.hash="t="+start+","+end;
    const valid=()=>run===version&&mediaSerial===serial;
-   vid.onloadedmetadata=()=>{if(!valid())return;if(Number.isFinite(vid.duration)&&end>vid.duration+.10){load(index+1);return;}vid.currentTime=start;controls(true);};
+   vid.onloadedmetadata=()=>{if(!valid())return;if(Number.isFinite(vid.duration)&&end>vid.duration+.10){load(index+1);return;}vid.currentTime=start+pendingSeek;controls(true);};
    vid.onloadeddata=vid.onseeked=()=>{if(valid()&&!button.disabled){notice("");update();}};
    function clampEnd(){if(vid.currentTime>=end){vid.pause();vid.currentTime=Math.max(start,end-1/fps);return true;}return false;}
    function watchFrames(){if(!valid()||vid.paused)return;if(!clampEnd()&&vid.requestVideoFrameCallback)vid.requestVideoFrameCallback(watchFrames);}
@@ -86,7 +88,8 @@ function mountPlayer(id,title){
  }
  slider.oninput=()=>{vid.currentTime=start+Number(slider.value);};
  button.onclick=async()=>{if(!vid.paused){vid.pause();return;}if(vid.currentTime<start||vid.currentTime>=end-.055)vid.currentTime=start;try{await vid.play();}catch{notice("Playback failed. Try the full preview link.");}};
- return {select};
+ function seek(frame){pendingSeek=Math.max(0,Math.min((frame-firstFrame)/rate,end-start-1/rate));if(vid.readyState>=1)vid.currentTime=start+pendingSeek;}
+ return {select,seek};
 }
 const before=mountPlayer("before","Before · 筛前上下文"),after=mountPlayer("after","After · 筛后片段");
 const cache=new Map(), loads=new Map(), PAGE=25;
@@ -104,6 +107,12 @@ function choose(index){
  el("decisionDetail").hidden=true;el("decisionDetail").open=false;
  el("explanation").classList.toggle("reason",excluded&&!!c);
  const evidence=c?.reason||c?.evidence||"";
+ const route=!excluded&&c?.approach;
+ el("route").hidden=!route;
+ if(route){
+  el("routeStats").textContent="首次挖掘前 "+dur((route.site_frame-c.start)/20)+" · 起点距采掘站位 "+route.start_distance_blocks+" 格 · "+c.approach_count+" 个可训练接近动作，最远 "+route.max_supervised_distance_blocks+" 格。";
+  el("routeStart").onclick=()=>after.seek(c.start);el("routeAction").onclick=()=>after.seek(c.approach_frames[0]);el("firstMine").onclick=()=>after.seek(route.site_frame);
+ }
  el("explanation").textContent=typeof evidence==="string"?evidence:JSON.stringify(evidence);
  el("units").textContent=c?(excluded?"Excluded from training · 0 trainable decisions":unit(c.samples,"trainable four-step decision")+" within this retained clip")+" · "+splitName(c.split):"";
  if(c&&!excluded&&Array.isArray(c.kept_frames)&&c.kept_frames.length){el("decisions").textContent=c.kept_frames.map(n).join(" · ");el("decisionDetail").hidden=false;}
@@ -119,7 +128,7 @@ function render(page,rows,more){
   const b=document.createElement("button"),title=document.createElement("b"),info=document.createElement("small");b.className="item";
   title.textContent=c.source;title.title=c.source;
   const first=excluded?c.before_start:c.start,stop=excluded?c.before_end:c.end;
-  info.textContent=frameRange(first,stop)+" · "+(excluded?"excluded":unit(c.samples,"sample"))+" · "+splitName(c.split);
+  info.textContent=frameRange(first,stop)+" · "+(excluded?"excluded":unit(c.samples,"sample"))+" · "+splitName(c.split)+(c.approach_count?" · 接近 "+c.approach_count+" 个动作":"");
   b.append(title,info);b.onclick=()=>choose(i);el("items").append(b);
  });
  el("prev").disabled=page===0;el("next").disabled=!more;
@@ -151,6 +160,7 @@ function reset(id,pickMode=false){
  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.task===id)));
  const totals=split==="all"?info:info.splits?.[split];
  el("totals").textContent=rejected?unit(excludedForTask().filter(c=>split==="all"||split===c.split).length,"excluded example")+" · 0 trainable decisions":totals&&typeof totals==="object"?unit(totals.clips,"retained clip")+" · "+unit(totals.samples,"trainable four-step decision"):unit(info.clips,"retained clip")+" · "+unit(info.samples,"trainable four-step decision")+" across both splits";
+ if(!rejected&&totals?.approach_samples)el("totals").textContent+=" · "+totals.approach_clips+" 条接近路线，"+totals.approach_samples+" 个接近动作";
  el("listTitle").textContent=rejected?"Excluded examples":"Retained clips";el("splitLabel").textContent=split==="all"?"All splits":splitName(split);
  emptyList("Loading clips…");selection=[];choose(-1);showPage(0);
 }

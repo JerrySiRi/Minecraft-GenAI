@@ -7,6 +7,8 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import numpy as np
+
 from scan import cache_file, scan
 
 
@@ -96,7 +98,11 @@ def main():
             and cached.get("status") == "ok"
             and (not cached.get("active") or cache_file(args.out, ident).exists())
         ):
-            return r["source"], cached
+            if not cached.get("active"):
+                return r["source"], cached
+            with np.load(cache_file(args.out, ident)) as records:
+                if "interactions" in records.files and "gui" in records.files:
+                    return r["source"], cached
         res = scan((ident, r["source"], r["size"], r["etag"], str(args.out)))
         return r["source"], dict(
             zip(("id", "status", "frames", "bytes", "active", "sha256", "error"), res)

@@ -86,6 +86,7 @@ def main():
     selection = json.loads(args.manifest.read_bytes())
     scan = json.loads((dest / "scan.json").read_bytes())
     media = {r["source"]: r for r in json.loads((dest / "media.json").read_bytes())}
+    visual_exclusions = json.loads(Path(__file__).with_name("visual_exclusions.json").read_bytes())
     gallery = {t: [] for t in TASKS}
     decisions = {"train": [], "val": []}
     rejected = []
@@ -138,7 +139,11 @@ def main():
             )
             continue
         clips, exclusions = [], []
-        if result["active"]:
+        reviewed = visual_exclusions.get(name)
+        if reviewed and reviewed["actions_sha256"] == result["sha256"]:
+            cov["visual_exclusion"] = reviewed["reason"]
+            exclusions = [(reviewed["task"], 0, min(120, frames), reviewed["reason"])]
+        elif result["active"]:
             with np.load(cache_file(dest, ident)) as resource:
                 clips, exclusions = filter_source(dict(resource))
         if not clips and not exclusions:
@@ -156,6 +161,8 @@ def main():
             before_start, before_end = context(start, end, frames)
             cid = f"{ident:02}-{task}-{start}-{end}"
             windows = clip["windows"]
+            approach = clip["approach"]
+            nav = [w for w in windows if w["phase"] == "approach"]
             gallery[task].append(
                 {
                     **basic,
@@ -166,7 +173,12 @@ def main():
                     "before_start": before_start,
                     "before_end": before_end,
                     "before_poster": poster(dest, video, ident, before_start, args.ffmpeg),
-                    "after_poster": poster(dest, video, ident, clip["pairs"][0][0], args.ffmpeg),
+                    "after_poster": poster(
+                        dest, video, ident, start if approach else clip["pairs"][0][0], args.ffmpeg
+                    ),
+                    "approach": approach,
+                    "approach_frames": [w["frame"] for w in nav],
+                    "approach_count": len(nav),
                     "tier": clip["tier"],
                     "samples": len(windows),
                     "evidence": clip["evidence"],
@@ -186,6 +198,7 @@ def main():
                         "images": w["frame_indices"],
                         "previous_actions": w["history"],
                         "target_frame": w["frame"],
+                        "phase": w["phase"],
                         "action_target": w["action"],
                         "primitive_steps": 4,
                         "effect_label": None,
@@ -203,15 +216,23 @@ def main():
     page_size = 100
     stats = {}
     for task, rows in gallery.items():
+        rows.sort(key=lambda r: -(r["approach"] or {}).get("max_supervised_distance_blocks", 0))
         splits = {}
         for split in decisions:
             selected = [r for r in rows if r["split"] == split]
-            splits[split] = {"clips": len(selected), "samples": sum(r["samples"] for r in selected)}
+            splits[split] = {
+                "clips": len(selected),
+                "samples": sum(r["samples"] for r in selected),
+                "approach_clips": sum(bool(r["approach"]) for r in selected),
+                "approach_samples": sum(r["approach_count"] for r in selected),
+            }
         stats[task] = {
             "clips": len(rows),
             "samples": sum(r["samples"] for r in rows),
             "splits": splits,
             "tiers": dict(Counter(r["tier"] for r in rows)),
+            "approach_clips": sum(bool(r["approach"]) for r in rows),
+            "approach_samples": sum(r["approach_count"] for r in rows),
         }
         for index in range(0, len(rows), page_size):
             page = index // page_size

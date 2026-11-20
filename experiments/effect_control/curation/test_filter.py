@@ -22,6 +22,37 @@ def add_pick(data, item, mine, pick):
 
 
 class CurationTest(unittest.TestCase):
+    def test_approach_adds_distant_movement_targets(self):
+        data = recording()
+        data["control"][:200] = 1
+        data["x"][:] = np.minimum(np.arange(290) * 0.12, 24)
+        add_pick(data, "oak", 226, 232)
+        clip = filter_source(data)[0][0]
+        route = clip["approach"]
+        self.assertIsNotNone(route)
+        self.assertLess(clip["start"], 40)
+        self.assertGreater(route["max_supervised_distance_blocks"], 15)
+        nav = [w for w in clip["windows"] if w["phase"] == "approach"]
+        self.assertTrue(
+            all(w["action"]["move"] == "forward" and w["frame"] + 4 <= 226 for w in nav)
+        )
+        occupied = [f for w in clip["windows"] for f in range(w["frame"], w["frame"] + 4)]
+        self.assertEqual(len(occupied), len(set(occupied)))
+        # A late GUI or unrelated interaction must sever the preceding walk.
+        data["gui"][186] = 1
+        self.assertIsNone(filter_source(data)[0][0]["approach"])
+        data["gui"][186] = 0
+        data["interactions"][186:] += 1
+        self.assertIsNone(filter_source(data)[0][0]["approach"])
+
+    def test_context_without_representable_movement_is_not_a_training_route(self):
+        data = recording()
+        data["x"][:] = np.minimum(np.arange(290) * 0.12, 24)
+        add_pick(data, "oak", 226, 232)
+        self.assertIsNone(filter_source(data)[0][0]["approach"])
+        del data["interactions"]
+        self.assertIsNone(filter_source(data)[0][0]["approach"])
+
     def test_fourth_pickup_stops_training_bout(self):
         data = recording()
         for mine in (45, 85, 125, 165, 205):

@@ -3,6 +3,7 @@ from collections import Counter, deque
 
 import numpy as np
 
+from approach import approach_windows, route_boundaries
 from scan import ATTACK, INVALID, USE
 
 FPS = 20
@@ -181,6 +182,7 @@ def clipped_bounds(group, barrier, epoch):
 
 def filter_source(data):
     epoch = timeline(data)
+    cuts = route_boundaries(data, epoch) if "gui" in data and "interactions" in data else None
     memo = {}
 
     def mapped(t):
@@ -204,7 +206,7 @@ def filter_source(data):
                 end = min(end, group[-1][1] + 1)
             accepted = []
             for t in range(((start + 8 + 3) // 4) * 4, end - 3, 4):
-                if t in seen:
+                if any(f in seen for f in range(t, t + 4)):
                     continue
                 # Train only actions near a supported mine/pick pair, including immediate approaches.
                 relevant = [(m, p) for m, p in group if m - LEAD <= t < p]
@@ -235,9 +237,21 @@ def filter_source(data):
                         "frame_indices": [t - 8, t - 4, t],
                         "history": history,
                         "action": target,
+                        "phase": "collection",
                     }
                 )
-                seen.add(t)
+                seen.update(range(t, t + 4))
+            mine = group[0][0]
+            travel = (
+                approach_windows(data, mine, max(0, end - HORIZON), cuts, mapped, seen)
+                if cuts is not None
+                else None
+            )
+            if travel:
+                start = min(start, travel["start"])
+                for w in travel["windows"]:
+                    seen.update(range(w["frame"], w["frame"] + 4))
+                accepted = sorted([*accepted, *travel.pop("windows")], key=lambda w: w["frame"])
             if not accepted:
                 rejects.append(
                     (
@@ -262,6 +276,7 @@ def filter_source(data):
                     "tier": "four_item_evidence" if strong else "collection_subskill",
                     "pairs": group,
                     "windows": accepted,
+                    "approach": travel,
                     "evidence": f"{count} paired mining/pickup unit(s); inventory change {gain:+d}. "
                     + ("Four-item collection evidence." if strong else "Collection subskill."),
                 }
