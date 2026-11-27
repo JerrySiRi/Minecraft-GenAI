@@ -1,0 +1,7 @@
+{
+  "7.7/jumpy-denim-lion-f153ac423f61-20220201-034601": {
+    "actions_sha256": "c03c770f247f9922a4c416aee266e0c87227d891b5f1efcedbd0ccfadf109d37",
+    "task": "collect_oak_logs",
+    "reason": "Review found the F3 debug/coordinate overlay at every 15-second spot check (frames 0 through 4500). The recording is excluded from RGB-only supervision."
+  }
+}

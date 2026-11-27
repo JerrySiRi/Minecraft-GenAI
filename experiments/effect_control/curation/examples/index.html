@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VPT filter examples</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.5 "Segoe UI", system-ui, sans-serif; color: #202a24; background: #f7f8f4; }
+    * { box-sizing: border-box; }
+    body { max-width: 68rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.05em; line-height: 1.1; }
+    h2 { font-size: 1.5rem; line-height: 1.25; }
+    h3 { font-size: 1rem; margin-bottom: .45rem; }
+    header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+    section { padding: 1.6rem 0; border-top: 1px solid #b9c4b9; }
+    section > p { max-width: 80ch; margin: .5rem 0 1.1rem; }
+    .players { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    video { display: block; width: 100%; aspect-ratio: 16/9; background: #111712; border-radius: .35rem; }
+    .excluded { align-self: start; padding: .85rem 1rem; border-left: 3px solid #a98151; }
+    figcaption, footer { font-size: .875rem; margin-top: .4rem; color: #435449; }
+    footer { display: flex; flex-wrap: wrap; gap: .4rem 1.3rem; margin-top: 1rem; }
+    a { color: #265f43; text-underline-offset: .18em; }
+    :focus-visible { outline: 3px solid #728a3b; outline-offset: 3px; }
+    @media (max-width: 640px) { .players { grid-template-columns: 1fr; } }
+    @media (prefers-color-scheme: dark) {
+      :root { color: #e5eae2; background: #171d19; }
+      a { color: #a8d6b7; }
+      figcaption, footer { color: #b9c8bb; }
+      section { border-color: #48564a; }
+    }
+  </style>
+</head>
+<body>
+  <header><h1>VPT filter examples</h1><a href="../README.md">Filter rules</a></header>
+  <main>
+    <section>
+      <h2>Approaching and collecting oak</h2>
+      <p>The player mines and collects four oak logs. The 30-second clip starts 123.36 blocks from the eventual mining position. The farthest labeled approach action is 37.05 blocks away. Of 16 targets, 14 cover the approach and two cover collection.</p>
+      <div class="players">
+        <figure>
+          <h3>Before filtering</h3>
+          <video controls playsinline preload="metadata" aria-label="Before filtering — Approaching and collecting oak" src="media/oak-before.webm"></video>
+          <figcaption>Source frames 4,421–5,180 · 38 s</figcaption>
+        </figure>
+        <figure>
+          <h3>Kept interval</h3>
+          <video controls playsinline preload="metadata" aria-label="Kept interval — Approaching and collecting oak" src="media/oak-after.webm"></video>
+          <figcaption>Source frames 4,501–5,100 · 30 s</figcaption>
+        </figure>
+      </div>
+      <footer><a href="https://openaipublic.blob.core.windows.net/minecraft-rl/data/7.7/woozy-ruby-ostrich-e17525802451-20220206-002706.mp4">Source video</a><a href="https://openaipublic.blob.core.windows.net/minecraft-rl/data/7.7/woozy-ruby-ostrich-e17525802451-20220206-002706.jsonl">Source action log</a><a href="train.jsonl">Two training rows</a></footer>
+    </section>
+    <section>
+      <h2>Collecting two dirt blocks</h2>
+      <p>Two breaks, two pickups, and two more dirt blocks in the inventory. Three validation actions qualify from this partial demonstration of the four-dirt task.</p>
+      <div class="players">
+        <figure>
+          <h3>Before filtering</h3>
+          <video controls playsinline preload="metadata" aria-label="Before filtering — Collecting two dirt blocks" src="media/dirt-before.webm"></video>
+          <figcaption>Source frames 5,760–5,994 · 11.75 s</figcaption>
+        </figure>
+        <figure>
+          <h3>Kept interval</h3>
+          <video controls playsinline preload="metadata" aria-label="Kept interval — Collecting two dirt blocks" src="media/dirt-after.webm"></video>
+          <figcaption>Source frames 5,840–5,914 · 3.75 s</figcaption>
+        </figure>
+      </div>
+      <footer><a href="https://openaipublic.blob.core.windows.net/minecraft-rl/data/7.7/gimpy-jade-panda-eb8bb7c92d6d-20220123-163307.mp4">Source video</a><a href="https://openaipublic.blob.core.windows.net/minecraft-rl/data/7.7/gimpy-jade-panda-eb8bb7c92d6d-20220123-163307.jsonl">Source action log</a><a href="val.jsonl">One validation row</a></footer>
+    </section>
+    <section>
+      <h2>A dirt placement with no verified backfill</h2>
+      <p>The log records one dirt-use event. It cannot tell us which cell received the dirt or whether the two cells above stayed empty.</p>
+      <div class="players">
+        <figure>
+          <h3>Before filtering</h3>
+          <video controls playsinline preload="metadata" aria-label="Before filtering — A dirt placement with no verified backfill" src="media/backfill-before.webm"></video>
+          <figcaption>Source frames 4,905–4,985 · 4.05 s</figcaption>
+        </figure>
+        <div class="excluded"><h3>Excluded</h3><p>No action target for dig and backfill.</p></div>
+      </div>
+      <footer><a href="https://openaipublic.blob.core.windows.net/minecraft-rl/data/8.1/scaly-fuchsia-wasp-3a790dfeba0a-20220322-181956.mp4">Source video</a><a href="https://openaipublic.blob.core.windows.net/minecraft-rl/data/8.1/scaly-fuchsia-wasp-3a790dfeba0a-20220322-181956.jsonl">Source action log</a></footer>
+    </section>
+  </main>
+</body>
+</html>

@@ -12,6 +12,7 @@ This repository hosts the team's visual-control experiment on top of MineStudio.
 - [Experiment setup and commands](experiments/effect_control/README.md)
 - [Development plan and research conditions](docs/project/effect_control_development_plan.md)
 - [Startup stability and task feasibility results](docs/project/startup_stability_and_task_validation.md)
+- [Frozen JARVIS/GameScaling inference and branching guidance](experiments/frozen_guidance/README.md), with [measured pilot results and limitations](experiments/frozen_guidance/RESULTS.md)
 
 The implementation lives in `experiments/effect_control/`. Three development tasks have passed fixed-script feasibility checks; model training and research performance evaluation remain separate work. Engine assets, model weights, and local run artifacts are downloaded or generated separately. The original MineStudio documentation and MIT license are retained below.
 

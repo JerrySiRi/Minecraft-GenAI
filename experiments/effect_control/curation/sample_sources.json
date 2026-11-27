@@ -1,0 +1,232 @@
+{
+  "seed": "20261119",
+  "per_stratum": 3,
+  "population": {
+    "7xx/background": 7683,
+    "7xx/dirt": 2485,
+    "7xx/oak": 2139,
+    "7xx/placement": 1803,
+    "8xx/background": 1227,
+    "8xx/dirt": 911,
+    "8xx/oak": 1203,
+    "8xx/placement": 630
+  },
+  "sources": [
+    {
+      "source": "7.7/woozy-ruby-ostrich-f153ac423f61-20220215-195606",
+      "batch": "7xx",
+      "group": "woozy-ruby-ostrich-f153ac423f61",
+      "split": "train",
+      "size": 171354098,
+      "etag": "0x8DA5AAC80C101F5",
+      "stratum": "background"
+    },
+    {
+      "source": "7.7/shabby-pink-molly-f153ac423f61-20220310-175254",
+      "batch": "7xx",
+      "group": "shabby-pink-molly-f153ac423f61",
+      "split": "train",
+      "size": 129275103,
+      "etag": "0x8DA5A950D2E44AD",
+      "stratum": "background"
+    },
+    {
+      "source": "7.7/pokey-cyan-spitz-f153ac423f61-20220220-232925",
+      "batch": "7xx",
+      "group": "pokey-cyan-spitz-f153ac423f61",
+      "split": "val",
+      "size": 21134676,
+      "etag": "0x8DA5A7EAE646FDE",
+      "stratum": "background"
+    },
+    {
+      "source": "7.7/scaly-fuchsia-wasp-f153ac423f61-20220211-151436",
+      "batch": "7xx",
+      "group": "scaly-fuchsia-wasp-f153ac423f61",
+      "split": "train",
+      "size": 161408177,
+      "etag": "0x8DA5A8657265CCA",
+      "stratum": "dirt"
+    },
+    {
+      "source": "7.7/gimpy-jade-panda-eb8bb7c92d6d-20220123-163307",
+      "batch": "7xx",
+      "group": "gimpy-jade-panda-eb8bb7c92d6d",
+      "split": "val",
+      "size": 20989713,
+      "etag": "0x8DA5A6340E5A8B8",
+      "stratum": "dirt"
+    },
+    {
+      "source": "7.7/woozy-ruby-ostrich-e17525802451-20220206-002706",
+      "batch": "7xx",
+      "group": "woozy-ruby-ostrich-e17525802451",
+      "split": "train",
+      "size": 13979466,
+      "etag": "0x8DA5AAB33E1D306",
+      "stratum": "dirt"
+    },
+    {
+      "source": "7.7/trippy-red-llama-8664356ea51e-20220206-213527",
+      "batch": "7xx",
+      "group": "trippy-red-llama-8664356ea51e",
+      "split": "train",
+      "size": 19778841,
+      "etag": "0x8DA5AA253304C2C",
+      "stratum": "oak"
+    },
+    {
+      "source": "7.7/jumpy-denim-lion-f153ac423f61-20220201-034601",
+      "batch": "7xx",
+      "group": "jumpy-denim-lion-f153ac423f61",
+      "split": "train",
+      "size": 31602462,
+      "etag": "0x8DA5A4C26BE90D2",
+      "stratum": "oak"
+    },
+    {
+      "source": "7.6/gimpy-jade-panda-985536616684-20211226-135815",
+      "batch": "7xx",
+      "group": "gimpy-jade-panda-985536616684",
+      "split": "val",
+      "size": 21209665,
+      "etag": "0x8DA5A4D192030B3",
+      "stratum": "oak"
+    },
+    {
+      "source": "7.7/shabby-viridian-beaver-f153ac423f61-20220304-211105",
+      "batch": "7xx",
+      "group": "shabby-viridian-beaver-f153ac423f61",
+      "split": "train",
+      "size": 119375633,
+      "etag": "0x8DA5A995CCDA99E",
+      "stratum": "placement"
+    },
+    {
+      "source": "7.7/wiggy-aquamarine-tapir-54b8d325222c-20220130-144652",
+      "batch": "7xx",
+      "group": "wiggy-aquamarine-tapir-54b8d325222c",
+      "split": "train",
+      "size": 27696775,
+      "etag": "0x8DA5AA6331BCC6E",
+      "stratum": "placement"
+    },
+    {
+      "source": "7.7/hazy-thistle-chipmunk-a68328b5e9f1-20220130-200124",
+      "batch": "7xx",
+      "group": "hazy-thistle-chipmunk-a68328b5e9f1",
+      "split": "train",
+      "size": 22953815,
+      "etag": "0x8DA5A6B7C6A3351",
+      "stratum": "placement"
+    },
+    {
+      "source": "8.1/gimpy-jade-panda-76dbbd363a02-20220319-132451",
+      "batch": "8xx",
+      "group": "gimpy-jade-panda-76dbbd363a02",
+      "split": "val",
+      "size": 14302175,
+      "etag": "0x8DA5A58587A9C53",
+      "stratum": "background"
+    },
+    {
+      "source": "8.0/gimpy-jade-panda-dafa16428d5b-20220313-145859",
+      "batch": "8xx",
+      "group": "gimpy-jade-panda-dafa16428d5b",
+      "split": "train",
+      "size": 6728731,
+      "etag": "0x8DA5A5724F8F51E",
+      "stratum": "background"
+    },
+    {
+      "source": "8.0/whiny-ecru-cougar-f153ac423f61-20220317-110629",
+      "batch": "8xx",
+      "group": "whiny-ecru-cougar-f153ac423f61",
+      "split": "train",
+      "size": 20656938,
+      "etag": "0x8DA5A6FE9C785ED",
+      "stratum": "background"
+    },
+    {
+      "source": "8.1/scaly-fuchsia-wasp-11754a1718d5-20220325-114655",
+      "batch": "8xx",
+      "group": "scaly-fuchsia-wasp-11754a1718d5",
+      "split": "train",
+      "size": 11369989,
+      "etag": "0x8DA5A5F24CEBAFE",
+      "stratum": "dirt"
+    },
+    {
+      "source": "8.2/cheeky-cornflower-setter-f153ac423f61-20220326-130807",
+      "batch": "8xx",
+      "group": "cheeky-cornflower-setter-f153ac423f61",
+      "split": "train",
+      "size": 11589335,
+      "etag": "0x8DA5A54E9D4E89B",
+      "stratum": "dirt"
+    },
+    {
+      "source": "8.1/wiggy-aquamarine-tapir-9d972f363e26-20220324-172441",
+      "batch": "8xx",
+      "group": "wiggy-aquamarine-tapir-9d972f363e26",
+      "split": "train",
+      "size": 11841849,
+      "etag": "0x8DA5A736DEDD97A",
+      "stratum": "dirt"
+    },
+    {
+      "source": "8.1/gimpy-jade-panda-f153ac423f61-20220320-095336",
+      "batch": "8xx",
+      "group": "gimpy-jade-panda-f153ac423f61",
+      "split": "train",
+      "size": 13687486,
+      "etag": "0x8DA5A593E282715",
+      "stratum": "oak"
+    },
+    {
+      "source": "8.1/cheeky-cornflower-setter-b5a5f2d7e7dd-20220320-200409",
+      "batch": "8xx",
+      "group": "cheeky-cornflower-setter-b5a5f2d7e7dd",
+      "split": "train",
+      "size": 20993551,
+      "etag": "0x8DA5A52F22484A3",
+      "stratum": "oak"
+    },
+    {
+      "source": "8.1/scaly-fuchsia-wasp-3a790dfeba0a-20220322-181956",
+      "batch": "8xx",
+      "group": "scaly-fuchsia-wasp-3a790dfeba0a",
+      "split": "train",
+      "size": 9975455,
+      "etag": "0x8DA5A5EF9603623",
+      "stratum": "oak"
+    },
+    {
+      "source": "8.1/cheeky-cornflower-setter-1d795812e682-20220320-142808",
+      "batch": "8xx",
+      "group": "cheeky-cornflower-setter-1d795812e682",
+      "split": "val",
+      "size": 16696317,
+      "etag": "0x8DA5A523E59A261",
+      "stratum": "placement"
+    },
+    {
+      "source": "8.1/gimpy-jade-panda-020f4927fbea-20220320-113029",
+      "batch": "8xx",
+      "group": "gimpy-jade-panda-020f4927fbea",
+      "split": "train",
+      "size": 22198857,
+      "etag": "0x8DA5A57F2317AF8",
+      "stratum": "placement"
+    },
+    {
+      "source": "8.1/trippy-red-llama-dd5862d2bdc3-20220319-193202",
+      "batch": "8xx",
+      "group": "trippy-red-llama-dd5862d2bdc3",
+      "split": "train",
+      "size": 28500157,
+      "etag": "0x8DA5A6D20499BDD",
+      "stratum": "placement"
+    }
+  ]
+}

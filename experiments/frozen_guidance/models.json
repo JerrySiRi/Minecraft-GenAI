@@ -1,0 +1,21 @@
+{
+  "models": {
+    "gamescaling": {
+      "repo_id": "THUSI-Lab/GameScaling-2B-S1",
+      "revision": "b539c8d20d9167afa90988018c1f6201319b9ad6",
+      "directory": "GameScaling-2B-S1",
+      "ignore_patterns": ["evaluation.zip"]
+    },
+    "jarvis": {
+      "repo_id": "CraftJarvis/JarvisVLA-Qwen2-VL-7B",
+      "revision": "27e83fb89ddf9fe2a3340b9db0a85ba9c3b9c971",
+      "directory": "JARVIS-VLA"
+    }
+  },
+  "upstream": {
+    "GameScaling": {"url": "https://github.com/THUSI-Lab/GameScaling", "commit": "d7b8c8299dc6af0af53ea51f525173f1c8265734"},
+    "JarvisVLA": {"url": "https://github.com/CraftJarvis/JarvisVLA", "commit": "0aafd2ed0ba9270f40d710440ca70cdc3fa48a11"}
+  },
+  "repository_base": "963ca3f",
+  "curation_source": "codex/vpt-curation-samples@9f54164"
+}
