@@ -1,0 +1,2 @@
+mcu_tasks/*.yaml text eol=lf
+mcu_reference/*.json text eol=lf

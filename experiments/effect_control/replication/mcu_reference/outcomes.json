@@ -1,0 +1,5002 @@
+[
+  {
+    "round": 1,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0001",
+    "model": "steve",
+    "world_seed": 255425118,
+    "policy_seed": 429673227,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 1,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0001",
+    "model": "jarvis",
+    "world_seed": 255425118,
+    "policy_seed": 2060238433,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 1,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0001",
+    "model": "steve",
+    "world_seed": 119953703,
+    "policy_seed": 358296228,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 1,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0001",
+    "model": "jarvis",
+    "world_seed": 119953703,
+    "policy_seed": 1357349592,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 1,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0001",
+    "model": "steve",
+    "world_seed": 626907920,
+    "policy_seed": 1535603481,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 1,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0001",
+    "model": "jarvis",
+    "world_seed": 626907920,
+    "policy_seed": 674862201,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 1,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0001",
+    "model": "steve",
+    "world_seed": 1374260117,
+    "policy_seed": 1528084402,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 1,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0001",
+    "model": "jarvis",
+    "world_seed": 1374260117,
+    "policy_seed": 1138988954,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 1,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0001",
+    "model": "steve",
+    "world_seed": 1484404797,
+    "policy_seed": 1669098978,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 1,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0001",
+    "model": "jarvis",
+    "world_seed": 1484404797,
+    "policy_seed": 340344128,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 2,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0002",
+    "model": "steve",
+    "world_seed": 1549376549,
+    "policy_seed": 2067202212,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 2,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0002",
+    "model": "jarvis",
+    "world_seed": 1549376549,
+    "policy_seed": 357615295,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 2,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0002",
+    "model": "steve",
+    "world_seed": 1913632497,
+    "policy_seed": 1712476202,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 2,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0002",
+    "model": "jarvis",
+    "world_seed": 1913632497,
+    "policy_seed": 125303410,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 2,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0002",
+    "model": "steve",
+    "world_seed": 1495482612,
+    "policy_seed": 1104120492,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 2,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0002",
+    "model": "jarvis",
+    "world_seed": 1495482612,
+    "policy_seed": 1607951980,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 2,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0002",
+    "model": "steve",
+    "world_seed": 1512494080,
+    "policy_seed": 176947321,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 2,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0002",
+    "model": "jarvis",
+    "world_seed": 1512494080,
+    "policy_seed": 171598818,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 2,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0002",
+    "model": "steve",
+    "world_seed": 888133819,
+    "policy_seed": 890525463,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 2,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0002",
+    "model": "jarvis",
+    "world_seed": 888133819,
+    "policy_seed": 1346020209,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 3,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0003",
+    "model": "steve",
+    "world_seed": 1748538253,
+    "policy_seed": 883893455,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 3,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0003",
+    "model": "jarvis",
+    "world_seed": 1748538253,
+    "policy_seed": 1139752156,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 3,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0003",
+    "model": "steve",
+    "world_seed": 1014309965,
+    "policy_seed": 1703852785,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 3,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0003",
+    "model": "jarvis",
+    "world_seed": 1014309965,
+    "policy_seed": 974088346,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 3,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0003",
+    "model": "steve",
+    "world_seed": 1309319197,
+    "policy_seed": 1260375720,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 3,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0003",
+    "model": "jarvis",
+    "world_seed": 1309319197,
+    "policy_seed": 978705607,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 3,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0003",
+    "model": "steve",
+    "world_seed": 350928042,
+    "policy_seed": 823931862,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 3,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0003",
+    "model": "jarvis",
+    "world_seed": 350928042,
+    "policy_seed": 741407390,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 3,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0003",
+    "model": "steve",
+    "world_seed": 1724020444,
+    "policy_seed": 1328110621,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 3,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0003",
+    "model": "jarvis",
+    "world_seed": 1724020444,
+    "policy_seed": 1047648251,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 4,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0004",
+    "model": "steve",
+    "world_seed": 1406385508,
+    "policy_seed": 1580140963,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 4,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0004",
+    "model": "jarvis",
+    "world_seed": 1406385508,
+    "policy_seed": 113494133,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 4,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0004",
+    "model": "steve",
+    "world_seed": 1892231636,
+    "policy_seed": 982060008,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 4,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0004",
+    "model": "jarvis",
+    "world_seed": 1892231636,
+    "policy_seed": 910288013,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 4,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0004",
+    "model": "steve",
+    "world_seed": 1190010104,
+    "policy_seed": 506333965,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 4,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0004",
+    "model": "jarvis",
+    "world_seed": 1190010104,
+    "policy_seed": 1557793163,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 4,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0004",
+    "model": "steve",
+    "world_seed": 280959556,
+    "policy_seed": 1060027909,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 4,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0004",
+    "model": "jarvis",
+    "world_seed": 280959556,
+    "policy_seed": 1860826715,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 4,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0004",
+    "model": "steve",
+    "world_seed": 935784573,
+    "policy_seed": 1353807142,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 4,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0004",
+    "model": "jarvis",
+    "world_seed": 935784573,
+    "policy_seed": 2068566301,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 5,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0006",
+    "model": "steve",
+    "world_seed": 163287317,
+    "policy_seed": 1811906859,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 5,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0006",
+    "model": "jarvis",
+    "world_seed": 163287317,
+    "policy_seed": 1427217123,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 5,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0005",
+    "model": "steve",
+    "world_seed": 727155379,
+    "policy_seed": 140048843,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 5,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0005",
+    "model": "jarvis",
+    "world_seed": 727155379,
+    "policy_seed": 1818513822,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 5,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0005",
+    "model": "steve",
+    "world_seed": 891184598,
+    "policy_seed": 1018921785,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 5,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0005",
+    "model": "jarvis",
+    "world_seed": 891184598,
+    "policy_seed": 1642565590,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 5,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0005",
+    "model": "steve",
+    "world_seed": 582800224,
+    "policy_seed": 1206882888,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 5,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0005",
+    "model": "jarvis",
+    "world_seed": 582800224,
+    "policy_seed": 1462300723,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 5,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0005",
+    "model": "steve",
+    "world_seed": 1773972454,
+    "policy_seed": 1381097303,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 5,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0005",
+    "model": "jarvis",
+    "world_seed": 1773972454,
+    "policy_seed": 1979191503,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 6,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0007",
+    "model": "steve",
+    "world_seed": 1240861756,
+    "policy_seed": 2106731238,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 6,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0007",
+    "model": "jarvis",
+    "world_seed": 1240861756,
+    "policy_seed": 1508576792,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 6,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0006",
+    "model": "steve",
+    "world_seed": 1894486829,
+    "policy_seed": 1421610435,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 6,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0006",
+    "model": "jarvis",
+    "world_seed": 1894486829,
+    "policy_seed": 1039621689,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 6,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0006",
+    "model": "steve",
+    "world_seed": 1723149846,
+    "policy_seed": 2085590632,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 6,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0006",
+    "model": "jarvis",
+    "world_seed": 1723149846,
+    "policy_seed": 539630297,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 6,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0007",
+    "model": "steve",
+    "world_seed": 1623126102,
+    "policy_seed": 2139152473,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 6,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0007",
+    "model": "jarvis",
+    "world_seed": 1623126102,
+    "policy_seed": 592029022,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 6,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0006",
+    "model": "steve",
+    "world_seed": 1476600081,
+    "policy_seed": 1511924023,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 6,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0006",
+    "model": "jarvis",
+    "world_seed": 1476600081,
+    "policy_seed": 1382876327,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 7,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0008",
+    "model": "steve",
+    "world_seed": 1605434782,
+    "policy_seed": 98298079,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 7,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0008",
+    "model": "jarvis",
+    "world_seed": 1605434782,
+    "policy_seed": 835964811,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 7,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0007",
+    "model": "steve",
+    "world_seed": 1864888657,
+    "policy_seed": 1269660025,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 7,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0007",
+    "model": "jarvis",
+    "world_seed": 1864888657,
+    "policy_seed": 956517860,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 7,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0007",
+    "model": "steve",
+    "world_seed": 1748143299,
+    "policy_seed": 1682152569,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 7,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0007",
+    "model": "jarvis",
+    "world_seed": 1748143299,
+    "policy_seed": 2145704886,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 7,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0008",
+    "model": "steve",
+    "world_seed": 1290880331,
+    "policy_seed": 7382623,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 7,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0008",
+    "model": "jarvis",
+    "world_seed": 1290880331,
+    "policy_seed": 1147436725,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 7,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0007",
+    "model": "steve",
+    "world_seed": 215968202,
+    "policy_seed": 463028087,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 7,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0007",
+    "model": "jarvis",
+    "world_seed": 215968202,
+    "policy_seed": 1602659890,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 8,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0009",
+    "model": "steve",
+    "world_seed": 238669722,
+    "policy_seed": 393554547,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 8,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0009",
+    "model": "jarvis",
+    "world_seed": 238669722,
+    "policy_seed": 376431076,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 8,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0008",
+    "model": "steve",
+    "world_seed": 1738929074,
+    "policy_seed": 1267925298,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 8,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0008",
+    "model": "jarvis",
+    "world_seed": 1738929074,
+    "policy_seed": 1137239721,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 8,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0008",
+    "model": "steve",
+    "world_seed": 1776607292,
+    "policy_seed": 11295340,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 8,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0008",
+    "model": "jarvis",
+    "world_seed": 1776607292,
+    "policy_seed": 1931651938,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 8,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0009",
+    "model": "steve",
+    "world_seed": 1747989693,
+    "policy_seed": 964520749,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 8,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0009",
+    "model": "jarvis",
+    "world_seed": 1747989693,
+    "policy_seed": 2123269828,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 8,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0008",
+    "model": "steve",
+    "world_seed": 1337187272,
+    "policy_seed": 2093807618,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 8,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0008",
+    "model": "jarvis",
+    "world_seed": 1337187272,
+    "policy_seed": 965048889,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 9,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0010",
+    "model": "steve",
+    "world_seed": 1541412154,
+    "policy_seed": 672875999,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 9,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0010",
+    "model": "jarvis",
+    "world_seed": 1541412154,
+    "policy_seed": 2013991721,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 9,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0009",
+    "model": "steve",
+    "world_seed": 1490710046,
+    "policy_seed": 1935894028,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 9,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0009",
+    "model": "jarvis",
+    "world_seed": 1490710046,
+    "policy_seed": 1221402780,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 9,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0009",
+    "model": "steve",
+    "world_seed": 363169662,
+    "policy_seed": 1283434374,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 9,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0009",
+    "model": "jarvis",
+    "world_seed": 363169662,
+    "policy_seed": 503590274,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 9,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0010",
+    "model": "steve",
+    "world_seed": 1259425760,
+    "policy_seed": 1526647464,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 9,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0010",
+    "model": "jarvis",
+    "world_seed": 1259425760,
+    "policy_seed": 294160026,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 9,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0009",
+    "model": "steve",
+    "world_seed": 509905063,
+    "policy_seed": 1392157916,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 9,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0009",
+    "model": "jarvis",
+    "world_seed": 509905063,
+    "policy_seed": 1170508535,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 10,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0011",
+    "model": "steve",
+    "world_seed": 1729923337,
+    "policy_seed": 1887281448,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 10,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0011",
+    "model": "jarvis",
+    "world_seed": 1729923337,
+    "policy_seed": 1677656766,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 10,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0010",
+    "model": "steve",
+    "world_seed": 1283455706,
+    "policy_seed": 1854995923,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 10,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0010",
+    "model": "jarvis",
+    "world_seed": 1283455706,
+    "policy_seed": 1118847556,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 10,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0010",
+    "model": "steve",
+    "world_seed": 503867882,
+    "policy_seed": 1479078314,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 10,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0010",
+    "model": "jarvis",
+    "world_seed": 503867882,
+    "policy_seed": 1027606607,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 10,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0011",
+    "model": "steve",
+    "world_seed": 1990700695,
+    "policy_seed": 553184910,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 10,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0011",
+    "model": "jarvis",
+    "world_seed": 1990700695,
+    "policy_seed": 461210989,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 10,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0010",
+    "model": "steve",
+    "world_seed": 109082501,
+    "policy_seed": 1672461464,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 10,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0010",
+    "model": "jarvis",
+    "world_seed": 109082501,
+    "policy_seed": 851471332,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 11,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0012",
+    "model": "steve",
+    "world_seed": 509816039,
+    "policy_seed": 1829353483,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 11,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0012",
+    "model": "jarvis",
+    "world_seed": 509816039,
+    "policy_seed": 795379620,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 11,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0011",
+    "model": "steve",
+    "world_seed": 1021910906,
+    "policy_seed": 761741973,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 11,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0011",
+    "model": "jarvis",
+    "world_seed": 1021910906,
+    "policy_seed": 801098572,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 11,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0011",
+    "model": "steve",
+    "world_seed": 240205222,
+    "policy_seed": 218679957,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 11,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0011",
+    "model": "jarvis",
+    "world_seed": 240205222,
+    "policy_seed": 947285847,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 11,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0012",
+    "model": "steve",
+    "world_seed": 2043839504,
+    "policy_seed": 235448986,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 11,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0012",
+    "model": "jarvis",
+    "world_seed": 2043839504,
+    "policy_seed": 78343887,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 11,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0011",
+    "model": "steve",
+    "world_seed": 2132503966,
+    "policy_seed": 869674258,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 11,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0011",
+    "model": "jarvis",
+    "world_seed": 2132503966,
+    "policy_seed": 1792250224,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 12,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0013",
+    "model": "steve",
+    "world_seed": 1913925812,
+    "policy_seed": 817425761,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 12,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0013",
+    "model": "jarvis",
+    "world_seed": 1913925812,
+    "policy_seed": 2097058239,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 12,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0012",
+    "model": "steve",
+    "world_seed": 548640165,
+    "policy_seed": 1425161387,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 12,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0012",
+    "model": "jarvis",
+    "world_seed": 548640165,
+    "policy_seed": 819524527,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 12,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0012",
+    "model": "steve",
+    "world_seed": 1067962768,
+    "policy_seed": 484682851,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 12,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0012",
+    "model": "jarvis",
+    "world_seed": 1067962768,
+    "policy_seed": 16375406,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 12,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0013",
+    "model": "steve",
+    "world_seed": 105171983,
+    "policy_seed": 1976514251,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 12,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0013",
+    "model": "jarvis",
+    "world_seed": 105171983,
+    "policy_seed": 1931163007,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 12,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0012",
+    "model": "steve",
+    "world_seed": 711154876,
+    "policy_seed": 1105875346,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 12,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0012",
+    "model": "jarvis",
+    "world_seed": 711154876,
+    "policy_seed": 1881914754,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 13,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0014",
+    "model": "steve",
+    "world_seed": 1851891377,
+    "policy_seed": 260135713,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 13,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0014",
+    "model": "jarvis",
+    "world_seed": 1851891377,
+    "policy_seed": 1379025452,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 13,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0013",
+    "model": "steve",
+    "world_seed": 1478921237,
+    "policy_seed": 277043413,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 13,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0013",
+    "model": "jarvis",
+    "world_seed": 1478921237,
+    "policy_seed": 1133477292,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 13,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0013",
+    "model": "steve",
+    "world_seed": 985622170,
+    "policy_seed": 508180631,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 13,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0013",
+    "model": "jarvis",
+    "world_seed": 985622170,
+    "policy_seed": 848676965,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 13,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0015",
+    "model": "steve",
+    "world_seed": 1438309840,
+    "policy_seed": 54130860,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 13,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0015",
+    "model": "jarvis",
+    "world_seed": 1438309840,
+    "policy_seed": 1723244128,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 13,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0013",
+    "model": "steve",
+    "world_seed": 281389504,
+    "policy_seed": 2017997987,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 13,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0013",
+    "model": "jarvis",
+    "world_seed": 281389504,
+    "policy_seed": 106311889,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 14,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0015",
+    "model": "steve",
+    "world_seed": 1603924256,
+    "policy_seed": 979418825,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 14,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0015",
+    "model": "jarvis",
+    "world_seed": 1603924256,
+    "policy_seed": 1443890169,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 14,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0014",
+    "model": "steve",
+    "world_seed": 120622,
+    "policy_seed": 785333179,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 14,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0014",
+    "model": "jarvis",
+    "world_seed": 120622,
+    "policy_seed": 844197777,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 14,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0014",
+    "model": "steve",
+    "world_seed": 888942045,
+    "policy_seed": 1307364042,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 14,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0014",
+    "model": "jarvis",
+    "world_seed": 888942045,
+    "policy_seed": 38230658,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 14,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0016",
+    "model": "steve",
+    "world_seed": 678378415,
+    "policy_seed": 408477084,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 14,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0016",
+    "model": "jarvis",
+    "world_seed": 678378415,
+    "policy_seed": 770587140,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 14,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0014",
+    "model": "steve",
+    "world_seed": 38701041,
+    "policy_seed": 782234905,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 14,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0014",
+    "model": "jarvis",
+    "world_seed": 38701041,
+    "policy_seed": 1853336529,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 15,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0016",
+    "model": "steve",
+    "world_seed": 405407391,
+    "policy_seed": 1259116946,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 15,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0016",
+    "model": "jarvis",
+    "world_seed": 405407391,
+    "policy_seed": 888285825,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 15,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0015",
+    "model": "steve",
+    "world_seed": 771079557,
+    "policy_seed": 1979623398,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 15,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0015",
+    "model": "jarvis",
+    "world_seed": 771079557,
+    "policy_seed": 989586759,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 15,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0015",
+    "model": "steve",
+    "world_seed": 971521236,
+    "policy_seed": 1225631401,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 15,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0015",
+    "model": "jarvis",
+    "world_seed": 971521236,
+    "policy_seed": 2003677973,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 15,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0017",
+    "model": "steve",
+    "world_seed": 1467300065,
+    "policy_seed": 226942137,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 15,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0017",
+    "model": "jarvis",
+    "world_seed": 1467300065,
+    "policy_seed": 2061821692,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 15,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0015",
+    "model": "steve",
+    "world_seed": 1145495369,
+    "policy_seed": 762123749,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 15,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0015",
+    "model": "jarvis",
+    "world_seed": 1145495369,
+    "policy_seed": 1594208304,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 16,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0017",
+    "model": "steve",
+    "world_seed": 2038367612,
+    "policy_seed": 182108638,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 16,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0017",
+    "model": "jarvis",
+    "world_seed": 2038367612,
+    "policy_seed": 88350916,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 16,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0016",
+    "model": "steve",
+    "world_seed": 290293193,
+    "policy_seed": 744139610,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 16,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0016",
+    "model": "jarvis",
+    "world_seed": 290293193,
+    "policy_seed": 178133928,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 16,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0016",
+    "model": "steve",
+    "world_seed": 466255911,
+    "policy_seed": 306665883,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 16,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0016",
+    "model": "jarvis",
+    "world_seed": 466255911,
+    "policy_seed": 2076238534,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 16,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0018",
+    "model": "steve",
+    "world_seed": 678031499,
+    "policy_seed": 367118743,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 16,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0018",
+    "model": "jarvis",
+    "world_seed": 678031499,
+    "policy_seed": 909035738,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 16,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0016",
+    "model": "steve",
+    "world_seed": 351401181,
+    "policy_seed": 987042226,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 16,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0016",
+    "model": "jarvis",
+    "world_seed": 351401181,
+    "policy_seed": 816633761,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 17,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0018",
+    "model": "steve",
+    "world_seed": 534982966,
+    "policy_seed": 1558272463,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 17,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0018",
+    "model": "jarvis",
+    "world_seed": 534982966,
+    "policy_seed": 1205137484,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 17,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0017",
+    "model": "steve",
+    "world_seed": 1423640348,
+    "policy_seed": 642617842,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 17,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0017",
+    "model": "jarvis",
+    "world_seed": 1423640348,
+    "policy_seed": 1144317681,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 17,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0017",
+    "model": "steve",
+    "world_seed": 1953221607,
+    "policy_seed": 1466719731,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 17,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0017",
+    "model": "jarvis",
+    "world_seed": 1953221607,
+    "policy_seed": 1451085482,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 17,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0019",
+    "model": "steve",
+    "world_seed": 1676283397,
+    "policy_seed": 1578130899,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 17,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0019",
+    "model": "jarvis",
+    "world_seed": 1676283397,
+    "policy_seed": 1341376774,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 17,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0017",
+    "model": "steve",
+    "world_seed": 359768979,
+    "policy_seed": 2128253167,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 17,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0017",
+    "model": "jarvis",
+    "world_seed": 359768979,
+    "policy_seed": 1617789975,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 18,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0019",
+    "model": "steve",
+    "world_seed": 2099721887,
+    "policy_seed": 402013792,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 18,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0019",
+    "model": "jarvis",
+    "world_seed": 2099721887,
+    "policy_seed": 1073681634,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 18,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0018",
+    "model": "steve",
+    "world_seed": 92287660,
+    "policy_seed": 663918325,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 18,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0018",
+    "model": "jarvis",
+    "world_seed": 92287660,
+    "policy_seed": 2118819490,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 18,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0018",
+    "model": "steve",
+    "world_seed": 631822224,
+    "policy_seed": 938014909,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 18,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0018",
+    "model": "jarvis",
+    "world_seed": 631822224,
+    "policy_seed": 1543972438,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 18,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0020",
+    "model": "steve",
+    "world_seed": 223779605,
+    "policy_seed": 1000261328,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 18,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0020",
+    "model": "jarvis",
+    "world_seed": 223779605,
+    "policy_seed": 606294581,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 18,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0018",
+    "model": "steve",
+    "world_seed": 111227362,
+    "policy_seed": 1213864496,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 18,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0018",
+    "model": "jarvis",
+    "world_seed": 111227362,
+    "policy_seed": 425167189,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 19,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0020",
+    "model": "steve",
+    "world_seed": 707432574,
+    "policy_seed": 447558547,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 19,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0020",
+    "model": "jarvis",
+    "world_seed": 707432574,
+    "policy_seed": 463961931,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 19,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0019",
+    "model": "steve",
+    "world_seed": 1345280361,
+    "policy_seed": 1570342468,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 19,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0019",
+    "model": "jarvis",
+    "world_seed": 1345280361,
+    "policy_seed": 847561931,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 19,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0019",
+    "model": "steve",
+    "world_seed": 1304828479,
+    "policy_seed": 281966190,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 19,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0019",
+    "model": "jarvis",
+    "world_seed": 1304828479,
+    "policy_seed": 1910885528,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 19,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0021",
+    "model": "steve",
+    "world_seed": 192549917,
+    "policy_seed": 270102767,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 19,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0021",
+    "model": "jarvis",
+    "world_seed": 192549917,
+    "policy_seed": 213532173,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 19,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0019",
+    "model": "steve",
+    "world_seed": 219884198,
+    "policy_seed": 1307211709,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 19,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0019",
+    "model": "jarvis",
+    "world_seed": 219884198,
+    "policy_seed": 88499706,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 20,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0021",
+    "model": "steve",
+    "world_seed": 1738689107,
+    "policy_seed": 671770605,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 20,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0021",
+    "model": "jarvis",
+    "world_seed": 1738689107,
+    "policy_seed": 2019949361,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 20,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0020",
+    "model": "steve",
+    "world_seed": 915259019,
+    "policy_seed": 852846494,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 20,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0020",
+    "model": "jarvis",
+    "world_seed": 915259019,
+    "policy_seed": 529878154,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 20,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0020",
+    "model": "steve",
+    "world_seed": 1329065379,
+    "policy_seed": 1373415140,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 20,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0020",
+    "model": "jarvis",
+    "world_seed": 1329065379,
+    "policy_seed": 92746115,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 20,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0022",
+    "model": "steve",
+    "world_seed": 1643824188,
+    "policy_seed": 1272948768,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 20,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0022",
+    "model": "jarvis",
+    "world_seed": 1643824188,
+    "policy_seed": 308972039,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 20,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0020",
+    "model": "steve",
+    "world_seed": 1488309239,
+    "policy_seed": 737429837,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 20,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0020",
+    "model": "jarvis",
+    "world_seed": 1488309239,
+    "policy_seed": 1666086939,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 21,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0022",
+    "model": "steve",
+    "world_seed": 658314804,
+    "policy_seed": 1408041078,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 21,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0022",
+    "model": "jarvis",
+    "world_seed": 658314804,
+    "policy_seed": 976176728,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 21,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0021",
+    "model": "steve",
+    "world_seed": 1104509824,
+    "policy_seed": 1344511919,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 21,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0021",
+    "model": "jarvis",
+    "world_seed": 1104509824,
+    "policy_seed": 1981063265,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 21,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0021",
+    "model": "steve",
+    "world_seed": 956763054,
+    "policy_seed": 930160850,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 21,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0021",
+    "model": "jarvis",
+    "world_seed": 956763054,
+    "policy_seed": 194272880,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 21,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0023",
+    "model": "steve",
+    "world_seed": 1156602311,
+    "policy_seed": 856431977,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 21,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0023",
+    "model": "jarvis",
+    "world_seed": 1156602311,
+    "policy_seed": 26263162,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 21,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0021",
+    "model": "steve",
+    "world_seed": 2058146806,
+    "policy_seed": 945923533,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 21,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0021",
+    "model": "jarvis",
+    "world_seed": 2058146806,
+    "policy_seed": 1724645439,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 22,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0024",
+    "model": "steve",
+    "world_seed": 745991894,
+    "policy_seed": 1905529140,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 22,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0024",
+    "model": "jarvis",
+    "world_seed": 745991894,
+    "policy_seed": 1530611842,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 22,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0022",
+    "model": "steve",
+    "world_seed": 1072892062,
+    "policy_seed": 65394919,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 22,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0022",
+    "model": "jarvis",
+    "world_seed": 1072892062,
+    "policy_seed": 1958056266,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 22,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0022",
+    "model": "steve",
+    "world_seed": 11364099,
+    "policy_seed": 1035368789,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 22,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0022",
+    "model": "jarvis",
+    "world_seed": 11364099,
+    "policy_seed": 1354433449,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 22,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0025",
+    "model": "steve",
+    "world_seed": 974948206,
+    "policy_seed": 1986516501,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 22,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0025",
+    "model": "jarvis",
+    "world_seed": 974948206,
+    "policy_seed": 1295524046,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 22,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0022",
+    "model": "steve",
+    "world_seed": 1748316874,
+    "policy_seed": 127754209,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 22,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0022",
+    "model": "jarvis",
+    "world_seed": 1748316874,
+    "policy_seed": 919746646,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 23,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0026",
+    "model": "steve",
+    "world_seed": 138439565,
+    "policy_seed": 1976568225,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 23,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0026",
+    "model": "jarvis",
+    "world_seed": 138439565,
+    "policy_seed": 524491910,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 23,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0023",
+    "model": "steve",
+    "world_seed": 1413149819,
+    "policy_seed": 1069423120,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 23,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0023",
+    "model": "jarvis",
+    "world_seed": 1413149819,
+    "policy_seed": 371072995,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 23,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0023",
+    "model": "steve",
+    "world_seed": 934192543,
+    "policy_seed": 1623898015,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 23,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0023",
+    "model": "jarvis",
+    "world_seed": 934192543,
+    "policy_seed": 309005327,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 23,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0026",
+    "model": "steve",
+    "world_seed": 1626173672,
+    "policy_seed": 208388875,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 23,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0026",
+    "model": "jarvis",
+    "world_seed": 1626173672,
+    "policy_seed": 611425116,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 23,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0023",
+    "model": "steve",
+    "world_seed": 456145117,
+    "policy_seed": 830592463,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 23,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0023",
+    "model": "jarvis",
+    "world_seed": 456145117,
+    "policy_seed": 1580964829,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 24,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0027",
+    "model": "steve",
+    "world_seed": 1230022647,
+    "policy_seed": 1725855118,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 24,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0027",
+    "model": "jarvis",
+    "world_seed": 1230022647,
+    "policy_seed": 468898700,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 24,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0024",
+    "model": "steve",
+    "world_seed": 1996865038,
+    "policy_seed": 1073761536,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 24,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0024",
+    "model": "jarvis",
+    "world_seed": 1996865038,
+    "policy_seed": 1496885149,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 24,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0024",
+    "model": "steve",
+    "world_seed": 1453041656,
+    "policy_seed": 1147238496,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 24,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0024",
+    "model": "jarvis",
+    "world_seed": 1453041656,
+    "policy_seed": 566614011,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 24,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0027",
+    "model": "steve",
+    "world_seed": 685215026,
+    "policy_seed": 911379114,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 24,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0027",
+    "model": "jarvis",
+    "world_seed": 685215026,
+    "policy_seed": 1919591791,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 24,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0024",
+    "model": "steve",
+    "world_seed": 372809861,
+    "policy_seed": 625912001,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 24,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0024",
+    "model": "jarvis",
+    "world_seed": 372809861,
+    "policy_seed": 820373508,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 25,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0028",
+    "model": "steve",
+    "world_seed": 1777590635,
+    "policy_seed": 1650677516,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 25,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0028",
+    "model": "jarvis",
+    "world_seed": 1777590635,
+    "policy_seed": 120927649,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 25,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0025",
+    "model": "steve",
+    "world_seed": 1621328625,
+    "policy_seed": 655092327,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 25,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0025",
+    "model": "jarvis",
+    "world_seed": 1621328625,
+    "policy_seed": 1345159252,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 25,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0025",
+    "model": "steve",
+    "world_seed": 1399564222,
+    "policy_seed": 393321145,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 25,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0025",
+    "model": "jarvis",
+    "world_seed": 1399564222,
+    "policy_seed": 1809551532,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 25,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0028",
+    "model": "steve",
+    "world_seed": 1662356420,
+    "policy_seed": 1758959261,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 25,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0028",
+    "model": "jarvis",
+    "world_seed": 1662356420,
+    "policy_seed": 1179089886,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 25,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0025",
+    "model": "steve",
+    "world_seed": 191238372,
+    "policy_seed": 1350641150,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 25,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0025",
+    "model": "jarvis",
+    "world_seed": 191238372,
+    "policy_seed": 2075837219,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 26,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0029",
+    "model": "steve",
+    "world_seed": 430037641,
+    "policy_seed": 844863505,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 26,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0029",
+    "model": "jarvis",
+    "world_seed": 430037641,
+    "policy_seed": 1961635557,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 26,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0026",
+    "model": "steve",
+    "world_seed": 1623430514,
+    "policy_seed": 779763666,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 26,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0026",
+    "model": "jarvis",
+    "world_seed": 1623430514,
+    "policy_seed": 1536504646,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 26,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0026",
+    "model": "steve",
+    "world_seed": 888045116,
+    "policy_seed": 95706374,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 26,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0026",
+    "model": "jarvis",
+    "world_seed": 888045116,
+    "policy_seed": 1941075522,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 26,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0029",
+    "model": "steve",
+    "world_seed": 1567109286,
+    "policy_seed": 140169982,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 26,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0029",
+    "model": "jarvis",
+    "world_seed": 1567109286,
+    "policy_seed": 187358384,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 26,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0026",
+    "model": "steve",
+    "world_seed": 1244901282,
+    "policy_seed": 1529712898,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 26,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0026",
+    "model": "jarvis",
+    "world_seed": 1244901282,
+    "policy_seed": 315499900,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 27,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0030",
+    "model": "steve",
+    "world_seed": 93356903,
+    "policy_seed": 589268467,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 27,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0030",
+    "model": "jarvis",
+    "world_seed": 93356903,
+    "policy_seed": 2085149359,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 27,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0027",
+    "model": "steve",
+    "world_seed": 1295263685,
+    "policy_seed": 1863150845,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 27,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0027",
+    "model": "jarvis",
+    "world_seed": 1295263685,
+    "policy_seed": 1656800964,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 27,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0027",
+    "model": "steve",
+    "world_seed": 942712545,
+    "policy_seed": 237694113,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 27,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0027",
+    "model": "jarvis",
+    "world_seed": 942712545,
+    "policy_seed": 396618585,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 27,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0030",
+    "model": "steve",
+    "world_seed": 459078400,
+    "policy_seed": 543466619,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 27,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0030",
+    "model": "jarvis",
+    "world_seed": 459078400,
+    "policy_seed": 399436141,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 27,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0027",
+    "model": "steve",
+    "world_seed": 31599444,
+    "policy_seed": 254432565,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 27,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0027",
+    "model": "jarvis",
+    "world_seed": 31599444,
+    "policy_seed": 255453988,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 28,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0031",
+    "model": "steve",
+    "world_seed": 1642339627,
+    "policy_seed": 591162452,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 28,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0031",
+    "model": "jarvis",
+    "world_seed": 1642339627,
+    "policy_seed": 608031381,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 28,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0028",
+    "model": "steve",
+    "world_seed": 2015021024,
+    "policy_seed": 1706023348,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 28,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0028",
+    "model": "jarvis",
+    "world_seed": 2015021024,
+    "policy_seed": 792280163,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 28,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0028",
+    "model": "steve",
+    "world_seed": 32224100,
+    "policy_seed": 644866103,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 28,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0028",
+    "model": "jarvis",
+    "world_seed": 32224100,
+    "policy_seed": 1913251998,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 28,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0031",
+    "model": "steve",
+    "world_seed": 619820838,
+    "policy_seed": 285561323,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 28,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0031",
+    "model": "jarvis",
+    "world_seed": 619820838,
+    "policy_seed": 1049683151,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 28,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0028",
+    "model": "steve",
+    "world_seed": 1766698845,
+    "policy_seed": 18184246,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 28,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0028",
+    "model": "jarvis",
+    "world_seed": 1766698845,
+    "policy_seed": 2118116842,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 29,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0032",
+    "model": "steve",
+    "world_seed": 274323527,
+    "policy_seed": 1011674141,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 29,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0032",
+    "model": "jarvis",
+    "world_seed": 274323527,
+    "policy_seed": 151707894,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 29,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0029",
+    "model": "steve",
+    "world_seed": 329929022,
+    "policy_seed": 687670761,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 29,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0029",
+    "model": "jarvis",
+    "world_seed": 329929022,
+    "policy_seed": 1680080916,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 29,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0029",
+    "model": "steve",
+    "world_seed": 425952471,
+    "policy_seed": 1617275121,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 29,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0029",
+    "model": "jarvis",
+    "world_seed": 425952471,
+    "policy_seed": 1623959062,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 29,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0032",
+    "model": "steve",
+    "world_seed": 1161141269,
+    "policy_seed": 769099968,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 29,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0032",
+    "model": "jarvis",
+    "world_seed": 1161141269,
+    "policy_seed": 667415721,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 29,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0029",
+    "model": "steve",
+    "world_seed": 526648534,
+    "policy_seed": 794305810,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 29,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0029",
+    "model": "jarvis",
+    "world_seed": 526648534,
+    "policy_seed": 2047212103,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 30,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0033",
+    "model": "steve",
+    "world_seed": 2349690,
+    "policy_seed": 326909336,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 30,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0033",
+    "model": "jarvis",
+    "world_seed": 2349690,
+    "policy_seed": 1077566148,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 30,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0030",
+    "model": "steve",
+    "world_seed": 1370033244,
+    "policy_seed": 1922980917,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 30,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0030",
+    "model": "jarvis",
+    "world_seed": 1370033244,
+    "policy_seed": 266140400,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 30,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0030",
+    "model": "steve",
+    "world_seed": 1153629624,
+    "policy_seed": 893805900,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 30,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0030",
+    "model": "jarvis",
+    "world_seed": 1153629624,
+    "policy_seed": 2085569724,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 30,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0033",
+    "model": "steve",
+    "world_seed": 201602208,
+    "policy_seed": 1893462760,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 30,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0033",
+    "model": "jarvis",
+    "world_seed": 201602208,
+    "policy_seed": 1016485319,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 30,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0030",
+    "model": "steve",
+    "world_seed": 188646021,
+    "policy_seed": 87261144,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 30,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0030",
+    "model": "jarvis",
+    "world_seed": 188646021,
+    "policy_seed": 1433367503,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 31,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0034",
+    "model": "steve",
+    "world_seed": 425508964,
+    "policy_seed": 259479478,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 31,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0034",
+    "model": "jarvis",
+    "world_seed": 425508964,
+    "policy_seed": 533294562,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 31,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0031",
+    "model": "steve",
+    "world_seed": 1898094083,
+    "policy_seed": 1515682114,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 31,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0031",
+    "model": "jarvis",
+    "world_seed": 1898094083,
+    "policy_seed": 1382716582,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 31,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0031",
+    "model": "steve",
+    "world_seed": 591959781,
+    "policy_seed": 247825448,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 31,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0031",
+    "model": "jarvis",
+    "world_seed": 591959781,
+    "policy_seed": 1792709225,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 31,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0035",
+    "model": "steve",
+    "world_seed": 1042249749,
+    "policy_seed": 1178401202,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 31,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0035",
+    "model": "jarvis",
+    "world_seed": 1042249749,
+    "policy_seed": 851747466,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 31,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0031",
+    "model": "steve",
+    "world_seed": 846670053,
+    "policy_seed": 483815483,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 31,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0031",
+    "model": "jarvis",
+    "world_seed": 846670053,
+    "policy_seed": 1377872489,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 32,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0035",
+    "model": "steve",
+    "world_seed": 1127739545,
+    "policy_seed": 1853859632,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 32,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0035",
+    "model": "jarvis",
+    "world_seed": 1127739545,
+    "policy_seed": 1995931878,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 32,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0032",
+    "model": "steve",
+    "world_seed": 989241463,
+    "policy_seed": 99637418,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 32,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0032",
+    "model": "jarvis",
+    "world_seed": 989241463,
+    "policy_seed": 459808827,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 32,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0032",
+    "model": "steve",
+    "world_seed": 2059114225,
+    "policy_seed": 797478165,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 32,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0032",
+    "model": "jarvis",
+    "world_seed": 2059114225,
+    "policy_seed": 488797127,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 32,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0036",
+    "model": "steve",
+    "world_seed": 764756547,
+    "policy_seed": 58622823,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 32,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0036",
+    "model": "jarvis",
+    "world_seed": 764756547,
+    "policy_seed": 1786731933,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 32,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0032",
+    "model": "steve",
+    "world_seed": 708881289,
+    "policy_seed": 1719682254,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 32,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0032",
+    "model": "jarvis",
+    "world_seed": 708881289,
+    "policy_seed": 299566742,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 33,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0036",
+    "model": "steve",
+    "world_seed": 1820074775,
+    "policy_seed": 19904498,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 33,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0036",
+    "model": "jarvis",
+    "world_seed": 1820074775,
+    "policy_seed": 1912405287,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 33,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0034",
+    "model": "steve",
+    "world_seed": 27542877,
+    "policy_seed": 1719422754,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 33,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0034",
+    "model": "jarvis",
+    "world_seed": 27542877,
+    "policy_seed": 421511876,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 33,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0033",
+    "model": "steve",
+    "world_seed": 951312619,
+    "policy_seed": 997904129,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 33,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0033",
+    "model": "jarvis",
+    "world_seed": 951312619,
+    "policy_seed": 2030913713,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 33,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0038",
+    "model": "steve",
+    "world_seed": 2060774225,
+    "policy_seed": 362178236,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 33,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0038",
+    "model": "jarvis",
+    "world_seed": 2060774225,
+    "policy_seed": 605501613,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 33,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0033",
+    "model": "steve",
+    "world_seed": 457806058,
+    "policy_seed": 1233806456,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 33,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0033",
+    "model": "jarvis",
+    "world_seed": 457806058,
+    "policy_seed": 1032610431,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 34,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0037",
+    "model": "steve",
+    "world_seed": 117979800,
+    "policy_seed": 507733989,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 34,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0037",
+    "model": "jarvis",
+    "world_seed": 117979800,
+    "policy_seed": 1919323753,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 34,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0035",
+    "model": "steve",
+    "world_seed": 2006616398,
+    "policy_seed": 1985405944,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 34,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0035",
+    "model": "jarvis",
+    "world_seed": 2006616398,
+    "policy_seed": 1777144391,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 34,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0034",
+    "model": "steve",
+    "world_seed": 1633503494,
+    "policy_seed": 1219794778,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 34,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0034",
+    "model": "jarvis",
+    "world_seed": 1633503494,
+    "policy_seed": 1212859672,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 34,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0039",
+    "model": "steve",
+    "world_seed": 930261100,
+    "policy_seed": 840382608,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 34,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0039",
+    "model": "jarvis",
+    "world_seed": 930261100,
+    "policy_seed": 2042692286,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 34,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0034",
+    "model": "steve",
+    "world_seed": 800006753,
+    "policy_seed": 1419514888,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 34,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0034",
+    "model": "jarvis",
+    "world_seed": 800006753,
+    "policy_seed": 231143185,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 35,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0038",
+    "model": "steve",
+    "world_seed": 2006494803,
+    "policy_seed": 1923917663,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 35,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0038",
+    "model": "jarvis",
+    "world_seed": 2006494803,
+    "policy_seed": 514499422,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 35,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0036",
+    "model": "steve",
+    "world_seed": 187270513,
+    "policy_seed": 1507851172,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 35,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0036",
+    "model": "jarvis",
+    "world_seed": 187270513,
+    "policy_seed": 1726616051,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 35,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0035",
+    "model": "steve",
+    "world_seed": 2131696993,
+    "policy_seed": 17782223,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 35,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0035",
+    "model": "jarvis",
+    "world_seed": 2131696993,
+    "policy_seed": 84199382,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 35,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0041",
+    "model": "steve",
+    "world_seed": 2085326912,
+    "policy_seed": 756075070,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 35,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0041",
+    "model": "jarvis",
+    "world_seed": 2085326912,
+    "policy_seed": 1530641621,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 35,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0035",
+    "model": "steve",
+    "world_seed": 1387005958,
+    "policy_seed": 22230664,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 35,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0035",
+    "model": "jarvis",
+    "world_seed": 1387005958,
+    "policy_seed": 1148339979,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 36,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0039",
+    "model": "steve",
+    "world_seed": 990049515,
+    "policy_seed": 85346866,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 36,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0039",
+    "model": "jarvis",
+    "world_seed": 990049515,
+    "policy_seed": 31159891,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 36,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0037",
+    "model": "steve",
+    "world_seed": 1807324412,
+    "policy_seed": 1268909380,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 36,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0037",
+    "model": "jarvis",
+    "world_seed": 1807324412,
+    "policy_seed": 783970909,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 36,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0036",
+    "model": "steve",
+    "world_seed": 1553234200,
+    "policy_seed": 1019557870,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 36,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0036",
+    "model": "jarvis",
+    "world_seed": 1553234200,
+    "policy_seed": 2146972991,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 36,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0042",
+    "model": "steve",
+    "world_seed": 671393512,
+    "policy_seed": 594996953,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 36,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0042",
+    "model": "jarvis",
+    "world_seed": 671393512,
+    "policy_seed": 1601243707,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 36,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0036",
+    "model": "steve",
+    "world_seed": 223982740,
+    "policy_seed": 337671139,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 36,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0036",
+    "model": "jarvis",
+    "world_seed": 223982740,
+    "policy_seed": 1027991179,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 37,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0040",
+    "model": "steve",
+    "world_seed": 1681130169,
+    "policy_seed": 1383425562,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 37,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0040",
+    "model": "jarvis",
+    "world_seed": 1681130169,
+    "policy_seed": 968855547,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 37,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0038",
+    "model": "steve",
+    "world_seed": 1865399632,
+    "policy_seed": 132895836,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 37,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0038",
+    "model": "jarvis",
+    "world_seed": 1865399632,
+    "policy_seed": 1880234652,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 37,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0037",
+    "model": "steve",
+    "world_seed": 1821001849,
+    "policy_seed": 970100852,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 37,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0037",
+    "model": "jarvis",
+    "world_seed": 1821001849,
+    "policy_seed": 1200834761,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 37,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0043",
+    "model": "steve",
+    "world_seed": 1158980319,
+    "policy_seed": 1307074584,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 37,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0043",
+    "model": "jarvis",
+    "world_seed": 1158980319,
+    "policy_seed": 1926537510,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 37,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0037",
+    "model": "steve",
+    "world_seed": 753041641,
+    "policy_seed": 435461009,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 37,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0037",
+    "model": "jarvis",
+    "world_seed": 753041641,
+    "policy_seed": 1383775979,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 38,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0041",
+    "model": "steve",
+    "world_seed": 365766341,
+    "policy_seed": 1733567799,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 38,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0041",
+    "model": "jarvis",
+    "world_seed": 365766341,
+    "policy_seed": 38211828,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 38,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0039",
+    "model": "steve",
+    "world_seed": 470942152,
+    "policy_seed": 897290055,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 38,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0039",
+    "model": "jarvis",
+    "world_seed": 470942152,
+    "policy_seed": 827545544,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 38,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0038",
+    "model": "steve",
+    "world_seed": 540905043,
+    "policy_seed": 1602566922,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 38,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0038",
+    "model": "jarvis",
+    "world_seed": 540905043,
+    "policy_seed": 191523464,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 38,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0044",
+    "model": "steve",
+    "world_seed": 64478894,
+    "policy_seed": 754975012,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 38,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0044",
+    "model": "jarvis",
+    "world_seed": 64478894,
+    "policy_seed": 844540729,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 38,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0038",
+    "model": "steve",
+    "world_seed": 2032925675,
+    "policy_seed": 1406752918,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 38,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0038",
+    "model": "jarvis",
+    "world_seed": 2032925675,
+    "policy_seed": 414185228,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 39,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0042",
+    "model": "steve",
+    "world_seed": 171982876,
+    "policy_seed": 2079035650,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 39,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0042",
+    "model": "jarvis",
+    "world_seed": 171982876,
+    "policy_seed": 427373750,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 39,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0040",
+    "model": "steve",
+    "world_seed": 1220391441,
+    "policy_seed": 1838110715,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 39,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0040",
+    "model": "jarvis",
+    "world_seed": 1220391441,
+    "policy_seed": 1108195050,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 39,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0039",
+    "model": "steve",
+    "world_seed": 315985065,
+    "policy_seed": 434059170,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 39,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0039",
+    "model": "jarvis",
+    "world_seed": 315985065,
+    "policy_seed": 485602201,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 39,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0045",
+    "model": "steve",
+    "world_seed": 462130397,
+    "policy_seed": 2114507236,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 39,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0045",
+    "model": "jarvis",
+    "world_seed": 462130397,
+    "policy_seed": 1503485583,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 39,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0039",
+    "model": "steve",
+    "world_seed": 976387275,
+    "policy_seed": 1794845936,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 39,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0039",
+    "model": "jarvis",
+    "world_seed": 976387275,
+    "policy_seed": 352382603,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 40,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0043",
+    "model": "steve",
+    "world_seed": 1035274574,
+    "policy_seed": 1724537631,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 40,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0043",
+    "model": "jarvis",
+    "world_seed": 1035274574,
+    "policy_seed": 803004741,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 40,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0041",
+    "model": "steve",
+    "world_seed": 974455282,
+    "policy_seed": 2066703784,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 40,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0041",
+    "model": "jarvis",
+    "world_seed": 974455282,
+    "policy_seed": 1109108612,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 40,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0040",
+    "model": "steve",
+    "world_seed": 1275957700,
+    "policy_seed": 360941395,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 40,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0040",
+    "model": "jarvis",
+    "world_seed": 1275957700,
+    "policy_seed": 2018274004,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 40,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0046",
+    "model": "steve",
+    "world_seed": 1023963985,
+    "policy_seed": 1144203896,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 40,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0046",
+    "model": "jarvis",
+    "world_seed": 1023963985,
+    "policy_seed": 2027646590,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 40,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0040",
+    "model": "steve",
+    "world_seed": 1308373528,
+    "policy_seed": 502970162,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 40,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0040",
+    "model": "jarvis",
+    "world_seed": 1308373528,
+    "policy_seed": 1306576693,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 41,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0044",
+    "model": "steve",
+    "world_seed": 515382560,
+    "policy_seed": 1570612541,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 41,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0044",
+    "model": "jarvis",
+    "world_seed": 515382560,
+    "policy_seed": 1390169153,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 41,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0042",
+    "model": "steve",
+    "world_seed": 740996960,
+    "policy_seed": 309456865,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 41,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0042",
+    "model": "jarvis",
+    "world_seed": 740996960,
+    "policy_seed": 1248790915,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 41,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0041",
+    "model": "steve",
+    "world_seed": 1364198987,
+    "policy_seed": 145562422,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 41,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0041",
+    "model": "jarvis",
+    "world_seed": 1364198987,
+    "policy_seed": 882111991,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 41,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0047",
+    "model": "steve",
+    "world_seed": 1389673992,
+    "policy_seed": 741789014,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 41,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0047",
+    "model": "jarvis",
+    "world_seed": 1389673992,
+    "policy_seed": 295345207,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 41,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0041",
+    "model": "steve",
+    "world_seed": 212826978,
+    "policy_seed": 687697627,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 41,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0041",
+    "model": "jarvis",
+    "world_seed": 212826978,
+    "policy_seed": 1816058236,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 42,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0045",
+    "model": "steve",
+    "world_seed": 919853627,
+    "policy_seed": 1952251803,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 42,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0045",
+    "model": "jarvis",
+    "world_seed": 919853627,
+    "policy_seed": 1781407132,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 42,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0043",
+    "model": "steve",
+    "world_seed": 1666233377,
+    "policy_seed": 1263369174,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 42,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0043",
+    "model": "jarvis",
+    "world_seed": 1666233377,
+    "policy_seed": 1913340043,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 42,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0043",
+    "model": "steve",
+    "world_seed": 1557304891,
+    "policy_seed": 2095345181,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 42,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0043",
+    "model": "jarvis",
+    "world_seed": 1557304891,
+    "policy_seed": 1743768272,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 42,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0048",
+    "model": "steve",
+    "world_seed": 234480153,
+    "policy_seed": 197402866,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 42,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0048",
+    "model": "jarvis",
+    "world_seed": 234480153,
+    "policy_seed": 277479843,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 42,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0042",
+    "model": "steve",
+    "world_seed": 1078760174,
+    "policy_seed": 1265605376,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 42,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0042",
+    "model": "jarvis",
+    "world_seed": 1078760174,
+    "policy_seed": 1301363152,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 43,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0046",
+    "model": "steve",
+    "world_seed": 279766136,
+    "policy_seed": 1800352615,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 43,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0046",
+    "model": "jarvis",
+    "world_seed": 279766136,
+    "policy_seed": 257387428,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 43,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0044",
+    "model": "steve",
+    "world_seed": 306531256,
+    "policy_seed": 1311990452,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 43,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0044",
+    "model": "jarvis",
+    "world_seed": 306531256,
+    "policy_seed": 793643618,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 43,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0044",
+    "model": "steve",
+    "world_seed": 1624407660,
+    "policy_seed": 748640207,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 43,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0044",
+    "model": "jarvis",
+    "world_seed": 1624407660,
+    "policy_seed": 1783599021,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 43,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0049",
+    "model": "steve",
+    "world_seed": 2102937856,
+    "policy_seed": 530019904,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 43,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0049",
+    "model": "jarvis",
+    "world_seed": 2102937856,
+    "policy_seed": 2051243825,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 43,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0043",
+    "model": "steve",
+    "world_seed": 954058235,
+    "policy_seed": 1736816166,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 43,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0043",
+    "model": "jarvis",
+    "world_seed": 954058235,
+    "policy_seed": 1387030666,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 44,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0047",
+    "model": "steve",
+    "world_seed": 451012082,
+    "policy_seed": 1760270651,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 44,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0047",
+    "model": "jarvis",
+    "world_seed": 451012082,
+    "policy_seed": 426857617,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 44,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0045",
+    "model": "steve",
+    "world_seed": 735291185,
+    "policy_seed": 2049733826,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 44,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0045",
+    "model": "jarvis",
+    "world_seed": 735291185,
+    "policy_seed": 977609432,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 44,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0045",
+    "model": "steve",
+    "world_seed": 1046390924,
+    "policy_seed": 392543352,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 44,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0045",
+    "model": "jarvis",
+    "world_seed": 1046390924,
+    "policy_seed": 1040256436,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 44,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0050",
+    "model": "steve",
+    "world_seed": 749991014,
+    "policy_seed": 1890867556,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 44,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0050",
+    "model": "jarvis",
+    "world_seed": 749991014,
+    "policy_seed": 1979458716,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 44,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0044",
+    "model": "steve",
+    "world_seed": 730489801,
+    "policy_seed": 2010040360,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 44,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0044",
+    "model": "jarvis",
+    "world_seed": 730489801,
+    "policy_seed": 442037768,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 45,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0048",
+    "model": "steve",
+    "world_seed": 28477867,
+    "policy_seed": 1254741452,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 45,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0048",
+    "model": "jarvis",
+    "world_seed": 28477867,
+    "policy_seed": 173102315,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 45,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0046",
+    "model": "steve",
+    "world_seed": 547911719,
+    "policy_seed": 542714665,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 45,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0046",
+    "model": "jarvis",
+    "world_seed": 547911719,
+    "policy_seed": 1016365306,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 45,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0046",
+    "model": "steve",
+    "world_seed": 703655562,
+    "policy_seed": 1542606398,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 45,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0046",
+    "model": "jarvis",
+    "world_seed": 703655562,
+    "policy_seed": 1584754779,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 45,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0051",
+    "model": "steve",
+    "world_seed": 114320221,
+    "policy_seed": 808026100,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 45,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0051",
+    "model": "jarvis",
+    "world_seed": 114320221,
+    "policy_seed": 1221273552,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 45,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0045",
+    "model": "steve",
+    "world_seed": 248020594,
+    "policy_seed": 814405474,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 45,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0045",
+    "model": "jarvis",
+    "world_seed": 248020594,
+    "policy_seed": 125334324,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 46,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0049",
+    "model": "steve",
+    "world_seed": 500665417,
+    "policy_seed": 829374192,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 46,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0049",
+    "model": "jarvis",
+    "world_seed": 500665417,
+    "policy_seed": 1857562750,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 46,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0047",
+    "model": "steve",
+    "world_seed": 603323270,
+    "policy_seed": 1412947290,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 46,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0047",
+    "model": "jarvis",
+    "world_seed": 603323270,
+    "policy_seed": 979992021,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 46,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0047",
+    "model": "steve",
+    "world_seed": 1973758966,
+    "policy_seed": 2052498055,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 46,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0047",
+    "model": "jarvis",
+    "world_seed": 1973758966,
+    "policy_seed": 869034221,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 46,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0052",
+    "model": "steve",
+    "world_seed": 782698515,
+    "policy_seed": 1995917847,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 46,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0052",
+    "model": "jarvis",
+    "world_seed": 782698515,
+    "policy_seed": 255992526,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 46,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0046",
+    "model": "steve",
+    "world_seed": 1411809138,
+    "policy_seed": 1774393811,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 46,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0046",
+    "model": "jarvis",
+    "world_seed": 1411809138,
+    "policy_seed": 1248303472,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 47,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0050",
+    "model": "steve",
+    "world_seed": 1357435886,
+    "policy_seed": 1052216034,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 47,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0050",
+    "model": "jarvis",
+    "world_seed": 1357435886,
+    "policy_seed": 979287155,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 47,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0048",
+    "model": "steve",
+    "world_seed": 81713781,
+    "policy_seed": 17837479,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 47,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0048",
+    "model": "jarvis",
+    "world_seed": 81713781,
+    "policy_seed": 971629192,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 47,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0048",
+    "model": "steve",
+    "world_seed": 1806859846,
+    "policy_seed": 1008402441,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 47,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0048",
+    "model": "jarvis",
+    "world_seed": 1806859846,
+    "policy_seed": 975637084,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 47,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0053",
+    "model": "steve",
+    "world_seed": 1113312080,
+    "policy_seed": 221726826,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 47,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0053",
+    "model": "jarvis",
+    "world_seed": 1113312080,
+    "policy_seed": 539718037,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 47,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0047",
+    "model": "steve",
+    "world_seed": 1449833182,
+    "policy_seed": 280556568,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 47,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0047",
+    "model": "jarvis",
+    "world_seed": 1449833182,
+    "policy_seed": 635637909,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 48,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0051",
+    "model": "steve",
+    "world_seed": 867170786,
+    "policy_seed": 1607842091,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 48,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0051",
+    "model": "jarvis",
+    "world_seed": 867170786,
+    "policy_seed": 1909280203,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 48,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0049",
+    "model": "steve",
+    "world_seed": 1390732235,
+    "policy_seed": 1390660101,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 48,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0049",
+    "model": "jarvis",
+    "world_seed": 1390732235,
+    "policy_seed": 201738544,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 48,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0049",
+    "model": "steve",
+    "world_seed": 87292882,
+    "policy_seed": 1667997394,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 48,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0049",
+    "model": "jarvis",
+    "world_seed": 87292882,
+    "policy_seed": 208923512,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 48,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0054",
+    "model": "steve",
+    "world_seed": 1453325498,
+    "policy_seed": 626581841,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 48,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0054",
+    "model": "jarvis",
+    "world_seed": 1453325498,
+    "policy_seed": 916982169,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 48,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0048",
+    "model": "steve",
+    "world_seed": 1645912648,
+    "policy_seed": 942777644,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 48,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0048",
+    "model": "jarvis",
+    "world_seed": 1645912648,
+    "policy_seed": 384876293,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 49,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0053",
+    "model": "steve",
+    "world_seed": 2075947256,
+    "policy_seed": 1817543458,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 49,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0053",
+    "model": "jarvis",
+    "world_seed": 2075947256,
+    "policy_seed": 554146556,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 49,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0050",
+    "model": "steve",
+    "world_seed": 1319839001,
+    "policy_seed": 45644122,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 49,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0050",
+    "model": "jarvis",
+    "world_seed": 1319839001,
+    "policy_seed": 338138583,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 49,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0050",
+    "model": "steve",
+    "world_seed": 455595528,
+    "policy_seed": 475303739,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 49,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0050",
+    "model": "jarvis",
+    "world_seed": 455595528,
+    "policy_seed": 1083203774,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 49,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0055",
+    "model": "steve",
+    "world_seed": 511589084,
+    "policy_seed": 1071519610,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 49,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0055",
+    "model": "jarvis",
+    "world_seed": 511589084,
+    "policy_seed": 1896103214,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 49,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0050",
+    "model": "steve",
+    "world_seed": 222413550,
+    "policy_seed": 16939692,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 49,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0050",
+    "model": "jarvis",
+    "world_seed": 222413550,
+    "policy_seed": 1472846468,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 50,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0054",
+    "model": "steve",
+    "world_seed": 1768390902,
+    "policy_seed": 472843199,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 50,
+    "task_id": "collect_wood",
+    "scene_id": "collect_wood-s0054",
+    "model": "jarvis",
+    "world_seed": 1768390902,
+    "policy_seed": 1243083621,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 50,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0051",
+    "model": "steve",
+    "world_seed": 1169314011,
+    "policy_seed": 947030820,
+    "steps": 300,
+    "success": true
+  },
+  {
+    "round": 50,
+    "task_id": "collect_dirt",
+    "scene_id": "collect_dirt-s0051",
+    "model": "jarvis",
+    "world_seed": 1169314011,
+    "policy_seed": 109917380,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 50,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0051",
+    "model": "steve",
+    "world_seed": 1664833533,
+    "policy_seed": 577073460,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 50,
+    "task_id": "hunt_pigs",
+    "scene_id": "hunt_pigs-s0051",
+    "model": "jarvis",
+    "world_seed": 1664833533,
+    "policy_seed": 177518841,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 50,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0056",
+    "model": "steve",
+    "world_seed": 2039811424,
+    "policy_seed": 244219911,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 50,
+    "task_id": "mine_iron_ore",
+    "scene_id": "mine_iron_ore-s0056",
+    "model": "jarvis",
+    "world_seed": 2039811424,
+    "policy_seed": 1867075854,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 50,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0051",
+    "model": "steve",
+    "world_seed": 1698173297,
+    "policy_seed": 184837164,
+    "steps": 300,
+    "success": false
+  },
+  {
+    "round": 50,
+    "task_id": "combat_spiders",
+    "scene_id": "combat_spiders-s0051",
+    "model": "jarvis",
+    "world_seed": 1698173297,
+    "policy_seed": 1538909096,
+    "steps": 300,
+    "success": false
+  }
+]
