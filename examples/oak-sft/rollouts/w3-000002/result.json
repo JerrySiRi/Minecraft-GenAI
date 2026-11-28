@@ -1,0 +1,72 @@
+{
+  "success": false,
+  "progress": 0.0,
+  "stop": null,
+  "ticks": 12,
+  "model": "gamescaling",
+  "seed": 2026112797,
+  "task": "mine_oak",
+  "frames": 3,
+  "policy_interface": "native",
+  "world_seed": 610003,
+  "layout": {
+    "condition": "far-aligned",
+    "oak_column_xz": [
+      -1,
+      0
+    ],
+    "height": 3,
+    "foliage": true,
+    "floor": "coarse_dirt",
+    "spawn": {
+      "x": 0.627,
+      "y": 100.0,
+      "z": 6.351,
+      "yaw": 171.185,
+      "pitch": 2.297
+    },
+    "policy_ticks": 12,
+    "fixture_seed": 2026112797,
+    "expected_logs": [
+      [
+        -1,
+        100,
+        0
+      ],
+      [
+        -1,
+        101,
+        0
+      ],
+      [
+        -1,
+        102,
+        0
+      ]
+    ]
+  },
+  "guidance_sha256": "ff697249189e4e7cb5819b23fe11db0ab5ce90edd55d3a4d27f9da63c77b6906",
+  "guidance_role": "user",
+  "feedback": false,
+  "steps_budget": 12,
+  "force_feedback": false,
+  "nonempty_feedback_decisions": 2,
+  "max_new_tokens": 256,
+  "temperature": 1.0,
+  "sampling_seed": 2026112797,
+  "invalid_outputs": 0,
+  "decisions": 3,
+  "mean_latency_s": 0.7216414173599333,
+  "output_tokens": 201,
+  "wall_seconds": 6.464139127871022,
+  "ticks_to_success": null,
+  "recovery_rate": null,
+  "recovery_note": "requires audited stalled/progress segments; not inferred from no event",
+  "status": "completed",
+  "scope": "development_fixture_not_held_out_benchmark",
+  "guide_id": "advance_and_hold",
+  "task_text": "Mine one oak log using the wooden axe. Breaking the block is sufficient; pickup is not required.",
+  "policy_source": "gamescaling",
+  "reset_seconds": 5.671473948983476,
+  "worker": 3
+}

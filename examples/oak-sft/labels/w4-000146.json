@@ -1,0 +1,380 @@
+{
+  "id": "continuations/w4-000146/0",
+  "input": {
+    "task": "Mine one oak log using the wooden axe. Breaking the block is sufficient; pickup is not required.",
+    "guide_id": "low_bark",
+    "guide": "1. The player should aim at the lower section of the oak log, as it is the most visible and accessible part of the trunk.\n2. The player should keep the crosshair on the log and hold the attack button continuously to break the block.",
+    "frame_ticks": [
+      54,
+      55,
+      56
+    ],
+    "frames": [
+      "rollouts/w4-000146/frames/000054.png",
+      "rollouts/w4-000146/frames/000055.png",
+      "continuations/w4-000146/frames/000000.png"
+    ],
+    "previous_actions": [
+      {
+        "start_tick": 48,
+        "ticks": [
+          {
+            "forward": 1,
+            "back": 0,
+            "left": 0,
+            "right": 0,
+            "sneak": 0,
+            "sprint": 0,
+            "jump": 0,
+            "inventory": 0,
+            "drop": 0,
+            "attack": 1,
+            "use": 0,
+            "hotbar.1": 0,
+            "hotbar.2": 0,
+            "hotbar.3": 0,
+            "hotbar.4": 0,
+            "hotbar.5": 0,
+            "hotbar.6": 0,
+            "hotbar.7": 0,
+            "hotbar.8": 0,
+            "hotbar.9": 0,
+            "camera": [
+              -0.648,
+              -1.6320000000000001
+            ]
+          },
+          {
+            "forward": 1,
+            "back": 0,
+            "left": 0,
+            "right": 0,
+            "sneak": 0,
+            "sprint": 0,
+            "jump": 0,
+            "inventory": 0,
+            "drop": 0,
+            "attack": 1,
+            "use": 0,
+            "hotbar.1": 0,
+            "hotbar.2": 0,
+            "hotbar.3": 0,
+            "hotbar.4": 0,
+            "hotbar.5": 0,
+            "hotbar.6": 0,
+            "hotbar.7": 0,
+            "hotbar.8": 0,
+            "hotbar.9": 0,
+            "camera": [
+              -0.648,
+              -1.6320000000000001
+            ]
+          },
+          {
+            "forward": 1,
+            "back": 0,
+            "left": 0,
+            "right": 0,
+            "sneak": 0,
+            "sprint": 0,
+            "jump": 0,
+            "inventory": 0,
+            "drop": 0,
+            "attack": 1,
+            "use": 0,
+            "hotbar.1": 0,
+            "hotbar.2": 0,
+            "hotbar.3": 0,
+            "hotbar.4": 0,
+            "hotbar.5": 0,
+            "hotbar.6": 0,
+            "hotbar.7": 0,
+            "hotbar.8": 0,
+            "hotbar.9": 0,
+            "camera": [
+              -0.648,
+              -1.6320000000000001
+            ]
+          },
+          {
+            "forward": 1,
+            "back": 0,
+            "left": 0,
+            "right": 0,
+            "sneak": 0,
+            "sprint": 0,
+            "jump": 0,
+            "inventory": 0,
+            "drop": 0,
+            "attack": 1,
+            "use": 0,
+            "hotbar.1": 0,
+            "hotbar.2": 0,
+            "hotbar.3": 0,
+            "hotbar.4": 0,
+            "hotbar.5": 0,
+            "hotbar.6": 0,
+            "hotbar.7": 0,
+            "hotbar.8": 0,
+            "hotbar.9": 0,
+            "camera": [
+              -0.648,
+              -1.6320000000000001
+            ]
+          }
+        ]
+      },
+      {
+        "start_tick": 52,
+        "ticks": [
+          {
+            "forward": 0,
+            "back": 0,
+            "left": 0,
+            "right": 0,
+            "sneak": 0,
+            "sprint": 0,
+            "jump": 0,
+            "inventory": 0,
+            "drop": 0,
+            "attack": 1,
+            "use": 0,
+            "hotbar.1": 0,
+            "hotbar.2": 0,
+            "hotbar.3": 0,
+            "hotbar.4": 0,
+            "hotbar.5": 0,
+            "hotbar.6": 0,
+            "hotbar.7": 0,
+            "hotbar.8": 0,
+            "hotbar.9": 0,
+            "camera": [
+              0.189,
+              -0.24
+            ]
+          },
+          {
+            "forward": 0,
+            "back": 0,
+            "left": 0,
+            "right": 0,
+            "sneak": 0,
+            "sprint": 0,
+            "jump": 0,
+            "inventory": 0,
+            "drop": 0,
+            "attack": 1,
+            "use": 0,
+            "hotbar.1": 0,
+            "hotbar.2": 0,
+            "hotbar.3": 0,
+            "hotbar.4": 0,
+            "hotbar.5": 0,
+            "hotbar.6": 0,
+            "hotbar.7": 0,
+            "hotbar.8": 0,
+            "hotbar.9": 0,
+            "camera": [
+              0.189,
+              -0.24
+            ]
+          },
+          {
+            "forward": 0,
+            "back": 0,
+            "left": 0,
+            "right": 0,
+            "sneak": 0,
+            "sprint": 0,
+            "jump": 0,
+            "inventory": 0,
+            "drop": 0,
+            "attack": 1,
+            "use": 0,
+            "hotbar.1": 0,
+            "hotbar.2": 0,
+            "hotbar.3": 0,
+            "hotbar.4": 0,
+            "hotbar.5": 0,
+            "hotbar.6": 0,
+            "hotbar.7": 0,
+            "hotbar.8": 0,
+            "hotbar.9": 0,
+            "camera": [
+              0.189,
+              -0.24
+            ]
+          },
+          {
+            "forward": 0,
+            "back": 0,
+            "left": 0,
+            "right": 0,
+            "sneak": 0,
+            "sprint": 0,
+            "jump": 0,
+            "inventory": 0,
+            "drop": 0,
+            "attack": 1,
+            "use": 0,
+            "hotbar.1": 0,
+            "hotbar.2": 0,
+            "hotbar.3": 0,
+            "hotbar.4": 0,
+            "hotbar.5": 0,
+            "hotbar.6": 0,
+            "hotbar.7": 0,
+            "hotbar.8": 0,
+            "hotbar.9": 0,
+            "camera": [
+              0.189,
+              -0.24
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "target": {
+    "native_action": "<|action_start|>0 0 0 ; LB ; LB ; LB ; LB ; LB ; LB<|action_end|>",
+    "ticks": [
+      {
+        "forward": 0,
+        "back": 0,
+        "left": 0,
+        "right": 0,
+        "sneak": 0,
+        "sprint": 0,
+        "jump": 0,
+        "inventory": 0,
+        "drop": 0,
+        "attack": 1,
+        "use": 0,
+        "hotbar.1": 0,
+        "hotbar.2": 0,
+        "hotbar.3": 0,
+        "hotbar.4": 0,
+        "hotbar.5": 0,
+        "hotbar.6": 0,
+        "hotbar.7": 0,
+        "hotbar.8": 0,
+        "hotbar.9": 0,
+        "camera": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "forward": 0,
+        "back": 0,
+        "left": 0,
+        "right": 0,
+        "sneak": 0,
+        "sprint": 0,
+        "jump": 0,
+        "inventory": 0,
+        "drop": 0,
+        "attack": 1,
+        "use": 0,
+        "hotbar.1": 0,
+        "hotbar.2": 0,
+        "hotbar.3": 0,
+        "hotbar.4": 0,
+        "hotbar.5": 0,
+        "hotbar.6": 0,
+        "hotbar.7": 0,
+        "hotbar.8": 0,
+        "hotbar.9": 0,
+        "camera": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "forward": 0,
+        "back": 0,
+        "left": 0,
+        "right": 0,
+        "sneak": 0,
+        "sprint": 0,
+        "jump": 0,
+        "inventory": 0,
+        "drop": 0,
+        "attack": 1,
+        "use": 0,
+        "hotbar.1": 0,
+        "hotbar.2": 0,
+        "hotbar.3": 0,
+        "hotbar.4": 0,
+        "hotbar.5": 0,
+        "hotbar.6": 0,
+        "hotbar.7": 0,
+        "hotbar.8": 0,
+        "hotbar.9": 0,
+        "camera": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "forward": 0,
+        "back": 0,
+        "left": 0,
+        "right": 0,
+        "sneak": 0,
+        "sprint": 0,
+        "jump": 0,
+        "inventory": 0,
+        "drop": 0,
+        "attack": 1,
+        "use": 0,
+        "hotbar.1": 0,
+        "hotbar.2": 0,
+        "hotbar.3": 0,
+        "hotbar.4": 0,
+        "hotbar.5": 0,
+        "hotbar.6": 0,
+        "hotbar.7": 0,
+        "hotbar.8": 0,
+        "hotbar.9": 0,
+        "camera": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "duration_ticks": 4,
+    "native_duration_ticks": 4,
+    "explanation": "The axe is swinging and the crosshair is still on the close-up bark, so I'll keep attacking there."
+  },
+  "source": {
+    "rollout": "w4-000146",
+    "continuation": "w4-000146",
+    "world_seed": 624000002,
+    "fixture_seed": 2025112653,
+    "worker": 4,
+    "handoff_tick": 56,
+    "decision_tick": 56,
+    "continuation_tick": 0,
+    "state_visited_by": "gamescaling",
+    "action_executed_by": "scripted"
+  },
+  "verification": {
+    "sequence_mined_oak": true,
+    "action_effect": {
+      "start_tick": 0,
+      "kind": "mine",
+      "verified_effect": true,
+      "evidence": "held_attack_on_subsequently_credited_oak",
+      "crosshair_on_chosen_oak_before": true,
+      "stayed_on_target_or_broke_it": true,
+      "same_oak_removed_at_tick": 24,
+      "oak_credit_at_tick": 28
+    }
+  },
+  "annotation": {
+    "source": "Codex reviewed all three pre-action frames, history, guide and verified target",
+    "pilot_split": "dev",
+    "key": "04"
+  }
+}

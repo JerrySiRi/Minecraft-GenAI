@@ -1,0 +1,71 @@
+{
+  "status": "completed",
+  "stop": "success",
+  "success": true,
+  "task": "mine_oak",
+  "task_text": "Mine one oak log using the wooden axe. Breaking the block is sufficient; pickup is not required.",
+  "model": "oak_decision_scripter",
+  "policy_source": "scripted",
+  "source_rollout": "w4-000146",
+  "source_tick": 56,
+  "verified_handoff": true,
+  "layout": {
+    "condition": "wide-turn",
+    "oak_column_xz": [
+      1,
+      0
+    ],
+    "height": 3,
+    "foliage": true,
+    "floor": "grass_block",
+    "spawn": {
+      "x": 2.445,
+      "y": 100.0,
+      "z": -3.052,
+      "yaw": 56.869,
+      "pitch": 4.477
+    },
+    "policy_ticks": 56,
+    "fixture_seed": 2025112653,
+    "expected_logs": [
+      [
+        1,
+        100,
+        0
+      ],
+      [
+        1,
+        101,
+        0
+      ],
+      [
+        1,
+        102,
+        0
+      ]
+    ]
+  },
+  "world_seed": 624000002,
+  "seed": 2025112653,
+  "guide_id": "low_bark",
+  "guidance_sha256": "17e822208c8dcf92c816d69bf4616588bc7bcd16e39dc80d9233b7d3c0a594e8",
+  "frames": 3,
+  "ticks": 28,
+  "decisions": 7,
+  "invalid_outputs": 0,
+  "ticks_to_success": 28,
+  "steps_budget": 120,
+  "progress": 1,
+  "first_credit_tick": 28,
+  "removed_oak": [
+    {
+      "xyz": [
+        1,
+        101,
+        0
+      ],
+      "local_tick": 24
+    }
+  ],
+  "wall_seconds": 9.116563525982201
+}

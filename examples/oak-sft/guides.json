@@ -1,0 +1,21 @@
+{
+  "advance_and_hold": {
+    "text": "1. Move towards the oak tree with the wooden axe equipped.\n2. Break the log by holding down the 'attack' key.\n3. Continue holding 'attack' until the log breaks.",
+    "source_file": "guide-sources/advance_and_hold.json",
+    "source_rule_numbers": [
+      1,
+      3,
+      4
+    ],
+    "sha256": "ff697249189e4e7cb5819b23fe11db0ab5ce90edd55d3a4d27f9da63c77b6906"
+  },
+  "low_bark": {
+    "text": "1. The player should aim at the lower section of the oak log, as it is the most visible and accessible part of the trunk.\n2. The player should keep the crosshair on the log and hold the attack button continuously to break the block.",
+    "source_file": "guide-sources/low_bark.json",
+    "source_rule_numbers": [
+      1,
+      2
+    ],
+    "sha256": "17e822208c8dcf92c816d69bf4616588bc7bcd16e39dc80d9233b7d3c0a594e8"
+  }
+}

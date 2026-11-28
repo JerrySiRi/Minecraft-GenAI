@@ -1,0 +1,10 @@
+{
+  "evidence": "grove",
+  "draw": "sample_2",
+  "temperature": 0.8,
+  "seed": 953,
+  "text": "1. Move towards the oak tree with the wooden axe equipped.\n2. Center the crosshair on the lowest visible log.\n3. Break the log by holding down the 'attack' key.\n4. Continue holding 'attack' until the log breaks.\n5. Collect the dropped log and continue breaking adjacent logs until the task is complete.\n6. Look around for any remaining logs that need to be broken.",
+  "model": "GameScaling-2B-S1",
+  "input_images": 4,
+  "wall_seconds": 1.8758605981711298
+}

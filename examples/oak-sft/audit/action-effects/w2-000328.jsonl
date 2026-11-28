@@ -1,0 +1,10 @@
+{"start_tick":0,"kind":"aim","verified_effect":true,"evidence":"crosshair_acquisition","crosshair_on_chosen_oak_before":false,"crosshair_on_chosen_oak_after":true}
+{"start_tick":4,"kind":"mine","verified_effect":true,"evidence":"held_attack_on_subsequently_credited_oak","crosshair_on_chosen_oak_before":true,"stayed_on_target_or_broke_it":true,"same_oak_removed_at_tick":34,"oak_credit_at_tick":38}
+{"start_tick":8,"kind":"mine","verified_effect":true,"evidence":"held_attack_on_subsequently_credited_oak","crosshair_on_chosen_oak_before":true,"stayed_on_target_or_broke_it":true,"same_oak_removed_at_tick":34,"oak_credit_at_tick":38}
+{"start_tick":12,"kind":"mine","verified_effect":true,"evidence":"held_attack_on_subsequently_credited_oak","crosshair_on_chosen_oak_before":true,"stayed_on_target_or_broke_it":true,"same_oak_removed_at_tick":34,"oak_credit_at_tick":38}
+{"start_tick":16,"kind":"mine","verified_effect":true,"evidence":"held_attack_on_subsequently_credited_oak","crosshair_on_chosen_oak_before":true,"stayed_on_target_or_broke_it":true,"same_oak_removed_at_tick":34,"oak_credit_at_tick":38}
+{"start_tick":20,"kind":"mine","verified_effect":true,"evidence":"held_attack_on_subsequently_credited_oak","crosshair_on_chosen_oak_before":true,"stayed_on_target_or_broke_it":true,"same_oak_removed_at_tick":34,"oak_credit_at_tick":38}
+{"start_tick":24,"kind":"mine","verified_effect":true,"evidence":"held_attack_on_subsequently_credited_oak","crosshair_on_chosen_oak_before":true,"stayed_on_target_or_broke_it":true,"same_oak_removed_at_tick":34,"oak_credit_at_tick":38}
+{"start_tick":28,"kind":"mine","verified_effect":true,"evidence":"held_attack_on_subsequently_credited_oak","crosshair_on_chosen_oak_before":true,"stayed_on_target_or_broke_it":true,"same_oak_removed_at_tick":34,"oak_credit_at_tick":38}
+{"start_tick":32,"kind":"mine","verified_effect":true,"evidence":"held_attack_on_subsequently_credited_oak","crosshair_on_chosen_oak_before":true,"stayed_on_target_or_broke_it":true,"same_oak_removed_at_tick":34,"oak_credit_at_tick":38}
+{"start_tick":36,"kind":"await_credit","verified_effect":false,"evidence":"event_counter_wait"}

@@ -1,0 +1,242 @@
+{
+  "method": "same_live_simulator_no_reset_or_replay",
+  "source_tick": 28,
+  "verified_handoff": true,
+  "initial_rgb_sha256": "36a5b5f0d700055d3719eeab45cdcc45c403bf1d491ff7b34a1477306ea01338",
+  "telemetry_equal": true,
+  "input_frames": [
+    {
+      "source_tick": 26,
+      "rgb_sha256": "58c0a98a373adae80340d837df55525afcc6bc7311aa4f842a19cb6af27ca021"
+    },
+    {
+      "source_tick": 27,
+      "rgb_sha256": "d853bb5cc6d2c2c1266e831bf9c91000181c00dd37c62a507206ecc8a6220eb3"
+    },
+    {
+      "source_tick": 28,
+      "rgb_sha256": "36a5b5f0d700055d3719eeab45cdcc45c403bf1d491ff7b34a1477306ea01338"
+    }
+  ],
+  "source_previous_actions": [
+    {
+      "start_tick": 20,
+      "ticks": [
+        {
+          "forward": 1,
+          "back": 0,
+          "left": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "jump": 0,
+          "inventory": 0,
+          "drop": 0,
+          "attack": 1,
+          "use": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "camera": [
+            -0.027,
+            -0.096
+          ]
+        },
+        {
+          "forward": 1,
+          "back": 0,
+          "left": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "jump": 0,
+          "inventory": 0,
+          "drop": 0,
+          "attack": 1,
+          "use": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "camera": [
+            -0.027,
+            -0.096
+          ]
+        },
+        {
+          "forward": 1,
+          "back": 0,
+          "left": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "jump": 0,
+          "inventory": 0,
+          "drop": 0,
+          "attack": 1,
+          "use": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "camera": [
+            -0.027,
+            -0.096
+          ]
+        },
+        {
+          "forward": 1,
+          "back": 0,
+          "left": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "jump": 0,
+          "inventory": 0,
+          "drop": 0,
+          "attack": 1,
+          "use": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "camera": [
+            -0.027,
+            -0.096
+          ]
+        }
+      ]
+    },
+    {
+      "start_tick": 24,
+      "ticks": [
+        {
+          "forward": 0,
+          "back": 0,
+          "left": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "jump": 0,
+          "inventory": 0,
+          "drop": 0,
+          "attack": 1,
+          "use": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "camera": [
+            -0.648,
+            -0.096
+          ]
+        },
+        {
+          "forward": 0,
+          "back": 0,
+          "left": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "jump": 0,
+          "inventory": 0,
+          "drop": 0,
+          "attack": 1,
+          "use": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "camera": [
+            -0.648,
+            -0.096
+          ]
+        },
+        {
+          "forward": 0,
+          "back": 0,
+          "left": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "jump": 0,
+          "inventory": 0,
+          "drop": 0,
+          "attack": 1,
+          "use": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "camera": [
+            -0.648,
+            -0.096
+          ]
+        },
+        {
+          "forward": 0,
+          "back": 0,
+          "left": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "jump": 0,
+          "inventory": 0,
+          "drop": 0,
+          "attack": 1,
+          "use": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "camera": [
+            -0.648,
+            -0.096
+          ]
+        }
+      ]
+    }
+  ],
+  "telemetry_sha256": "1c2b1eec1f0b46ed00d47d93088bcdb10e6960a9ce7904f118fa16877ad83b3c"
+}
