@@ -142,12 +142,18 @@ def run_worker(args):
     from ..runtime import prepare_runtime,runtime_root
     started=time.monotonic()
     row=json.loads(args.scene_file.read_text())
-    seed=row["policy_seeds"][args.model]
+    using_gamescaling=args.model in ("gamescaling","gamescaling-base")
+    seed=(seed_for("policy",row["task"],row["index"],"gamescaling")
+          if using_gamescaling else row["policy_seeds"][args.model])
     random.seed(seed);np.random.seed(seed);torch.manual_seed(seed)
     torch.set_num_threads(2)
     config=yaml.safe_load((CONFIG_DIR/(row["task"]+".yaml")).read_text())
     instruction=config["text"].strip()
-    if args.model=="steve":
+    if using_gamescaling:
+        from mcu_gamescaling import GameScalingPolicy
+        policy=GameScalingPolicy(row["task"],instruction,tuned=args.model=="gamescaling")
+        camera=CameraConfig()
+    elif args.model=="steve":
         policy=SteveNative(seed,instruction,cond_scale=4.0)
         camera=CameraConfig()
     else:
@@ -183,7 +189,10 @@ def run_worker(args):
         score=scorer.update(info,0)
         for step in range(1,MAX_STEPS+1):
             tick=time.monotonic()
-            if args.model=="steve":
+            if using_gamescaling:
+                action,trace=policy.tick_action(step-1,info["pov"])
+                invalid+=int(trace.get("valid") is False)
+            elif args.model=="steve":
                 action,trace=policy.action(info["pov"],env)
             else:
                 action,trace=policy.native_action(info["pov"],instruction,None)
@@ -204,6 +213,8 @@ def run_worker(args):
             _,_,done,_,info=env.step(action)
             if "error" in info: raise RuntimeError("Simulator transport error: "+str(info["error"]))
             dead,respawn=death_tracker.update(info)
+            if using_gamescaling and (respawn or (dead and not was_dead)):
+                policy.reset_history()
             if done and not (dead or respawn): raise RuntimeError("Unexpected non-death environment termination")
             score=scorer.update(info,step,respawn=respawn)
             was_dead=dead;last_done=done
@@ -222,20 +233,21 @@ def run_worker(args):
                 "deaths":death_tracker.total,"counter_resets":scorer.death_resets,"button_counts":dict(buttons),
                 "invalid_generations":invalid,"mean_inference_seconds":float(np.mean(latencies)),
                 "p95_inference_seconds":float(np.percentile(latencies,95)),
-                "gpu_peak_allocated_bytes":torch.cuda.max_memory_allocated(),
+                "gpu_peak_allocated_bytes":policy.peak_gpu_bytes if using_gamescaling else torch.cuda.max_memory_allocated(),
                 "elapsed_seconds":time.monotonic()-started,"finished_at":utc_now()}
         recorder.write_json("result.json",result)
         print(json.dumps(result),flush=True)
     finally:
         if video is not None: video.release()
         env.close()
+        if using_gamescaling: policy.close()
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scene-file",type=Path,required=True)
     parser.add_argument("--scene-dir",type=Path,required=True)
-    parser.add_argument("--model",choices=("steve","jarvis"),required=True)
+    parser.add_argument("--model",choices=("steve","jarvis","gamescaling","gamescaling-base"),required=True)
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--worker",action="store_true")
     args=parser.parse_args()

@@ -1,0 +1,398 @@
+{
+  "base": {
+    "rows": 21,
+    "example_mean_loss": 1.9846519231796265,
+    "example_mean_action_loss": 0.606913137338346,
+    "per_case": [
+      [
+        "collect_toy_oak/610060/site-2026114030/12",
+        2.9846689701080322,
+        2.576516628265381
+      ],
+      [
+        "collect_toy_oak/624000004/site-2025112483/40",
+        1.7328391075134277,
+        0.030762840062379837
+      ],
+      [
+        "collect_toy_oak/610060/site-2026114030/52",
+        1.86127507686615,
+        0.11303520202636719
+      ],
+      [
+        "collect_toy_oak/610060/site-2026113991/8",
+        1.5044749975204468,
+        0.07209654152393341
+      ],
+      [
+        "collect_toy_oak/624000004/site-2025112483/96",
+        1.52519953250885,
+        0.179409459233284
+      ],
+      [
+        "hunt_pigs/6588379/site-04/72",
+        1.7444407939910889,
+        0.8652004599571228
+      ],
+      [
+        "hunt_pigs/4894614/site-00/12",
+        1.7438700199127197,
+        0.3455895185470581
+      ],
+      [
+        "hunt_pigs/6588379/site-04/24",
+        1.9050928354263306,
+        0.3412095010280609
+      ],
+      [
+        "hunt_pigs/4894614/site-04/56",
+        2.1584668159484863,
+        0.6371173858642578
+      ],
+      [
+        "hunt_pigs/4894614/site-03/84",
+        2.9658026695251465,
+        1.6162737607955933
+      ],
+      [
+        "hunt_pigs/6588379/site-00/80",
+        2.0073513984680176,
+        0.35551539063453674
+      ],
+      [
+        "hunt_pigs/4894614/site-00/16",
+        1.8567670583724976,
+        0.39699211716651917
+      ],
+      [
+        "hunt_pigs/4894614/site-02/40",
+        2.9569571018218994,
+        2.1163930892944336
+      ],
+      [
+        "mine_iron_ore/6428601/site-04/24",
+        1.6948978900909424,
+        0.013055451214313507
+      ],
+      [
+        "mine_iron_ore/5370237/site-00/48",
+        2.017080068588257,
+        0.31013885140419006
+      ],
+      [
+        "mine_iron_ore/6428601/site-04/8",
+        2.830864667892456,
+        2.2484323978424072
+      ],
+      [
+        "mine_iron_ore/6428601/site-03/32",
+        1.4067738056182861,
+        0.013166404329240322
+      ],
+      [
+        "mine_iron_ore/6428601/site-03/36",
+        1.6086814403533936,
+        0.011851564049720764
+      ],
+      [
+        "mine_iron_ore/6428601/site-00/44",
+        1.8654006719589233,
+        0.3873743414878845
+      ],
+      [
+        "mine_iron_ore/6428601/site-05/56",
+        1.7324533462524414,
+        0.09888004511594772
+      ],
+      [
+        "mine_iron_ore/6428601/site-00/24",
+        1.5743321180343628,
+        0.016164934262633324
+      ]
+    ]
+  },
+  "base_generation": [
+    {
+      "case": "collect_toy_oak/610060/site-2026114030/12",
+      "guide": true,
+      "valid": true,
+      "exact_controls": false,
+      "answer": "<think>\n\n</think>\n\n<|action_start|>0 0 0 ;   ;   ;   ;   ;   ;  <|action_end|><|im_end|>"
+    },
+    {
+      "case": "collect_toy_oak/610060/site-2026114030/12",
+      "guide": false,
+      "valid": true,
+      "exact_controls": false,
+      "answer": "<think>\n\n</think>\n\n<|action_start|>0 0 0 ; LB ; LB ; LB ; LB ; LB ; LB<|action_end|><|im_end|>"
+    },
+    {
+      "case": "collect_toy_oak/624000004/site-2025112483/40",
+      "guide": true,
+      "valid": true,
+      "exact_controls": true,
+      "answer": "<think>\n\n</think>\n\n<|action_start|>0 0 0 ; LB ; LB ; LB ; LB ; LB ; LB<|action_end|><|im_end|>"
+    },
+    {
+      "case": "collect_toy_oak/624000004/site-2025112483/40",
+      "guide": false,
+      "valid": true,
+      "exact_controls": true,
+      "answer": "<think>\n\n</think>\n\n<|action_start|>0 0 0 ; LB ; LB ; LB ; LB ; LB ; LB<|action_end|><|im_end|>"
+    },
+    {
+      "case": "hunt_pigs/6588379/site-04/72",
+      "guide": true,
+      "valid": true,
+      "exact_controls": false,
+      "answer": "<think>\nI have closed the distance to the pig and it is now directly ahead near the tree and sugar cane. The player is already holding the iron sword, so I should keep pressing W to stay close and use LB to strike the pig, tracking its movement rather than letting it escape into the forest.\n</think><|action_start|>12 10 0 ; W ; W ; W ; W ; W ; W<|action_end|><|im_end|>"
+    },
+    {
+      "case": "hunt_pigs/6588379/site-04/72",
+      "guide": false,
+      "valid": true,
+      "exact_controls": false,
+      "answer": "<think>\nI have closed the distance to the pig and it is now directly ahead beside the tree, so the approach is complete. I should keep the player moving forward with W and use LB to strike the pig with the iron sword, then continue attacking until it is defeated.\n</think><|action_start|>12 10 0 ; W ; W ; W ; W ; W ; W<|action_end|><|im_end|>"
+    },
+    {
+      "case": "hunt_pigs/4894614/site-00/12",
+      "guide": true,
+      "valid": true,
+      "exact_controls": false,
+      "answer": "<think>\nI have closed the distance to the pig, and it is now directly ahead at melee range with the iron sword equipped. The player is lined up for the attack, so I should keep the crosshair on the pig and press LB to strike, then continue attacking until it is defeated.\n</think>\n\n<|action_start|>0 0 0 ;   ;   ;   ;   ;   ;  <|action_end|><|im_end|>"
+    },
+    {
+      "case": "hunt_pigs/4894614/site-00/12",
+      "guide": false,
+      "valid": true,
+      "exact_controls": false,
+      "answer": "<think>\nI have finished approaching the pig and the player is now close enough for the iron sword to connect. Since the pig is directly ahead and the recipe notification is only informational, I should commit to the hunt rather than keep wandering. I will hold LB while moving with W to attack it, then watch for the dropped food and experience.\n</think><|action_start|>0 0 0 ; W ; W ; W ; W ; W ; W<|action_end|><|im_end|>"
+    },
+    {
+      "case": "mine_iron_ore/6428601/site-04/24",
+      "guide": true,
+      "valid": true,
+      "exact_controls": true,
+      "answer": "<think>\n\n</think><|action_start|>0 0 0 ; LB ; LB ; LB ; LB ; LB ; LB<|action_end|><|im_end|>"
+    },
+    {
+      "case": "mine_iron_ore/6428601/site-04/24",
+      "guide": false,
+      "valid": true,
+      "exact_controls": true,
+      "answer": "<think>\n\n</think>\n\n<|action_start|>0 0 0 ; LB ; LB ; LB ; LB ; LB ; LB<|action_end|><|im_end|>"
+    },
+    {
+      "case": "mine_iron_ore/5370237/site-00/48",
+      "guide": true,
+      "valid": true,
+      "exact_controls": false,
+      "answer": "<think>\n\n</think>\n\n<|action_start|>0 0 0 ; LB ; LB ; LB ; LB ; LB ; LB<|action_end|><|im_end|>"
+    },
+    {
+      "case": "mine_iron_ore/5370237/site-00/48",
+      "guide": false,
+      "valid": true,
+      "exact_controls": false,
+      "answer": "<think>\n\n</think>\n\n<|action_start|>0 0 0 ; LB ; LB ; LB ; LB ; LB ; LB<|action_end|><|im_end|>"
+    }
+  ],
+  "adapter": {
+    "rows": 21,
+    "example_mean_loss": 0.3225198510502066,
+    "example_mean_action_loss": 0.14691252809518032,
+    "per_case": [
+      [
+        "collect_toy_oak/610060/site-2026114030/12",
+        0.4007170498371124,
+        0.3328798711299896
+      ],
+      [
+        "collect_toy_oak/624000004/site-2025112483/40",
+        0.3652738332748413,
+        8.19408378447406e-05
+      ],
+      [
+        "collect_toy_oak/610060/site-2026114030/52",
+        0.4018440842628479,
+        0.0006917859427630901
+      ],
+      [
+        "collect_toy_oak/610060/site-2026113991/8",
+        0.2586325407028198,
+        0.01211138442158699
+      ],
+      [
+        "collect_toy_oak/624000004/site-2025112483/96",
+        0.2853465676307678,
+        0.007033871952444315
+      ],
+      [
+        "hunt_pigs/6588379/site-04/72",
+        0.33144694566726685,
+        0.3409619927406311
+      ],
+      [
+        "hunt_pigs/4894614/site-00/12",
+        0.35931864380836487,
+        0.19523721933364868
+      ],
+      [
+        "hunt_pigs/6588379/site-04/24",
+        0.34824129939079285,
+        0.27991339564323425
+      ],
+      [
+        "hunt_pigs/4894614/site-04/56",
+        0.40587368607521057,
+        0.25484734773635864
+      ],
+      [
+        "hunt_pigs/4894614/site-03/84",
+        0.7208747863769531,
+        0.00013162214600015432
+      ],
+      [
+        "hunt_pigs/6588379/site-00/80",
+        0.20737703144550323,
+        0.2344619482755661
+      ],
+      [
+        "hunt_pigs/4894614/site-00/16",
+        0.29012539982795715,
+        0.24389199912548065
+      ],
+      [
+        "hunt_pigs/4894614/site-02/40",
+        0.461571604013443,
+        0.31594157218933105
+      ],
+      [
+        "mine_iron_ore/6428601/site-04/24",
+        0.12108922004699707,
+        1.2043165042996407e-05
+      ],
+      [
+        "mine_iron_ore/5370237/site-00/48",
+        0.36081022024154663,
+        0.22655561566352844
+      ],
+      [
+        "mine_iron_ore/6428601/site-04/8",
+        0.40444323420524597,
+        0.32831138372421265
+      ],
+      [
+        "mine_iron_ore/6428601/site-03/32",
+        0.05332622304558754,
+        1.2616126696229912e-05
+      ],
+      [
+        "mine_iron_ore/6428601/site-03/36",
+        0.19579727947711945,
+        1.1374208042980172e-05
+      ],
+      [
+        "mine_iron_ore/6428601/site-00/44",
+        0.4555116295814514,
+        0.3113589584827423
+      ],
+      [
+        "mine_iron_ore/6428601/site-05/56",
+        0.22288523614406586,
+        0.0007069989806041121
+      ],
+      [
+        "mine_iron_ore/6428601/site-00/24",
+        0.1224103569984436,
+        8.148173037625384e-06
+      ]
+    ]
+  },
+  "adapter_generation": [
+    {
+      "case": "collect_toy_oak/610060/site-2026114030/12",
+      "guide": true,
+      "valid": true,
+      "exact_controls": false,
+      "answer": "<think>\nI held still, and the tree trunk is still in front of me. I\u2019ll turn left and look down to aim at a log.\n</think>\n\n<|action_start|>-134 224 0 ;  ;  ;  ;  ;  ; <|action_end|><|im_end|>"
+    },
+    {
+      "case": "collect_toy_oak/610060/site-2026114030/12",
+      "guide": false,
+      "valid": true,
+      "exact_controls": false,
+      "answer": "<think>\nI held still, and the tree trunk is still in front of me. I\u2019ll turn left and look down toward the trunk.\n</think>\n\n<|action_start|>-120 204 0 ;  ;  ;  ;  ;  ; <|action_end|><|im_end|>"
+    },
+    {
+      "case": "collect_toy_oak/624000004/site-2025112483/40",
+      "guide": true,
+      "valid": true,
+      "exact_controls": true,
+      "answer": "<think>\nI swung my axe, and cracks appeared on the log. I\u2019ll keep chopping the same log.\n</think>\n\n<|action_start|>0 0 0 ; LB ; LB ; LB ; LB ; LB ; LB<|action_end|><|im_end|>"
+    },
+    {
+      "case": "collect_toy_oak/624000004/site-2025112483/40",
+      "guide": false,
+      "valid": true,
+      "exact_controls": true,
+      "answer": "<think>\nI swung my axe, and the log is still intact. I\u2019ll keep chopping the same block.\n</think>\n\n<|action_start|>0 0 0 ; LB ; LB ; LB ; LB ; LB ; LB<|action_end|><|im_end|>"
+    },
+    {
+      "case": "hunt_pigs/6588379/site-04/72",
+      "guide": true,
+      "valid": true,
+      "exact_controls": false,
+      "answer": "<think>\nI moved forward and left while turning right, and the pig is now below and right of my crosshair. I\u2019ll move left and turn right to line up with it.\n</think>\n\n<|action_start|>73 24 0 ; A ; A ; A ; A ; A ; A<|action_end|><|im_end|>"
+    },
+    {
+      "case": "hunt_pigs/6588379/site-04/72",
+      "guide": false,
+      "valid": true,
+      "exact_controls": false,
+      "answer": "<think>\nI moved forward and left while turning right, and the pig is now closer and to the right of my crosshair. I\u2019ll turn right and look down to aim at it.\n</think>\n\n<|action_start|>62 62 0 ;  ;  ;  ;  ;  ; <|action_end|><|im_end|>"
+    },
+    {
+      "case": "hunt_pigs/4894614/site-00/12",
+      "guide": true,
+      "valid": true,
+      "exact_controls": false,
+      "answer": "<think>\nI moved forward and right while turning, and the pig is now closer and slightly left of my crosshair. I\u2019ll move forward and left while turning toward it.\n</think>\n\n<|action_start|>-23 12 0 ; W A ; W A ; W A ; W A ; W A ; W A<|action_end|><|im_end|>"
+    },
+    {
+      "case": "hunt_pigs/4894614/site-00/12",
+      "guide": false,
+      "valid": true,
+      "exact_controls": false,
+      "answer": "<think>\nI moved forward and right while turning, and the pig is now closer in front of me. I\u2019ll keep moving toward it and adjust my aim slightly left and down.\n</think>\n\n<|action_start|>-23 24 0 ; W D Ctrl ; W D Ctrl ; W D Ctrl ; W D Ctrl ; W D Ctrl ; W D Ctrl<|action_end|><|im_end|>"
+    },
+    {
+      "case": "mine_iron_ore/6428601/site-04/24",
+      "guide": true,
+      "valid": true,
+      "exact_controls": true,
+      "answer": "<think>\nI kept mining, and cracks appeared on the iron ore. It\u2019s still intact, so I\u2019ll keep mining the same spot.\n</think>\n\n<|action_start|>0 0 0 ; LB ; LB ; LB ; LB ; LB ; LB<|action_end|><|im_end|>"
+    },
+    {
+      "case": "mine_iron_ore/6428601/site-04/24",
+      "guide": false,
+      "valid": true,
+      "exact_controls": true,
+      "answer": "<think>\nI kept mining, and cracks appeared on the iron ore. I\u2019ll keep mining the same block.\n</think>\n\n<|action_start|>0 0 0 ; LB ; LB ; LB ; LB ; LB ; LB<|action_end|><|im_end|>"
+    },
+    {
+      "case": "mine_iron_ore/5370237/site-00/48",
+      "guide": true,
+      "valid": true,
+      "exact_controls": false,
+      "answer": "<think>\nI kept mining, and cracks appeared on the iron ore. I\u2019ll keep mining the same spot.\n</think>\n\n<|action_start|>0 0 0 ; LB ; LB ; LB ; LB ; LB ; LB<|action_end|><|im_end|>"
+    },
+    {
+      "case": "mine_iron_ore/5370237/site-00/48",
+      "guide": false,
+      "valid": true,
+      "exact_controls": false,
+      "answer": "<think>\nI kept mining, and cracks appeared on the iron ore. I\u2019ll keep mining the same block.\n</think>\n\n<|action_start|>0 0 0 ; LB ; LB ; LB ; LB ; LB ; LB<|action_end|><|im_end|>"
+    }
+  ]
+}

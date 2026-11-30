@@ -1,0 +1,32 @@
+{
+  "model": "THUSI-Lab/GameScaling-2B-S1",
+  "revision": "e7d3a73d8a4878c14d6d5a29b223e5ffb580cfa7",
+  "rank": 16,
+  "alpha": 32,
+  "lr": 0.0001,
+  "grad_accum": 8,
+  "train_counts": {
+    "hunt_pigs": 814,
+    "mine_iron_ore": 697,
+    "collect_toy_oak": 29
+  },
+  "development_counts": {
+    "hunt_pigs": 137,
+    "mine_iron_ore": 48,
+    "collect_toy_oak": 5
+  },
+  "development_worlds": [
+    610060,
+    4894614,
+    5370237,
+    6428601,
+    6588379,
+    624000004
+  ],
+  "epochs": 1,
+  "target": "assistant explanation and native action",
+  "seed": 623,
+  "seen": 1540,
+  "optimizer_steps": 193,
+  "finished_epoch": true
+}

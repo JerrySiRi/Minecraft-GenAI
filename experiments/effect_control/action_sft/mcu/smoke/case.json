@@ -1,0 +1,234 @@
+{
+  "task": "Mine and collect one iron ore with the stone pickaxe.",
+  "guide": "If grass or leaves partly hide the ore, aim at a patch of its tan-flecked face that you can see. Hold the pickaxe on that spot as the cracks spread, until the block breaks. Watch where the loose ore lands and keep it in sight as you walk over it. Pickup is automatic.",
+  "ticks": [
+    16,
+    20,
+    24
+  ],
+  "frames": [
+    "16.png",
+    "20.png",
+    "24.png"
+  ],
+  "history": [
+    {
+      "start_tick": 16,
+      "ticks": [
+        {
+          "forward": 0,
+          "back": 0,
+          "left": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "jump": 0,
+          "inventory": 0,
+          "drop": 0,
+          "attack": 1,
+          "use": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "camera": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "forward": 0,
+          "back": 0,
+          "left": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "jump": 0,
+          "inventory": 0,
+          "drop": 0,
+          "attack": 1,
+          "use": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "camera": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "forward": 0,
+          "back": 0,
+          "left": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "jump": 0,
+          "inventory": 0,
+          "drop": 0,
+          "attack": 1,
+          "use": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "camera": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "forward": 0,
+          "back": 0,
+          "left": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "jump": 0,
+          "inventory": 0,
+          "drop": 0,
+          "attack": 1,
+          "use": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "camera": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "start_tick": 20,
+      "ticks": [
+        {
+          "forward": 0,
+          "back": 0,
+          "left": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "jump": 0,
+          "inventory": 0,
+          "drop": 0,
+          "attack": 1,
+          "use": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "camera": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "forward": 0,
+          "back": 0,
+          "left": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "jump": 0,
+          "inventory": 0,
+          "drop": 0,
+          "attack": 1,
+          "use": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "camera": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "forward": 0,
+          "back": 0,
+          "left": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "jump": 0,
+          "inventory": 0,
+          "drop": 0,
+          "attack": 1,
+          "use": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "camera": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "forward": 0,
+          "back": 0,
+          "left": 0,
+          "right": 0,
+          "sneak": 0,
+          "sprint": 0,
+          "jump": 0,
+          "inventory": 0,
+          "drop": 0,
+          "attack": 1,
+          "use": 0,
+          "hotbar.1": 0,
+          "hotbar.2": 0,
+          "hotbar.3": 0,
+          "hotbar.4": 0,
+          "hotbar.5": 0,
+          "hotbar.6": 0,
+          "hotbar.7": 0,
+          "hotbar.8": 0,
+          "hotbar.9": 0,
+          "camera": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ]
+}
