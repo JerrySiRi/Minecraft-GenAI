@@ -99,3 +99,7 @@ python -m experiments.effect_control.replication.gamescaling.summarize_reference
 ```
 
 For a configuration comparison, check the checkpoint revision, initial scene, image resizing, history, empty reasoning prefill, sampling parameters, and four-step action decoding. The per-scene model seed and raw generations are saved with the reference outcomes. `runtime.json` and the two lock files record the exact deployed package versions.
+
+## Handoff validation
+
+[Validation record](../../experiments/effect_control/replication/gamescaling/validation.json): the lock files installed successfully in a fresh Python 3.10 environment; 24 protocol tests passed; all 1,500 original reference actions and step scores were verified; and all 250 scene archives passed preflight checks. The portable runner completed five live 300-step episodes on an L4, with no invalid action packets and the same five success/failure outcomes as the original reference run.
