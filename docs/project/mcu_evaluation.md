@@ -1,6 +1,6 @@
 # MCU baseline evaluation
 
-We ran STEVE-1 and JarvisVLA on five MCU tasks, with 50 shared scenes per task. Each episode ran for 300 game steps, with one policy action per step. Both models used their frozen public checkpoints.
+We ran STEVE-1 and JarvisVLA on five MCU tasks, with 50 shared scenes per task. Each episode ran for 300 game steps, with one policy action per step. Both models used their frozen public checkpoints. GameScaling-2B-S1 uses the same scene set and scorer, with four native game steps per model query. Its complete setup and run commands are in [GameScaling reproduction](gamescaling_reproduction.md).
 
 ## World generation
 
@@ -15,14 +15,14 @@ The [final scene list](../../experiments/effect_control/replication/mcu_referenc
 
 The scorer records the first success within 300 steps, and the episode runs to step 300. Completion rate is successful episodes divided by evaluated episodes.
 
-| Task | STEVE-1 | JarvisVLA |
-| --- | ---: | ---: |
-| Collect Wood | 92.0% (46/50) | 40.0% (20/50) |
-| Collect Dirt | 60.0% (30/50) | 10.0% (5/50) |
-| Hunt Pigs | 0.0% (0/50) | 32.0% (16/50) |
-| Mine Iron Ore | 8.0% (4/50) | 60.0% (30/50) |
-| Kill Spiders | 0.0% (0/50) | 46.0% (23/50) |
-| **Overall** | **32.0% (80/250)** | **37.6% (94/250)** |
+| Task | STEVE-1 | JarvisVLA | GameScaling-2B-S1 |
+| --- | ---: | ---: | ---: |
+| Collect Wood | 92.0% (46/50) | 40.0% (20/50) | 82.0% (41/50) |
+| Collect Dirt | 60.0% (30/50) | 10.0% (5/50) | 20.0% (10/50) |
+| Hunt Pigs | 0.0% (0/50) | 32.0% (16/50) | 38.0% (19/50) |
+| Mine Iron Ore | 8.0% (4/50) | 60.0% (30/50) | 74.0% (37/50) |
+| Combat Spiders | 0.0% (0/50) | 46.0% (23/50) | 34.0% (17/50) |
+| Overall | 32.0% (80/250) | 37.6% (94/250) | 49.6% (124/250) |
 
 ## Run one archived scene
 

@@ -1,0 +1,6 @@
+experiments/effect_control/replication/mcu_gamescaling_smoke.py text eol=lf
+experiments/effect_control/replication/gamescaling/** text eol=lf
+# Preserve the deployed prompt and vendored decoder byte for byte.
+experiments/effect_control/replication/gamescaling/prompt.txt -text -whitespace
+experiments/effect_control/replication/gamescaling/vendor/action_mapping.py -text -whitespace
+minestudio/simulator/minerl/env/launchClient.sh text eol=lf

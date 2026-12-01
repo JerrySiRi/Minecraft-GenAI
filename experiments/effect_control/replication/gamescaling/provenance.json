@@ -1,0 +1,87 @@
+{
+  "deployed_export_sha256": "70c14dbe0f1cebdbea10b85e796aae2e5092a0717f4f1e2ee7596641c2fa8b2a",
+  "original_shared_commit": "a5597a1d7f14971c28858b3bbb84c5a263a40ae3",
+  "shared_helper_verification": [
+    {
+      "file": "experiments/effect_control/launch.py",
+      "symbol": "supervise",
+      "ast_sha256": "fed3b1b0251ed8a79416b0d58a199b940b7b28d33ee37e740ef83531c621e11c",
+      "matches_deployed": true
+    },
+    {
+      "file": "experiments/effect_control/launch.py",
+      "symbol": "isolated_environment",
+      "ast_sha256": "215c29e8a609eff865539d1544528d357978d913cb295c190fa1995b148a93cc",
+      "matches_deployed": true
+    },
+    {
+      "file": "experiments/effect_control/launch.py",
+      "symbol": "run_attempt",
+      "ast_sha256": "29841d996cb5cfb9e78c275f2449a47d999c71bf25f33f8f00de84763a5ba100",
+      "matches_deployed": true
+    },
+    {
+      "file": "experiments/effect_control/launch.py",
+      "symbol": "stop_owned_processes",
+      "ast_sha256": "7567b6da1899e9c82ff0fc1cadd59bfcdd11dcf97bef9e3555f6cc440ab28c4b",
+      "matches_deployed": true
+    },
+    {
+      "file": "experiments/effect_control/evaluation/runner.py",
+      "symbol": "EpisodeRecorder",
+      "ast_sha256": "a83ea4514b7b5a98bf766dfa9980768ee0556740426e19d9bbcea8c324113f1b",
+      "matches_deployed": true
+    },
+    {
+      "file": "experiments/effect_control/evaluation/runner.py",
+      "symbol": "json_value",
+      "ast_sha256": "9c97e02970301afa879fee6d1f60c5d2d2a099d6abbbc770a80aad9e136ba072",
+      "matches_deployed": true
+    },
+    {
+      "file": "experiments/effect_control/evaluation/runner.py",
+      "symbol": "save_png",
+      "ast_sha256": "a10c35a0674462a7251ddc8d4fc2e7e4677aa03dc0077661a6d7f84bbf48f688",
+      "matches_deployed": true
+    },
+    {
+      "file": "experiments/effect_control/replication/mcu_subset.py",
+      "ast_sha256": "aed6405e8cffc4074bd2e54229b24c488297c4ca6e32f9db26e0289c106070ba",
+      "matches_deployed": true
+    },
+    {
+      "file": "experiments/effect_control/replication/mcu_subset_protocol.py",
+      "ast_sha256": "96eb8b313fefbb18cc25612f505700ee1bb033c44953777d7ca4a19ef1f5bda6",
+      "matches_deployed": true
+    },
+    {
+      "file": "experiments/effect_control/replication/mcu_subset_scene.py",
+      "ast_sha256": "dd1f932dc532f0b5c226a38664d674084b50fe2129ac3cc5e2bd34882acaf4fe",
+      "matches_deployed": true
+    },
+    {
+      "file": "experiments/effect_control/replication/mcu_pilot.py",
+      "ast_sha256": "ca9b820288cc838f4720cf34fa45e056ae225bd1c7c88565a809efe8ba8658d3",
+      "matches_deployed": true
+    }
+  ],
+  "minestudio_semantic_differences": [],
+  "scene_assets": [
+    {
+      "name": "MCU-scenes-250.zip",
+      "bytes": 647227969,
+      "sha256": "df78241d07b38388b0a3788021ee1956905cc769777631ea70fcb882f31d359a",
+      "verified_scenes": 250
+    },
+    {
+      "name": "MCU-scenes-smoke5.zip",
+      "bytes": 12744802,
+      "sha256": "1183c9dc7476149034c4d2ba2675ba10905a7d1ff84b8fd948a0d800c3977326",
+      "verified_scenes": 5
+    }
+  ],
+  "original_cloud_queue": {
+    "path": "reference/deployed_queue.py",
+    "sha256": "f5f44072e8f9e89a2270dfa69bb8343ff809679fe3aa407eb83e716930562af4"
+  }
+}
