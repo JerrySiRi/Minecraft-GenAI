@@ -6,6 +6,8 @@ The method explores alternative controls, asks a frozen model to assess their ef
 
 Related documentation:
 
+- [Adaptive rubric guidance, asynchronous deployment, and MCU commands](../../experiments/adaptive_guidance/README.md)
+- [Adaptive guidance measurements and limitations](../../experiments/adaptive_guidance/RESULTS.md)
 - [Implementation and CLI reference](../../experiments/frozen_guidance/README.md)
 - [Detailed experimental results](../../experiments/frozen_guidance/RESULTS.md)
 - [Pinned models and upstream revisions](../../experiments/frozen_guidance/models.json)

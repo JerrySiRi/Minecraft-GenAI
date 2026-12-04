@@ -2,6 +2,11 @@
 
 This package downloads and runs JARVIS-VLA and GameScaling-2B-S1 on one RTX 4090, preserves their native action decoding, and implements branching exploration, guidance learning, and single-trajectory deployment. No model weights are trained. Actual measurements and unresolved limitations belong in [RESULTS.md](RESULTS.md); a runnable component is not evidence that the proposed method improves task success.
 
+For trajectory-dependent rubric updates, model/interval refresh triggers, and
+asynchronous deployment with actor-priority inference, see the separate
+[adaptive guidance extension](../adaptive_guidance/README.md). Its MCU runner
+preserves the original archived-scene scoring and native actor recipe.
+
 The source checkout was fast-forwarded to `origin/main@963ca3f`. The curation package and examples were brought over unchanged from `origin/codex/vpt-curation-samples@9f54164`. New work is on `codex/frozen-branch-guidance`.
 
 ## Feasibility order and experimental boundaries

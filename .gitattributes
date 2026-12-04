@@ -4,3 +4,5 @@ experiments/effect_control/replication/gamescaling/** text eol=lf
 experiments/effect_control/replication/gamescaling/prompt.txt -text -whitespace
 experiments/effect_control/replication/gamescaling/vendor/action_mapping.py -text -whitespace
 minestudio/simulator/minerl/env/launchClient.sh text eol=lf
+experiments/adaptive_guidance/*.md text eol=lf diff
+temp/*.pdf binary

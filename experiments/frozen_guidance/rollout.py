@@ -12,7 +12,7 @@ from .native import decode
 
 
 def episode(arena,client,output,*,steps=600,frames=1,guidance='',role='user',feedback=False,force_feedback=False,
-            temperature=0.,sampling_seed=None):
+            temperature=0.,sampling_seed=None,controller=None):
     if temperature<0: raise ValueError('Temperature must be nonnegative')
     sampling_seed=arena.seed if sampling_seed is None else sampling_seed
     if force_feedback and client.model!='gamescaling':
@@ -27,6 +27,11 @@ def episode(arena,client,output,*,steps=600,frames=1,guidance='',role='user',fee
     invalid=0; feedback_count=0; latencies=[]; tokens=0; start=time.monotonic(); score=arena.score()
     with (output/'decisions.jsonl').open('w') as decisions, (output/'transitions.jsonl').open('w') as transitions:
         while arena.step_index<steps and not score['success'] and not score['stop']:
+            if controller is not None:
+                guidance=controller.update(arena.step_index,arena.obs['image'],arena.executed)
+                # Optional approximate exploration restores the origin before deployment.
+                score=arena.score()
+                if score['success'] or score['stop']: break
             images=arena.history[-frames:]
             ticks=list(range(arena.step_index-len(images)+1,arena.step_index+1))
             result=client.act(TASK_TEXT[arena.task],images,arena.executed[-2:],guidance,role,feedback,
@@ -46,7 +51,9 @@ def episode(arena,client,output,*,steps=600,frames=1,guidance='',role='user',fee
                 if score['success'] or score['stop']: break
             arena.executed.append({'start_tick':begin,'ticks':actually})
             decisions.write(json.dumps({'start_tick':begin,'frame_ticks':ticks,'decoded':asdict(parsed),
-                'executed_ticks':len(actually),**result})+'\n'); decisions.flush()
+                'executed_ticks':len(actually),
+                'guidance_version':controller.version if controller is not None else 0,
+                'active_guidance_sha256':hashlib.sha256(guidance.encode()).hexdigest(),**result})+'\n'); decisions.flush()
             print(json.dumps({'task':arena.task,'seed':arena.seed,'tick':arena.step_index,
                 'valid':parsed.valid,'text':result['text'],'score':score}),flush=True)
     summary={**score,'model':client.model,'seed':arena.seed,'task':arena.task,'frames':frames,
@@ -61,6 +68,10 @@ def episode(arena,client,output,*,steps=600,frames=1,guidance='',role='user',fee
         'ticks_to_success':arena.step_index if score['success'] else None,
         'recovery_rate':None,'recovery_note':'requires audited stalled/progress segments; not inferred from no event',
         'status':'completed','scope':'development_fixture_not_held_out_benchmark'}
+    if controller is not None:
+        summary.update(guidance_mode=controller.config.mode,guidance_costs=controller.stats(),
+                       final_guidance_sha256=controller.digest,
+                       guidance_sha256_note='initial text only; active hashes are recorded per decision')
     (output/'result.json').write_text(json.dumps(summary,indent=2))
     return summary
 

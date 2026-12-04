@@ -8,7 +8,49 @@ import json
 import os
 from pathlib import Path
 import time
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import itertools
+import queue
+import threading
+
+
+class InferenceQueue:
+    """One model owner; queued actor calls precede background rubric calls.
+
+    Generation already in flight is not preempted. Small background token caps
+    bound that blocking segment; no concurrent CUDA replicas or batching claim.
+    """
+    def __init__(self, backend):
+        self.backend = backend
+        self.pending = queue.PriorityQueue()
+        self.sequence = itertools.count()
+        threading.Thread(target=self._run, daemon=True).start()
+
+    def submit(self, request):
+        priority = request.get('priority', 0)
+        if type(priority) is not int or not 0 <= priority <= 20:
+            raise ValueError('priority must be an integer from 0 to 20')
+        completed, result = threading.Event(), {}
+        self.pending.put((priority, next(self.sequence), time.monotonic(), request, completed, result))
+        completed.wait()
+        if 'error' in result:
+            raise result['error']
+        return result['value']
+
+    def _run(self):
+        while True:
+            priority, _, submitted, request, completed, result = self.pending.get()
+            started = time.monotonic()
+            try:
+                value = self.backend.generate(request)
+                value.update(priority=priority, queue_seconds=started-submitted,
+                             service_seconds=time.monotonic()-started)
+                result['value'] = value
+            except Exception as exc:
+                result['error'] = exc
+            finally:
+                completed.set()
+                self.pending.task_done()
 
 
 def choice_constraint(tokenizer, choices, prompt_length):
@@ -82,7 +124,18 @@ class Backend:
         generation = dict(max_new_tokens=request.get('max_new_tokens', 160),
                           do_sample=temperature > 0, use_cache=True)
         if temperature > 0:
-            generation.update(temperature=temperature, top_p=.95)
+            generation.update(temperature=temperature, top_p=request.get('top_p', .95))
+            if 'top_k' in request:
+                generation['top_k'] = request['top_k']
+        if request.get('stop_strings'):
+            generation['stop_strings'] = request['stop_strings']
+            generation['tokenizer'] = self.processor.tokenizer
+            stops = [self.processor.tokenizer.eos_token_id]
+            for stop in request['stop_strings']:
+                ids = self.processor.tokenizer.encode(stop, add_special_tokens=False)
+                if len(ids) == 1:
+                    stops.extend(ids)
+            generation['eos_token_id'] = stops
         if request.get('choices') is not None:
             constraint,limit=choice_constraint(self.processor.tokenizer,request['choices'],inputs.input_ids.shape[1])
             generation['prefix_allowed_tokens_fn']=constraint
@@ -99,6 +152,8 @@ class Backend:
                 'gpu_peak_bytes':torch.cuda.max_memory_allocated(), 'model':self.path,
                 'revision':self.revision,'gpu':torch.cuda.get_device_name(0),
                 'max_pixels':self.max_pixels,'dtype':'bfloat16','frozen_weights':True,
+                'temperature':temperature,'top_p':generation.get('top_p'),
+                'top_k':generation.get('top_k'),'stop_strings':request.get('stop_strings'),
                 'choices':request.get('choices'),'generation_limit':generation['max_new_tokens'],
                 'prompt':prompt, 'prefill':request.get('prefill','')}
 
@@ -110,6 +165,7 @@ def main():
     p.add_argument('--max-pixels', type=int, default=262144)
     args = p.parse_args()
     backend = Backend(args.model_path, args.max_pixels)
+    scheduler = InferenceQueue(backend)
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             data = json.dumps({'model':backend.path, 'ready':True}).encode()
@@ -117,7 +173,7 @@ def main():
         def do_POST(self):
             try:
                 request = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
-                result = backend.generate(request)
+                result = scheduler.submit(request)
                 code = 200
             except Exception as exc:
                 import traceback
@@ -127,7 +183,7 @@ def main():
             self.send_response(code); self.send_header('Content-Type','application/json')
             self.end_headers(); self.wfile.write(data)
     print(json.dumps({'ready':True,'model':backend.path,'port':args.port}), flush=True)
-    HTTPServer(('127.0.0.1', args.port), Handler).serve_forever()
+    ThreadingHTTPServer(('127.0.0.1', args.port), Handler).serve_forever()
 
 
 if __name__ == '__main__':
