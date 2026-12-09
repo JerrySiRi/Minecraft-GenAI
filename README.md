@@ -7,6 +7,8 @@
 
 ## Effect Conditioned Control Project
 
+- [MCU guide ablation: cases 101–125, original worlds, and reproduction commands](benchmarks/mcu-guide-ablation)
+
 This repository hosts the team's visual-control experiment on top of MineStudio. Algorithm contributors should start with the **[Algorithm Interface and Integration Guide](docs/project/algorithm_interface.md)** and the runnable [policy adapter example](experiments/effect_control/examples/policy_adapter.py).
 
 - [Experiment setup and commands](experiments/effect_control/README.md)

@@ -1,0 +1,1404 @@
+{
+  "rounds": {
+    "101": [
+      {
+        "batch": 26,
+        "candidate_seed": 1451252782,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 101,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 850213834,
+          "steve": 788985223
+        },
+        "scene_id": "hunt_pigs-s0101",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 26,
+        "candidate_seed": 1109857290,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 101,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 783055177,
+          "steve": 432972328
+        },
+        "scene_id": "mine_iron_ore-s0101",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 26,
+        "candidate_seed": 1697866744,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 101,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 2115308073,
+          "steve": 1084758823
+        },
+        "scene_id": "combat_spiders-s0101",
+        "task": "combat_spiders"
+      }
+    ],
+    "102": [
+      {
+        "batch": 26,
+        "candidate_seed": 1130661843,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 102,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 1420374730,
+          "steve": 139228119
+        },
+        "scene_id": "hunt_pigs-s0102",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 26,
+        "candidate_seed": 1610546546,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 102,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 496798409,
+          "steve": 542471287
+        },
+        "scene_id": "mine_iron_ore-s0102",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 26,
+        "candidate_seed": 1399627668,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 102,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 881554626,
+          "steve": 394535830
+        },
+        "scene_id": "combat_spiders-s0102",
+        "task": "combat_spiders"
+      }
+    ],
+    "103": [
+      {
+        "batch": 26,
+        "candidate_seed": 483715274,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 103,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 17567383,
+          "steve": 111069456
+        },
+        "scene_id": "hunt_pigs-s0103",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 26,
+        "candidate_seed": 189325542,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 103,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 2040115910,
+          "steve": 412933253
+        },
+        "scene_id": "mine_iron_ore-s0103",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 26,
+        "candidate_seed": 734175941,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 103,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 838948710,
+          "steve": 462284819
+        },
+        "scene_id": "combat_spiders-s0103",
+        "task": "combat_spiders"
+      }
+    ],
+    "104": [
+      {
+        "batch": 26,
+        "candidate_seed": 1376464105,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 104,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 16828825,
+          "steve": 201168449
+        },
+        "scene_id": "hunt_pigs-s0104",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 26,
+        "candidate_seed": 1996426856,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 104,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 249217041,
+          "steve": 1560212106
+        },
+        "scene_id": "mine_iron_ore-s0104",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 26,
+        "candidate_seed": 1967915862,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 104,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 401438523,
+          "steve": 1451174785
+        },
+        "scene_id": "combat_spiders-s0104",
+        "task": "combat_spiders"
+      }
+    ],
+    "105": [
+      {
+        "batch": 27,
+        "candidate_seed": 204321820,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 105,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 950746515,
+          "steve": 2069716227
+        },
+        "scene_id": "hunt_pigs-s0105",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 27,
+        "candidate_seed": 1622281608,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 105,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 404796899,
+          "steve": 384332969
+        },
+        "scene_id": "mine_iron_ore-s0105",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 27,
+        "candidate_seed": 52425697,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 105,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 828911142,
+          "steve": 477869648
+        },
+        "scene_id": "combat_spiders-s0105",
+        "task": "combat_spiders"
+      }
+    ],
+    "106": [
+      {
+        "batch": 27,
+        "candidate_seed": 122334443,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 106,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 1912270051,
+          "steve": 1263979258
+        },
+        "scene_id": "hunt_pigs-s0106",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 27,
+        "candidate_seed": 822080623,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 106,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 1330834362,
+          "steve": 375962924
+        },
+        "scene_id": "mine_iron_ore-s0106",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 27,
+        "candidate_seed": 1641890465,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 106,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 698471247,
+          "steve": 1564495916
+        },
+        "scene_id": "combat_spiders-s0106",
+        "task": "combat_spiders"
+      }
+    ],
+    "107": [
+      {
+        "batch": 27,
+        "candidate_seed": 1440012345,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 107,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 1703176849,
+          "steve": 17348344
+        },
+        "scene_id": "hunt_pigs-s0107",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 27,
+        "candidate_seed": 682457575,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 107,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 67298433,
+          "steve": 975254471
+        },
+        "scene_id": "mine_iron_ore-s0107",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 27,
+        "candidate_seed": 1028447246,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 107,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 1788441323,
+          "steve": 744298024
+        },
+        "scene_id": "combat_spiders-s0107",
+        "task": "combat_spiders"
+      }
+    ],
+    "108": [
+      {
+        "batch": 27,
+        "candidate_seed": 1876480961,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 108,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 233583734,
+          "steve": 981563122
+        },
+        "scene_id": "hunt_pigs-s0108",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 27,
+        "candidate_seed": 432108274,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 108,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 1659429834,
+          "steve": 2109646596
+        },
+        "scene_id": "mine_iron_ore-s0108",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 27,
+        "candidate_seed": 1186948570,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 108,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 2053878569,
+          "steve": 1999974904
+        },
+        "scene_id": "combat_spiders-s0108",
+        "task": "combat_spiders"
+      }
+    ],
+    "109": [
+      {
+        "batch": 28,
+        "candidate_seed": 345972297,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 109,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 314892314,
+          "steve": 1166144913
+        },
+        "scene_id": "hunt_pigs-s0109",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 28,
+        "candidate_seed": 1844566121,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 109,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 1272687044,
+          "steve": 38352164
+        },
+        "scene_id": "mine_iron_ore-s0109",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 28,
+        "candidate_seed": 1083130369,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 109,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 343917337,
+          "steve": 1597181479
+        },
+        "scene_id": "combat_spiders-s0109",
+        "task": "combat_spiders"
+      }
+    ],
+    "110": [
+      {
+        "batch": 28,
+        "candidate_seed": 1758452902,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 110,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 1641749276,
+          "steve": 1782474678
+        },
+        "scene_id": "hunt_pigs-s0110",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 28,
+        "candidate_seed": 2068597282,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 110,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 998864030,
+          "steve": 1794953686
+        },
+        "scene_id": "mine_iron_ore-s0110",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 28,
+        "candidate_seed": 694775473,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 110,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 1346852123,
+          "steve": 307836173
+        },
+        "scene_id": "combat_spiders-s0110",
+        "task": "combat_spiders"
+      }
+    ],
+    "111": [
+      {
+        "batch": 28,
+        "candidate_seed": 1376819806,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 111,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 405474410,
+          "steve": 226708786
+        },
+        "scene_id": "hunt_pigs-s0111",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 28,
+        "candidate_seed": 433479460,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 111,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 1257494884,
+          "steve": 2023137262
+        },
+        "scene_id": "mine_iron_ore-s0111",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 28,
+        "candidate_seed": 2129588905,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 111,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 2090872937,
+          "steve": 88575570
+        },
+        "scene_id": "combat_spiders-s0111",
+        "task": "combat_spiders"
+      }
+    ],
+    "112": [
+      {
+        "batch": 28,
+        "candidate_seed": 1356315179,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 112,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 686247669,
+          "steve": 635866773
+        },
+        "scene_id": "hunt_pigs-s0112",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 28,
+        "candidate_seed": 485736941,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 112,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 1216877999,
+          "steve": 2021414347
+        },
+        "scene_id": "mine_iron_ore-s0112",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 28,
+        "candidate_seed": 1528877519,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 112,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 1263813694,
+          "steve": 339504282
+        },
+        "scene_id": "combat_spiders-s0112",
+        "task": "combat_spiders"
+      }
+    ],
+    "113": [
+      {
+        "batch": 29,
+        "candidate_seed": 1364996237,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 113,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 1045310667,
+          "steve": 1540553389
+        },
+        "scene_id": "hunt_pigs-s0113",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 29,
+        "candidate_seed": 2112309721,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 113,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 976130775,
+          "steve": 1501006979
+        },
+        "scene_id": "mine_iron_ore-s0113",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 29,
+        "candidate_seed": 673916147,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 113,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 1778668757,
+          "steve": 1603565097
+        },
+        "scene_id": "combat_spiders-s0113",
+        "task": "combat_spiders"
+      }
+    ],
+    "114": [
+      {
+        "batch": 29,
+        "candidate_seed": 835236908,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 114,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 1325126437,
+          "steve": 352236206
+        },
+        "scene_id": "hunt_pigs-s0114",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 29,
+        "candidate_seed": 188372192,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 114,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 2015235944,
+          "steve": 1606464521
+        },
+        "scene_id": "mine_iron_ore-s0114",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 29,
+        "candidate_seed": 620545390,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 114,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 213235756,
+          "steve": 1795225948
+        },
+        "scene_id": "combat_spiders-s0114",
+        "task": "combat_spiders"
+      }
+    ],
+    "115": [
+      {
+        "batch": 29,
+        "candidate_seed": 713455693,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 115,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 564992514,
+          "steve": 911641424
+        },
+        "scene_id": "hunt_pigs-s0115",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 29,
+        "candidate_seed": 1866774848,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 115,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 1821613081,
+          "steve": 1508143173
+        },
+        "scene_id": "mine_iron_ore-s0115",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 29,
+        "candidate_seed": 1056282897,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 115,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 2082588605,
+          "steve": 1245622066
+        },
+        "scene_id": "combat_spiders-s0115",
+        "task": "combat_spiders"
+      }
+    ],
+    "116": [
+      {
+        "batch": 29,
+        "candidate_seed": 1408591093,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 116,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 131105251,
+          "steve": 1325112427
+        },
+        "scene_id": "hunt_pigs-s0116",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 29,
+        "candidate_seed": 1261086804,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 116,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 10049774,
+          "steve": 1534720304
+        },
+        "scene_id": "mine_iron_ore-s0116",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 29,
+        "candidate_seed": 330845507,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 116,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 246742171,
+          "steve": 157685238
+        },
+        "scene_id": "combat_spiders-s0116",
+        "task": "combat_spiders"
+      }
+    ],
+    "117": [
+      {
+        "batch": 30,
+        "candidate_seed": 1463032513,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 117,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 1260921344,
+          "steve": 398185044
+        },
+        "scene_id": "hunt_pigs-s0117",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 30,
+        "candidate_seed": 1516291757,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 117,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 1287344544,
+          "steve": 458163087
+        },
+        "scene_id": "mine_iron_ore-s0117",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 30,
+        "candidate_seed": 1665912636,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 117,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 1236447002,
+          "steve": 1573190291
+        },
+        "scene_id": "combat_spiders-s0117",
+        "task": "combat_spiders"
+      }
+    ],
+    "118": [
+      {
+        "batch": 30,
+        "candidate_seed": 1577987175,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 118,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 1931407964,
+          "steve": 333267828
+        },
+        "scene_id": "hunt_pigs-s0118",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 30,
+        "candidate_seed": 776499369,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 118,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 1647100602,
+          "steve": 380747708
+        },
+        "scene_id": "mine_iron_ore-s0118",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 30,
+        "candidate_seed": 96440068,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 118,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 477429254,
+          "steve": 230558842
+        },
+        "scene_id": "combat_spiders-s0118",
+        "task": "combat_spiders"
+      }
+    ],
+    "119": [
+      {
+        "batch": 30,
+        "candidate_seed": 1352174417,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 119,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 1478025243,
+          "steve": 1102029775
+        },
+        "scene_id": "hunt_pigs-s0119",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 30,
+        "candidate_seed": 747296583,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 119,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 1529601426,
+          "steve": 9920236
+        },
+        "scene_id": "mine_iron_ore-s0119",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 30,
+        "candidate_seed": 863587809,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 119,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 189609907,
+          "steve": 2090654356
+        },
+        "scene_id": "combat_spiders-s0119",
+        "task": "combat_spiders"
+      }
+    ],
+    "120": [
+      {
+        "batch": 30,
+        "candidate_seed": 664209081,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 120,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 554637080,
+          "steve": 159017221
+        },
+        "scene_id": "hunt_pigs-s0120",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 30,
+        "candidate_seed": 1719227893,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 120,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 1944984276,
+          "steve": 1296541860
+        },
+        "scene_id": "mine_iron_ore-s0120",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 30,
+        "candidate_seed": 1512315551,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 120,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 1844093151,
+          "steve": 1600770693
+        },
+        "scene_id": "combat_spiders-s0120",
+        "task": "combat_spiders"
+      }
+    ],
+    "121": [
+      {
+        "batch": 31,
+        "candidate_seed": 431426128,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 121,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 170373913,
+          "steve": 1583593255
+        },
+        "scene_id": "hunt_pigs-s0121",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 31,
+        "candidate_seed": 796281582,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 121,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 645200514,
+          "steve": 1450043255
+        },
+        "scene_id": "mine_iron_ore-s0121",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 31,
+        "candidate_seed": 1592126755,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 121,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 1841686072,
+          "steve": 1480079582
+        },
+        "scene_id": "combat_spiders-s0121",
+        "task": "combat_spiders"
+      }
+    ],
+    "122": [
+      {
+        "batch": 31,
+        "candidate_seed": 891558319,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 122,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 1414591576,
+          "steve": 1975182646
+        },
+        "scene_id": "hunt_pigs-s0122",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 31,
+        "candidate_seed": 1793500578,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 122,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 1877446800,
+          "steve": 1367595709
+        },
+        "scene_id": "mine_iron_ore-s0122",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 31,
+        "candidate_seed": 509463365,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 122,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 1374625769,
+          "steve": 2075347016
+        },
+        "scene_id": "combat_spiders-s0122",
+        "task": "combat_spiders"
+      }
+    ],
+    "123": [
+      {
+        "batch": 31,
+        "candidate_seed": 1637106125,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 123,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 139415318,
+          "steve": 1014074263
+        },
+        "scene_id": "hunt_pigs-s0123",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 31,
+        "candidate_seed": 368992254,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 123,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 1931369086,
+          "steve": 1530833276
+        },
+        "scene_id": "mine_iron_ore-s0123",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 31,
+        "candidate_seed": 1054036307,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 123,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 1919447558,
+          "steve": 107909499
+        },
+        "scene_id": "combat_spiders-s0123",
+        "task": "combat_spiders"
+      }
+    ],
+    "124": [
+      {
+        "batch": 31,
+        "candidate_seed": 1483853614,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 124,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 986806359,
+          "steve": 1840969464
+        },
+        "scene_id": "hunt_pigs-s0124",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 31,
+        "candidate_seed": 682390043,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 124,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 885857577,
+          "steve": 1373332000
+        },
+        "scene_id": "mine_iron_ore-s0124",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 31,
+        "candidate_seed": 1689468571,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 124,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 1651956551,
+          "steve": 1517457999
+        },
+        "scene_id": "combat_spiders-s0124",
+        "task": "combat_spiders"
+      }
+    ],
+    "125": [
+      {
+        "batch": 32,
+        "candidate_seed": 2105605120,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 125,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 1072343660,
+          "steve": 1148551948
+        },
+        "scene_id": "hunt_pigs-s0125",
+        "task": "hunt_pigs"
+      },
+      {
+        "batch": 32,
+        "candidate_seed": 1545831862,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 125,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "jarvis",
+          "steve"
+        ],
+        "policy_seeds": {
+          "jarvis": 393332329,
+          "steve": 2059527546
+        },
+        "scene_id": "mine_iron_ore-s0125",
+        "task": "mine_iron_ore"
+      },
+      {
+        "batch": 32,
+        "candidate_seed": 1164333055,
+        "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+        "index": 125,
+        "max_candidates": 32,
+        "max_steps": 300,
+        "model_order": [
+          "steve",
+          "jarvis"
+        ],
+        "policy_seeds": {
+          "jarvis": 984072408,
+          "steve": 21412339
+        },
+        "scene_id": "combat_spiders-s0125",
+        "task": "combat_spiders"
+      }
+    ]
+  }
+}
