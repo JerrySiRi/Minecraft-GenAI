@@ -1,0 +1,56 @@
+{
+  "version": "mcu-simple5-event-v1-batch20",
+  "scene_id": "mine_iron_ore-s0102",
+  "task": "mine_iron_ore",
+  "world_seed": 1610546546,
+  "candidate": 0,
+  "origin": {
+    "offset": [
+      1,
+      0,
+      0
+    ],
+    "position": [
+      -2204.5,
+      65,
+      3226.5
+    ],
+    "yaw": 0.0,
+    "pitch": 0.0,
+    "reachable_standing_cells": 115,
+    "selection_rule": "nearest squared horizontal distance, abs(dy), dy, dx, dz; radius8 vertical4"
+  },
+  "archive": {
+    "sha256": "39c9d124d3cca32c9955ab4ef1438b47a0a70c8423cb9a8e6bc35f193d40ce8f",
+    "bytes": 2582001,
+    "original_world_directory": "mcpworldd0aa52cc0de8",
+    "kind": "initial_base_world"
+  },
+  "task_sha256": "49a6396dc868bf902823a4c6db0a71736525fcb3d7baf12b8103461a33af639d",
+  "reference_initial": {
+    "position": {
+      "x": -2204.5,
+      "y": 65.0,
+      "z": 3226.5,
+      "pitch": 0.0,
+      "yaw": 0.0
+    },
+    "inventory": {
+      "stone_pickaxe": 1,
+      "none": 0
+    },
+    "voxel_sha256": "43459e0ad70cb08411f49d532957113997808d74d11f4b80ec1beea012d1a23f",
+    "health": 20.0,
+    "mobs": []
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "inventory": {
+      "stone_pickaxe": 1,
+      "none": 0
+    }
+  },
+  "rejected_candidates": [],
+  "created_at": "2026-12-09T22:35:17.910060+00:00"
+}

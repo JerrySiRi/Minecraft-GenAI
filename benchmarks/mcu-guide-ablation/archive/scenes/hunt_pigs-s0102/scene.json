@@ -1,0 +1,71 @@
+{
+  "version": "mcu-simple5-event-v1-batch20",
+  "scene_id": "hunt_pigs-s0102",
+  "task": "hunt_pigs",
+  "world_seed": 1130661843,
+  "candidate": 0,
+  "origin": {
+    "offset": [
+      -2,
+      0,
+      2
+    ],
+    "position": [
+      -4127.5,
+      65,
+      -5251.5
+    ],
+    "yaw": 0.0,
+    "pitch": 0.0,
+    "reachable_standing_cells": 169,
+    "selection_rule": "nearest squared horizontal distance, abs(dy), dy, dx, dz; radius8 vertical4"
+  },
+  "archive": {
+    "sha256": "6b206884e7fde816ec6985c67ccb047276caadcf3cbda82f1e8ce47ae3a9972f",
+    "bytes": 2516088,
+    "original_world_directory": "mcpworld8eaeb05a1dc3",
+    "kind": "initial_base_world"
+  },
+  "task_sha256": "d886261928aee8fa7cb287af9048830ed469bd8ac04049e7f02ff36a1952666f",
+  "reference_initial": {
+    "position": {
+      "x": -4127.5,
+      "y": 65.0,
+      "z": -5251.5,
+      "pitch": 0.0,
+      "yaw": 0.0
+    },
+    "inventory": {
+      "iron_sword": 1,
+      "cooked_porkchop": 5,
+      "none": 0
+    },
+    "voxel_sha256": "f35b535fbb95fd23bd85fac49f0320c9e3e7964fc4ed1262a87f278711ec4fed",
+    "health": 20.0,
+    "mobs": [
+      {
+        "x": -2.0,
+        "y": 0.0,
+        "z": -3.0,
+        "name": "PigEntity"
+      },
+      {
+        "x": 2.0,
+        "y": 0.0,
+        "z": 3.0,
+        "name": "PigEntity"
+      }
+    ]
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "inventory": {
+      "iron_sword": 1,
+      "cooked_porkchop": 5,
+      "none": 0
+    }
+  },
+  "rejected_candidates": [],
+  "created_at": "2026-12-09T22:16:15.461741+00:00"
+}

@@ -1,0 +1,56 @@
+{
+  "version": "mcu-simple5-event-v1-batch20",
+  "scene_id": "combat_spiders-s0102",
+  "task": "combat_spiders",
+  "world_seed": 1399627668,
+  "candidate": 0,
+  "origin": {
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "position": [
+      226.5,
+      70,
+      186.5
+    ],
+    "yaw": 0.0,
+    "pitch": 0.0,
+    "reachable_standing_cells": 169,
+    "selection_rule": "nearest squared horizontal distance, abs(dy), dy, dx, dz; radius8 vertical4"
+  },
+  "archive": {
+    "sha256": "ed8c68ff799f62f2a1c2b8070a88c6dac8e0c8968e160168cc4b5ab021318996",
+    "bytes": 2410323,
+    "original_world_directory": "mcpworld0de8517f5959",
+    "kind": "initial_base_world"
+  },
+  "task_sha256": "d3297feb2a849defa38cf61ec165dc7b865d641bad05b8d16ee55a0adb78b5a0",
+  "reference_initial": {
+    "position": {
+      "x": 226.5,
+      "y": 70.0,
+      "z": 186.5,
+      "pitch": 0.0,
+      "yaw": 0.0
+    },
+    "inventory": {
+      "diamond_sword": 1,
+      "none": 0
+    },
+    "voxel_sha256": "8d5b34bd13070d019b631337b6480a3573ad727854562b8829288254a163d064",
+    "health": 20.0,
+    "mobs": []
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "inventory": {
+      "diamond_sword": 1,
+      "none": 0
+    }
+  },
+  "rejected_candidates": [],
+  "created_at": "2026-12-09T22:54:17.765336+00:00"
+}
