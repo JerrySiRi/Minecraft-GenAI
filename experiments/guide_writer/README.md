@@ -1,10 +1,10 @@
 # Learning to write a guide from branch evidence
 
-The appendix asks whether seeing two different attempts helps a writer recommend an action that worked. The writer starts from GameScaling-2B-S1. It sees the common starting view, the controls for each attempt and the resulting views. It learns to describe the evidence and then give the player a short guide. Only the guide goes to the blinded reader for scoring.
+This offline appendix experiment asks whether seeing two different attempts helps a writer recommend an action that worked. We train a separate GameScaling-2B-S1 writer for this test. It sees the common starting view, the controls for each attempt and the resulting views. It learns to describe the evidence and give the player a short guide. The reader scores only the guide. The live benchmark uses the [dynamic rubric controller](../adaptive_guidance/controller.py).
 
 ## Training
 
-Run from the repository root in the GameScaling model environment described in the [actor training guide](../effect_control/action_sft/README.md). All data, images, reader ratings and weights are external. Image paths in message blocks must resolve on the machine running the experiment.
+Run from the repository root. The writer environment used Python 3.10, PyTorch 2.6.0 (CUDA 12.4), Transformers 5.14.1, PEFT 0.15.2 and Accelerate 1.6.0. Point `BASE` at the local GameScaling-2B-S1 model. Data, images, reader ratings and weights are external. Image paths in message blocks must resolve on the machine running the experiment.
 
 ```bash
 python -m experiments.guide_writer.train --model "$BASE" --set "$WRITER_TRAIN" --out runs/writer
