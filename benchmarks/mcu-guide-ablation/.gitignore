@@ -1,0 +1,3 @@
+mcu-sparse/adapter/*.safetensors
+!archive/manifest/
+!archive/manifest/*.json

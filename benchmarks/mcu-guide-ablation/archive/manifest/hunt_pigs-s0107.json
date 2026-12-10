@@ -1,0 +1,18 @@
+{
+  "batch": 27,
+  "candidate_seed": 1440012345,
+  "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+  "index": 107,
+  "max_candidates": 32,
+  "max_steps": 300,
+  "model_order": [
+    "steve",
+    "jarvis"
+  ],
+  "policy_seeds": {
+    "jarvis": 1703176849,
+    "steve": 17348344
+  },
+  "scene_id": "hunt_pigs-s0107",
+  "task": "hunt_pigs"
+}

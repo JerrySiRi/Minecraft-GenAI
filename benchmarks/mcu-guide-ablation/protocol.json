@@ -1,0 +1,26 @@
+{
+  "tasks": [
+    "hunt_pigs",
+    "mine_iron_ore",
+    "combat_spiders"
+  ],
+  "scene_indices": [
+    101,
+    125
+  ],
+  "scene_count": 75,
+  "episodes": 300,
+  "arms": [
+    "base-none",
+    "base-guide",
+    "sparse-none",
+    "sparse-guide"
+  ],
+  "selection_sha256": "4a91fedf7e3f01ed6e7d8b4fe90c578386f0a323e0b3d9715c05c32e833b5f44",
+  "guides_sha256": "ad14cefbaf33d6dd652a038be1c94012d2406f7906415892aae14b74dff6efa7",
+  "adapter_sha256": "dec3f9198b6aa0138ce09a7321bfacc022e575cca310d19444e0ffde9d611b7d",
+  "inference_sha256": "96d4595dfaade36f11d017adaf1ff1f476010d17785ce8b3cfffb7c15195b2bc",
+  "release": "a093fe1e7f3ed726e95a07e2bfd3e4c0d3f733cb",
+  "max_native_steps": 300,
+  "technical_failures": "Exclude the whole scene from the paired score, retain attempted arms, report coverage within 101-125."
+}

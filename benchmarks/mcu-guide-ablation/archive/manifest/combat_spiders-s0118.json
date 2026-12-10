@@ -1,0 +1,18 @@
+{
+  "batch": 30,
+  "candidate_seed": 96440068,
+  "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+  "index": 118,
+  "max_candidates": 32,
+  "max_steps": 300,
+  "model_order": [
+    "jarvis",
+    "steve"
+  ],
+  "policy_seeds": {
+    "jarvis": 477429254,
+    "steve": 230558842
+  },
+  "scene_id": "combat_spiders-s0118",
+  "task": "combat_spiders"
+}

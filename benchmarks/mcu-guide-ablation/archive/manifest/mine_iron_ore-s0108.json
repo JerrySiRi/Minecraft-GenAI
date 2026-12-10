@@ -1,0 +1,18 @@
+{
+  "batch": 27,
+  "candidate_seed": 432108274,
+  "candidate_seed_rule": "seed_for('world', task, index, candidate_index)",
+  "index": 108,
+  "max_candidates": 32,
+  "max_steps": 300,
+  "model_order": [
+    "steve",
+    "jarvis"
+  ],
+  "policy_seeds": {
+    "jarvis": 1659429834,
+    "steve": 2109646596
+  },
+  "scene_id": "mine_iron_ore-s0108",
+  "task": "mine_iron_ore"
+}
