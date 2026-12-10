@@ -10,6 +10,23 @@ ROOT = Path(__file__).resolve().parent
 DEFAULT_MODEL = ROOT.parent.parent / "runtime/gamescaling-audit/model"
 
 
+def render_prompt(processor, messages, prefill=""):
+    return processor.apply_chat_template(
+        messages, tokenize=False, add_generation_prompt=True
+    ) + prefill
+
+
+def load_images(messages, root):
+    images = []
+    for message in messages:
+        if isinstance(message["content"], list):
+            for item in message["content"]:
+                if item["type"] == "image":
+                    with Image.open(root / item["path"]) as image:
+                        images.append(image.convert("RGB"))
+    return images
+
+
 def make_batch(processor, rows, root=ROOT):
     texts = []
     images = []
@@ -18,9 +35,7 @@ def make_batch(processor, rows, root=ROOT):
         messages = row["messages"]
         if messages[-1]["role"] != "assistant":
             raise ValueError(f"Missing assistant target in {row['id']}")
-        prompt = processor.apply_chat_template(
-            messages[:-1], tokenize=False, add_generation_prompt=True
-        )
+        prompt = render_prompt(processor, messages[:-1], row.get("assistant_prefill", ""))
         full = processor.apply_chat_template(
             messages, tokenize=False, add_generation_prompt=False
         )
@@ -28,12 +43,7 @@ def make_batch(processor, rows, root=ROOT):
             raise ValueError("Chat template changed the prompt before the answer")
         texts.append(full)
         targets.append(processor.tokenizer.encode(full[len(prompt):], add_special_tokens=False))
-        for message in messages[:-1]:
-            if isinstance(message["content"], list):
-                for item in message["content"]:
-                    if item["type"] == "image":
-                        with Image.open(root / item["path"]) as image:
-                            images.append(image.convert("RGB"))
+        images.extend(load_images(messages[:-1], root))
 
     batch = processor(text=texts, images=images, return_tensors="pt", padding=True)
     labels = torch.full_like(batch["input_ids"], -100)
@@ -76,7 +86,8 @@ def main():
             answer = processor.tokenizer.decode(
                 batch["labels"][index, active].tolist(), skip_special_tokens=False
             )
-            if row["messages"][-1]["content"] not in answer or "<|image_pad|>" in answer:
+            generated_answer = row["messages"][-1]["content"].removeprefix(row.get("assistant_prefill", ""))
+            if generated_answer not in answer or "<|image_pad|>" in answer:
                 raise ValueError(f"Wrong supervised text for {row['id']}")
             checked.append({
                 "case": row["case"],

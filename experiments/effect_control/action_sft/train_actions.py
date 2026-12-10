@@ -42,6 +42,26 @@ def split_rows(path):
     return train, validation, sorted(held)
 
 
+def read_prepared_splits(root):
+    """Keep the pilot order and check that the native export preserves world separation."""
+    parts = []
+    seen = set()
+    for split in ("train", "development"):
+        with (root / f"{split}.jsonl").open() as stream:
+            rows = [json.loads(line) for line in stream if line.strip()]
+        if not rows:
+            raise ValueError(f"Empty {split} split")
+        for row in rows:
+            if row["id"] in seen or row["source"]["split"] != split:
+                raise ValueError(f"Duplicate or misplaced decision {row['id']}")
+            seen.add(row["id"])
+        parts.append(rows)
+    train_worlds, held_worlds = ({row["source"]["world_seed"] for row in rows} for rows in parts)
+    if train_worlds & held_worlds:
+        raise ValueError("A training world appears in the development split")
+    return parts[0], parts[1], sorted(held_worlds)
+
+
 def supervised_loss(model, processor, row, data, device):
     import torch
     from torch.nn import functional as F
@@ -116,6 +136,53 @@ def greedy_check(model, processor, rows, data, device):
     return results
 
 
+def native_generation_check(model, processor, rows, data, device):
+    """Use the benchmark's sampled reasoning interface on held-out decisions."""
+    from copy import deepcopy
+    import torch
+    from transformers import StopStringCriteria
+    from mcu.native import gamescaling
+    from training_batch import load_images, render_prompt
+
+    tokenizer = processor.tokenizer
+    stops = [tokenizer.eos_token_id]
+    action_end = tokenizer.encode("<|action_end|>", add_special_tokens=False)
+    if len(action_end) == 1:
+        stops.extend(action_end)
+    stop_strings = StopStringCriteria(tokenizer, ["<|action_end|>"])
+    model.eval()
+    results = []
+    with torch.inference_mode():
+        for number, row in enumerate(rows):
+            expected = gamescaling(row["messages"][-1]["content"])
+            if not expected.valid:
+                raise ValueError(f"Invalid reference action in {row['id']}")
+            for guide_on in (True, False):
+                history = deepcopy(row["messages"][:-1])
+                if not guide_on:
+                    first = history[1]["content"][0]
+                    guide_line = "Task guide: " + row["guide"] + "\n"
+                    if first["text"].count(guide_line) != 1:
+                        raise ValueError(f"Missing or ambiguous guide in {row['id']}")
+                    first["text"] = first["text"].replace(guide_line, "")
+                prefill = row["assistant_prefill"]
+                text = render_prompt(processor, history, prefill)
+                batch = processor(text=[text], images=load_images(history, data), return_tensors="pt").to(device)
+                seed = 623 + number
+                torch.manual_seed(seed)
+                tokens = model.generate(
+                    **batch, do_sample=True, temperature=0.9, top_p=0.99, top_k=0,
+                    max_new_tokens=128, use_cache=True, eos_token_id=stops, stopping_criteria=[stop_strings],
+                    pad_token_id=tokenizer.pad_token_id,
+                )
+                suffix = tokenizer.decode(tokens[0, batch.input_ids.shape[1]:], skip_special_tokens=False)
+                actual = gamescaling(suffix if suffix.lstrip().startswith("<|action_start|>") else prefill + suffix)
+                valid = actual.valid and not actual.dropped_keys
+                results.append(dict(case=row["id"], guide=guide_on, seed=seed, valid=valid,
+                                    exact_controls=valid and actual.ticks == expected.ticks, answer=suffix))
+    return results
+
+
 def boot(args):
     if args.archive:
         args.data.mkdir(exist_ok=True, parents=True)
@@ -126,11 +193,15 @@ def boot(args):
     from transformers import AutoProcessor, Qwen3_5ForConditionalGeneration
     from training_batch import make_batch
 
-    train, validation, held = split_rows(args.data / "action-labels-train.jsonl")
+    if args.prepared_splits:
+        train, validation, held = read_prepared_splits(args.data)
+    else:
+        train, validation, held = split_rows(args.data / "action-labels-train.jsonl")
     counts = lambda rows: dict(Counter(r["id"].split("/")[0] for r in rows))
-    config = dict(model=MODEL_ID, revision=REVISION, rank=16, alpha=32, lr=1e-4, grad_accum=args.accum,
+    config = dict(model=MODEL_ID, revision=REVISION, rank=16, alpha=32, lr=args.learning_rate, grad_accum=args.accum,
                   train_counts=counts(train), development_counts=counts(validation), development_worlds=held,
-                  epochs=1, target="assistant explanation and native action", seed=623)
+                  epochs=1, target=("optional explanation and native action" if args.prepared_splits
+                                    else "assistant explanation and native action"), seed=623)
     emit("split", **config)
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "pilot.json").write_text(json.dumps(config, indent=2))
@@ -182,12 +253,17 @@ def boot(args):
                     example_mean_action_loss=sum(x[2] for x in result)/len(result), per_case=result)
     metrics = {}
     clock = time.monotonic()
-    metrics["base"] = evaluate(val_sample)
+    observed = validation if args.prepared_splits else val_sample
+    metrics["base"] = evaluate(observed)
     emit("base_development", **{k:v for k,v in metrics["base"].items() if k!="per_case"})
+    if args.prepared_splits:
+        initial = evaluate(val_sample)
+        emit("heldout_progress", step=0, seen=0, **{k:v for k,v in initial.items() if k!="per_case"})
     probe_rows = [r for task in sorted(config["development_counts"])
                   for r in [v for v in validation if v["id"].startswith(task + "/")][:2]]
+    generation_check = native_generation_check if args.prepared_splits else greedy_check
     if args.check_generation:
-        metrics["base_generation"] = greedy_check(adapter, processor, probe_rows, args.data, device)
+        metrics["base_generation"] = generation_check(adapter, processor, probe_rows, args.data, device)
         (args.output / "development.json").write_text(json.dumps(metrics, indent=2))
     adapter.train()
     steps = 0
@@ -210,13 +286,17 @@ def boot(args):
                  allocated_gib=round(torch.cuda.max_memory_allocated()/2**30,2))
         if steps == 1 or steps % 30 == 0:
             save_adapter(adapter, args.checkpoints / f"step-{steps:04d}", {**config,"seen":seen,"step":steps})
+        if args.prepared_splits and (steps % 20 == 0 or seen==len(train)):
+            probe = evaluate(val_sample)
+            emit("heldout_progress", step=steps, seen=seen, **{k:v for k,v in probe.items() if k!="per_case"})
+            adapter.train()
         if time.monotonic()-clock >= args.training_seconds:
             break
     config.update(seen=seen,optimizer_steps=steps,finished_epoch=(seen==len(train)))
     save_adapter(adapter, args.output, config)
-    metrics["adapter"] = evaluate(val_sample)
+    metrics["adapter"] = evaluate(observed)
     if args.check_generation:
-        metrics["adapter_generation"] = greedy_check(adapter, processor, probe_rows, args.data, device)
+        metrics["adapter_generation"] = generation_check(adapter, processor, probe_rows, args.data, device)
     (args.output / "development.json").write_text(json.dumps(metrics, indent=2))
     emit("finished", seen=seen, total=len(train), finished_epoch=config["finished_epoch"],
          **{k:v for k,v in metrics["adapter"].items() if k!="per_case"})
@@ -231,8 +311,10 @@ if __name__=="__main__":
     ap.add_argument("--checkpoints",type=Path,default=Path("/opt/ml/checkpoints"))
     ap.add_argument("--device",default="cuda")
     ap.add_argument("--accum",type=int,default=8)
+    ap.add_argument("--learning-rate",type=float,default=1e-4)
     ap.add_argument("--training-seconds",type=int,default=12100)
     ap.add_argument("--smoke",action="store_true")
     ap.add_argument("--check-generation",action="store_true")
+    ap.add_argument("--prepared-splits",action="store_true", help="Train and evaluate the native-format, world-split export.")
     args=ap.parse_args()
     boot(args)

@@ -39,6 +39,8 @@ Use [the reproduction guide](docs/project/reproduction.md) for environment separ
 
 Run commands from the repository root. Store downloaded assets and generated results outside tracked source directories, or in ignored directories. The simulator and model environments use different dependency versions; do not combine all requirement files into one environment.
 
+The final report's [dense and sparse actor comparison](experiments/effect_control/action_sft/README.md#dense-and-sparse-actors-in-the-final-report) includes the 190-decision validation table. The appendix's [guide-writer experiment](experiments/guide_writer/README.md) compares advice after one attempt, a repeated attempt and two different attempts.
+
 ## Validation
 
 The [CPU test script](scripts/check_code.sh) checks control contracts, preprocessing, curation, MCU scoring, guidance publication, and branch bookkeeping without downloading a model or launching Minecraft:
