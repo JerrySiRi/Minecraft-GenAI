@@ -63,7 +63,7 @@ class ProtocolTests(unittest.TestCase):
         for text in ("", "```\n" + Action().to_text() + "\n```", Action().to_text() + "\nexplanation",
                      Action().to_text().replace("pitch=0", "pitch=nan"),
                      Action().to_text().replace("attack=0; use=0", "attack=1; use=1"),
-                     Action().to_text().replace("yaw=0", "yaw=90")):
+                     Action().to_text().replace("yaw=0", "yaw=181")):
             with self.subTest(text=text):
                 parsed = parse_output(text, "B0")
                 self.assertFalse(parsed.valid)
@@ -72,6 +72,34 @@ class ProtocolTests(unittest.TestCase):
     def test_effect_required_only_for_m(self):
         self.assertFalse(parse_output(Action().to_text(), "M").valid)
         self.assertFalse(parse_output("effect: progress\n" + Action().to_text(), "B2").valid)
+
+    def test_continuous_camera_numbers_round_trip(self):
+        for pitch, yaw in (("0.15", "-1.5"), (".125", "+17."), ("1e-7", "-2E-4"),
+                           ("180", "-180"), ("0", "90")):
+            text = Action().to_text().replace("pitch=0; yaw=0", f"pitch={pitch}; yaw={yaw}")
+            with self.subTest(text=text):
+                parsed = parse_output(text, "B0")
+                self.assertTrue(parsed.valid)
+                self.assertEqual((parsed.action.pitch, parsed.action.yaw), (float(pitch), float(yaw)))
+                self.assertEqual(parse_output(parsed.action.to_text(), "B0").action, parsed.action)
+
+    def test_invalid_camera_numbers_fail_closed(self):
+        for value in ("nan", "inf", "-inf", "1e999", "180.0001", "-181", "True", "1.2.3"):
+            with self.subTest(value=value):
+                parsed = parse_output(Action().to_text().replace("yaw=0", f"yaw={value}"), "B0")
+                self.assertFalse(parsed.valid)
+                self.assertEqual(parsed.action, Action())
+        for value in (True, "1.5", float("nan"), float("inf"), 181):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                Action(pitch=value)
+
+    def test_decimal_camera_totals_reach_the_executor(self):
+        env = FakeEnv()
+        action = Action(pitch=0.15, yaw=-1.5)
+        ActionExecutor(env).execute(parse_output(action.to_text(), "B0").action, [0], 0, 4)
+        self.assertEqual(len(env.actions), 4)
+        self.assertAlmostEqual(sum(a["camera"][0] for a in env.actions), action.pitch)
+        self.assertAlmostEqual(sum(a["camera"][1] for a in env.actions), action.yaw)
 
     def test_four_steps_camera_total_and_hotbar_pulse(self):
         env = FakeEnv()
