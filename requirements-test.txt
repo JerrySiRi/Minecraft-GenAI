@@ -1,0 +1,11 @@
+# CPU-only integration checks; independent of the live simulator/model environments.
+numpy
+Pillow
+PyYAML
+requests
+psutil
+opencv-python-headless
+torch
+tqdm
+rich
+pytest

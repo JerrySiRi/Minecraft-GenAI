@@ -6,7 +6,6 @@ This package reproduces the frozen GameScaling-2B-S1 configuration used in our b
 
 - [Runner and configuration](../../experiments/effect_control/replication/gamescaling)
 - [Unchanged deployed policy worker](../../experiments/effect_control/replication/mcu_gamescaling_smoke.py)
-- [Archived original cloud queue](../../experiments/effect_control/replication/gamescaling/reference/deployed_queue.py); use the portable runner for a new machine.
 - [Task setup and success criteria](mcu_evaluation.md)
 - [Scene and reference downloads](https://github.com/JerrySiRi/Minecraft-GenAI/releases/tag/mcu-gamescaling-repro-v1)
 
@@ -90,16 +89,15 @@ The tasks start with tools and nearby targets: a wooden axe and logs for wood, a
 
 The original five-scene smoke run succeeded on pigs and spiders and failed on wood, dirt, and iron. In particular, the frozen base model failed on `mine_iron_ore-s0001`; the separate guided LoRA test on that scene used a different inference recipe. Use the provided scene and original trace when comparing this configuration with another runner.
 
-After extracting `gamescaling-reference5.zip`, verify all logged steps and regenerate the three-model table:
+After extracting the external `gamescaling-reference5.zip`, verify all logged steps:
 
 ```bash
 python -m experiments.effect_control.replication.gamescaling.verify \
   --archive mcu-archive --reference reference --check-decoder
-python -m experiments.effect_control.replication.gamescaling.summarize_reference
 ```
 
 For a configuration comparison, check the checkpoint revision, initial scene, image resizing, history, empty reasoning prefill, sampling parameters, and four-step action decoding. The per-scene model seed and raw generations are saved with the reference outcomes. `runtime.json` and the two lock files record the exact deployed package versions.
 
-## Handoff validation
+## Historical validation
 
-[Validation record](../../experiments/effect_control/replication/gamescaling/validation.json): the lock files installed successfully in a fresh Python 3.10 environment; 24 protocol tests passed; all 1,500 original reference actions and step scores were verified; and all 250 scene archives passed preflight checks. The portable runner completed five live 300-step episodes on an L4, with no invalid action packets and the same five success/failure outcomes as the original reference run.
+The source branch's [validation record](https://github.com/JerrySiRi/Minecraft-GenAI/blob/a093fe1e7f3ed726e95a07e2bfd3e4c0d3f733cb/experiments/effect_control/replication/gamescaling/validation.json) documents the original L4 run and reference checks. Those historical results were not rerun during code consolidation. See [integration scope](code_integration.md) and the repository's [CPU checks](../../scripts/check_code.sh).

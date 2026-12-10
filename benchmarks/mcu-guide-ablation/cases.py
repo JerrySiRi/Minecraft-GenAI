@@ -42,7 +42,8 @@ def main():
     args = parser.parse_args()
     archive = HOME / "archive"
     rows = {r["scene_id"]: r for group in load_selection(archive / "selection.json").values() for r in group}
-    known = {p.name for p in (archive / "scenes").iterdir() if p.is_dir()}
+    scenes = archive / "scenes"
+    known = {p.name for p in scenes.iterdir() if p.is_dir()} if scenes.is_dir() else set()
     if known - rows.keys():
         raise ValueError("Unexpected scene directory: " + ", ".join(sorted(known - rows.keys())))
     ready = 0

@@ -6,7 +6,7 @@ We ran STEVE-1 and JarvisVLA on five MCU tasks, with 50 shared scenes per task. 
 
 We derive a deterministic seed sequence for each task and scene. For each candidate world, we find a nearby walkable starting point, apply the [task configuration](../../experiments/effect_control/replication/mcu_tasks), and check the starting inventory, terrain, and targets. We save the accepted base world and its setup metadata. Both models restore the same snapshot and verify the starting state before acting.
 
-The [final scene list](../../experiments/effect_control/replication/mcu_reference/round-state.json) records the 250 accepted scenes. Thirteen scenes that failed setup checks were replaced with the next candidate for the same task.
+The [final scene list](https://github.com/JerrySiRi/Minecraft-GenAI/blob/a093fe1e7f3ed726e95a07e2bfd3e4c0d3f733cb/experiments/effect_control/replication/mcu_reference/round-state.json) records the 250 accepted scenes. Thirteen scenes that failed setup checks were replaced with the next candidate for the same task.
 
 ## Success criteria
 
@@ -40,4 +40,4 @@ python -m experiments.effect_control.replication.mcu_subset \
   --model steve --output "runs/$scene/steve"
 ```
 
-Set `MCU_ARCHIVE` to the extracted evaluation directory. Use `--model jarvis` and a separate output directory to replay the same scene with JarvisVLA. The worker writes `summary.json` and per-step logs. The [500 episode outcomes](../../experiments/effect_control/replication/mcu_reference/outcomes.json) contain the task, scene, world seed, policy seed, step count, and success flag for each run.
+Set `MCU_ARCHIVE` to the extracted evaluation directory. Use `--model jarvis` and a separate output directory to replay the same scene with JarvisVLA. The worker writes `summary.json` and per-step logs. The [500 episode outcomes](https://github.com/JerrySiRi/Minecraft-GenAI/blob/a093fe1e7f3ed726e95a07e2bfd3e4c0d3f733cb/experiments/effect_control/replication/mcu_reference/outcomes.json) contain the task, scene, world seed, policy seed, step count, and success flag for each run.

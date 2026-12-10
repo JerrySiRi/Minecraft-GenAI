@@ -7,14 +7,7 @@ clips, and turn them into examples a model can train on.
 Recorded video + actions → dataset folder → sample → model messages + target
 ```
 
-**Working now:** dataset builder, configurable loader, and an example model
-formatter. The local wood pilot has two reviewed clips from one recording,
-giving 643 overlapping samples with the default settings. Those are decision
-points, not 643 separate demonstrations.
-
-The [wood pilot build file](examples/wood-pilot.build.json) records the source
-URLs, task description, and selected clip ranges. The videos and generated
-dataset are shared separately; they are not stored in Git.
+The builder, configurable loader, and example formatter operate on external recordings. See the [build manifest schema](reference.md#build-a-dataset) and [training module](../action_sft/README.md). The generic formatter and the reviewed GameScaling SFT conversation schema are separate interfaces; conversion/annotation is required between them. Videos and generated datasets are not stored in the code submission.
 
 ## What is on disk?
 
@@ -24,7 +17,7 @@ dataset are shared separately; they are not stored in Git.
 | `recordings/<id>/steps.jsonl` | One row per source step: image reference, action, timing, and metadata |
 | `tasks.json` | Task IDs and descriptions |
 | `segments.jsonl` | Which parts of each recording we selected, and their assigned tasks |
-| `annotations/` | Optional teacher labels; currently empty in the pilot |
+| `annotations/` | Optional teacher labels; when available |
 | `manifest.json` and `source.json` | Generated file checks and source information |
 
 We choose task descriptions and clip ranges when building the dataset. Images

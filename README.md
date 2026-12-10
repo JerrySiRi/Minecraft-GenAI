@@ -1,195 +1,69 @@
-<!--
- * @Date: 2024-11-30 13:20:04
- * @LastEditors: caishaofei-mus1 1744260356@qq.com
- * @LastEditTime: 2025-05-28 13:06:53
- * @FilePath: /MineStudio/README.md
--->
+# Dynamic Rubric Guidance for Minecraft Visual Control
 
-## Effect Conditioned Control Project
+Course project for CMU 10-423/623/723 Generative AI, Fall 2026. This repository integrates our control harness, dynamic rubric guidance, action SFT, data preparation, and MCU evaluation on top of MineStudio. The [paper repository](https://github.com/JerrySiRi/10623-GenAI-Project) contains the report and figures.
 
-- [MCU guide ablation: cases 101–125, original worlds, and reproduction commands](benchmarks/mcu-guide-ablation)
+**Start here:** [code map](#code-structure) · [setup and commands](docs/project/reproduction.md) · [external assets](docs/project/reproduction.md#external-assets) · [tests](#validation) · [code upload](#code-upload) · [branch provenance and scope](docs/project/code_integration.md).
 
-This repository hosts the team's visual-control experiment on top of MineStudio. Algorithm contributors should start with the **[Algorithm Interface and Integration Guide](docs/project/algorithm_interface.md)** and the runnable [policy adapter example](experiments/effect_control/examples/policy_adapter.py).
+## Code structure
 
-- [Experiment setup and commands](experiments/effect_control/README.md)
-- [Development plan and research conditions](docs/project/effect_control_development_plan.md)
-- [Startup stability and task feasibility results](docs/project/startup_stability_and_task_validation.md)
-- [Frozen JARVIS/GameScaling inference and branching guidance](experiments/frozen_guidance/README.md), with [measured pilot results and limitations](experiments/frozen_guidance/RESULTS.md)
+| Directory | Purpose | Important entry points |
+| --- | --- | --- |
+| [`experiments/adaptive_guidance/`](experiments/adaptive_guidance/) | Our dynamic guidance method: five rubric axes, trajectory updates (opt1), isolated branch updates (opt2), synchronous/asynchronous scheduling | [MCU runner](experiments/adaptive_guidance/mcu.py), [controller](experiments/adaptive_guidance/controller.py), [async publication](experiments/adaptive_guidance/async_controller.py), [branch workers](experiments/adaptive_guidance/mcu_branches.py), [stable rules](experiments/adaptive_guidance/stable.py), [analysis](experiments/adaptive_guidance/analyze.py) |
+| [`experiments/frozen_guidance/`](experiments/frozen_guidance/) | Shared frozen-policy inference, native controls, rollout recording, and exploration/deployment comparisons | [inference server and priority queue](experiments/frozen_guidance/backend.py), [native decoder](experiments/frozen_guidance/native.py), [rollout](experiments/frozen_guidance/rollout.py), [paired evaluation](experiments/frozen_guidance/paired.py) |
+| [`experiments/effect_control/action_sft/`](experiments/effect_control/action_sft/) | GameScaling language-layer LoRA training and assistant-only supervision | [training guide](experiments/effect_control/action_sft/README.md), [trainer](experiments/effect_control/action_sft/train_actions.py), [batch/loss masks](experiments/effect_control/action_sft/training_batch.py), [recorded training configuration](experiments/effect_control/action_sft/pilot.json), [MCU adapter](experiments/effect_control/action_sft/mcu/) |
+| [`experiments/effect_control/preprocessing/`](experiments/effect_control/preprocessing/) | Build, validate, and sample temporal observation/action datasets | [guide](experiments/effect_control/preprocessing/README.md), [dataset/CLI](experiments/effect_control/preprocessing/dataset.py), [formatter](experiments/effect_control/preprocessing/formatter.py), [sample preview](experiments/effect_control/examples/format_training_sample.py) |
+| [`experiments/effect_control/curation/`](experiments/effect_control/curation/) | Select task-relevant VPT windows and export reviewable examples | [filtering guide](experiments/effect_control/curation/README.md), [window filter](experiments/effect_control/curation/filter_windows.py), [exporter](experiments/effect_control/curation/export_sample.py) |
+| [`experiments/effect_control/replication/`](experiments/effect_control/replication/) | Five-task MCU scenes, restoration, event scoring, and batch evaluation | [scene construction](experiments/effect_control/replication/mcu_subset_scene.py), [protocol/scorer](experiments/effect_control/replication/mcu_subset_protocol.py), [task YAMLs](experiments/effect_control/replication/mcu_tasks/), [GameScaling runner](experiments/effect_control/replication/gamescaling/run.py), [episode verifier](experiments/effect_control/replication/gamescaling/verify.py) |
+| [`benchmarks/mcu-guide-ablation/`](benchmarks/mcu-guide-ablation/) | Three-task, 75-case fixed-guide comparison: base/LoRA × no-guide/fixed-guide | [guide](benchmarks/mcu-guide-ablation/README.md), [case validation](benchmarks/mcu-guide-ablation/cases.py), [four-condition launcher](benchmarks/mcu-guide-ablation/run_four.sh), [inference](benchmarks/mcu-guide-ablation/mcu-sparse/inference_ablation.py), [paired summary](benchmarks/mcu-guide-ablation/mcu-sparse/paired.py) |
+| [`experiments/effect_control/`](experiments/effect_control/) | Existing visual-control harness and interfaces | [integration contract](docs/project/algorithm_interface.md), [policy interfaces](experiments/effect_control/policies/), [executor](experiments/effect_control/executor.py), [history](experiments/effect_control/history.py), [episode runner](experiments/effect_control/evaluation/runner.py) |
+| [`minestudio/`](minestudio/) | Upstream simulator, policy, training, and data library retained by the project | [simulator](minestudio/simulator/), [upstream README](README.minestudio.md), [license](LICENSE) |
+| [`scripts/`](scripts/) | CPU validation and source-only submission packaging | [test command](scripts/check_code.sh), [package builder](scripts/package_submission.py) |
 
-The implementation lives in `experiments/effect_control/`. Three development tasks have passed fixed-script feasibility checks; model training and research performance evaluation remain separate work. Engine assets, model weights, and local run artifacts are downloaded or generated separately. The original MineStudio documentation and MIT license are retained below.
+## Method and experiment scope
 
-<div align="center">
-<img src="./docs/source/_static/banner.png" width="60%" alt="MineStudio" />
-</div>
+The rubric axes are **action history, aim, range, progress, and next action**. Opt1 revises guidance from the executed trajectory. Opt2 adds short trials in independently restored simulator worlds. The [async controller](experiments/adaptive_guidance/async_controller.py) publishes complete revisions at action boundaries and rejects stale candidates; the [inference queue](experiments/frozen_guidance/backend.py) prioritizes deployment actions.
 
-<hr>
+The five-task evaluator covers wood, dirt, pigs, iron, and spiders. The separate fixed-guide ablation kit covers pigs, iron, and spiders at indices 101–125. These are different scene selections; the ablation kit is not the complete five-task table in the paper.
 
-<div align="center">
-	<a href="https://craftjarvis.github.io/"><img alt="Homepage" src="https://img.shields.io/badge/%20CraftJarvis-HomePage-ffc107?color=blue&logoColor=white" style="display: inline-block; vertical-align: middle;"/></a>
-	<a href="https://huggingface.co/CraftJarvis""><img alt="Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-CraftJarvis-ffc107?color=3b65ab&logoColor=white" style="display: inline-block; vertical-align: middle;"/></a>
-	<a href="https://github.com/CraftJarvis/MineStudio/blob/master/LICENSE"><img src="https://img.shields.io/badge/Code License-MIT-blue"/></a>
-	<a href="https://zread.ai/CraftJarvis/MineStudio" target="_blank"><img src="https://img.shields.io/badge/Ask_Zread-_.svg?style=flat&color=00b0aa&labelColor=000000&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTQuOTYxNTYgMS42MDAxSDIuMjQxNTZDMS44ODgxIDEuNjAwMSAxLjYwMTU2IDEuODg2NjQgMS42MDE1NiAyLjI0MDFWNC45NjAxQzEuNjAxNTYgNS4zMTM1NiAxLjg4ODEgNS42MDAxIDIuMjQxNTYgNS42MDAxSDQuOTYxNTZDNS4zMTUwMiA1LjYwMDEgNS42MDE1NiA1LjMxMzU2IDUuNjAxNTYgNC45NjAxVjIuMjQwMUM1LjYwMTU2IDEuODg2NjQgNS4zMTUwMiAxLjYwMDEgNC45NjE1NiAxLjYwMDFaIiBmaWxsPSIjZmZmIi8%2BCjxwYXRoIGQ9Ik00Ljk2MTU2IDEwLjM5OTlIMi4yNDE1NkMxLjg4ODEgMTAuMzk5OSAxLjYwMTU2IDEwLjY4NjQgMS42MDE1NiAxMS4wMzk5VjEzLjc1OTlDMS42MDE1NiAxNC4xMTM0IDEuODg4MSAxNC4zOTk5IDIuMjQxNTYgMTQuMzk5OUg0Ljk2MTU2QzUuMzE1MDIgMTQuMzk5OSA1LjYwMTU2IDE0LjExMzQgNS42MDE1NiAxMy43NTk5VjExLjAzOTlDNS42MDE1NiAxMC42ODY0IDUuMzE1MDIgMTAuMzk5OSA0Ljk2MTU2IDEwLjM5OTlaIiBmaWxsPSIjZmZmIi8%2BCjxwYXRoIGQ9Ik0xMy43NTg0IDEuNjAwMUgxMS4wMzg0QzEwLjY4NSAxLjYwMDEgMTAuMzk4NCAxLjg4NjY0IDEwLjM5ODQgMi4yNDAxVjQuOTYwMUMxMC4zOTg0IDUuMzEzNTYgMTAuNjg1IDUuNjAwMSAxMS4wMzg0IDUuNjAwMUgxMy43NTg0QzE0LjExMTkgNS42MDAxIDE0LjM5ODQgNS4zMTM1NiAxNC4zOTg0IDQuOTYwMVYyLjI0MDFDMTQuMzk4NCAxLjg4NjY0IDE0LjExMTkgMS42MDAxIDEzLjc1ODQgMS42MDAxWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNNCAxMkwxMiA0TDQgMTJaIiBmaWxsPSIjZmZmIi8%2BCjxwYXRoIGQ9Ik00IDEyTDEyIDQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K&logoColor=ffffff" alt="zread"/></a>
-</div>
-<div align="center">	
-	<a href="https://arxiv.org/abs/2412.18293"><img src="https://img.shields.io/badge/arXiv-2412.18293-b31b1b.svg"></a>
-	<a href="https://craftjarvis.github.io/MineStudio/"><img src="https://img.shields.io/badge/Doc-Sphinx-yellow"/></a>
-    	<a href="https://pypi.org/project/minestudio/"><img src="https://img.shields.io/pypi/v/minestudio.svg"/></a>
-	<a href="https://huggingface.co/CraftJarvis"><img src="https://img.shields.io/badge/Dataset-Released-orange"/></a>
-	<a href="https://github.com/CraftJarvis/MineStudio/tree/master/minestudio/tutorials"><img alt="Static Badge" src="https://img.shields.io/badge/Tutorials-easy-brightgreen"></a>
-	<a href="https://github.com/CraftJarvis/MineStudio"><img src="https://visitor-badge.laobi.icu/badge?page_id=CraftJarvis.MineStudio"/></a>
-	<a href="https://github.com/CraftJarvis/MineStudio"><img src="https://img.shields.io/github/stars/CraftJarvis/MineStudio"/></a>
-</div>
+The integrated dynamic runner accepts a branch width of four, but the source branch's default is two. Its explicit `--approximate-pilot` flag acknowledges archive-plus-action replay rather than exact hidden-state cloning. The dynamic inference server loads a full checkpoint; it does not expose a PEFT adapter argument. LoRA training and fixed-guide LoRA evaluation have separate supported entry points. No single verified command in this repository reproduces every final paper column; see [reproduction boundaries](docs/project/code_integration.md#reproduction-boundaries).
 
-## Overview
+## Setup and running
 
-<div align="center">
-<img src="./docs/source/_static/workflow.png" width="" alt="Workflow" />
-</div>
+Use [the reproduction guide](docs/project/reproduction.md) for environment separation and copyable commands:
 
-MineStudio contains a series of tools and APIs that can help you quickly develop Minecraft AI agents:
-- [Simulator](https://craftjarvis.github.io/MineStudio/simulator/index.html): Easily customizable Minecraft simulator based on [MineRL](https://github.com/minerllabs/minerl).
-- [Data](https://craftjarvis.github.io/MineStudio/data/index.html): A trajectory data structure for efficiently storing and retrieving arbitray trajectory segment.
-- [Models](https://craftjarvis.github.io/MineStudio/models/index.html): A template for Minecraft policy model and a gallery of baseline models.
-- [Offline Training](https://craftjarvis.github.io/MineStudio/offline/index.html): A straightforward pipeline for pre-training Minecraft agents with offline data.
-- [Online Training](https://craftjarvis.github.io/MineStudio/online/index.html): Efficient RL implementation supporting memory-based policies and simulator crash recovery.
-- [Inference](https://craftjarvis.github.io/MineStudio/inference/index.html): Pallarelized and distributed inference framework based on [Ray](https://docs.ray.io/en/latest/index.html).
-- [Benchmark](https://craftjarvis.github.io/MineStudio/benchmark/index.html): Automating and batch-testing of diverse Minecraft tasks.
+1. [Prepare simulator, model, and external assets](docs/project/reproduction.md#environment-setup).
+2. [Run five-task baseline evaluation](docs/project/reproduction.md#baseline-evaluation).
+3. [Run fixed-guide/LoRA comparisons](docs/project/reproduction.md#fixed-guide-and-lora-evaluation).
+4. [Run dynamic rubric guidance](docs/project/reproduction.md#dynamic-guidance).
+5. [Train the action LoRA](docs/project/reproduction.md#sft-training) or [prepare trajectory data](docs/project/reproduction.md#data-preparation).
 
-**This repository is under development.** We welcome any contributions and suggestions.
+Run commands from the repository root. Store downloaded assets and generated results outside tracked source directories, or in ignored directories. The simulator and model environments use different dependency versions; do not combine all requirement files into one environment.
 
-## News
+## Validation
 
-- 2025/05/28 - We have released a big update of MineStudio (v1.1.4) with the following changes:
-  - Refactored the [data](https://craftjarvis.github.io/MineStudio/data/index.html) component to support more flexible data loading and processing, all the trajectory modals are now decoupled. Users are able to [customize](https://craftjarvis.github.io/MineStudio/data/callbacks.html) their own data processing methods. 
-  - Added detailed code comments and docstrings to all the modules, making it easier to understand and use the code.
-  - Improved the documentation with more [examples](https://github.com/CraftJarvis/MineStudio/tree/master/tests), [tutorials](https://github.com/CraftJarvis/MineStudio/tree/master/minestudio/tutorials), and a new [API](https://craftjarvis.github.io/MineStudio/api/index.html) reference section.
-
-## Installation
-
-For a more detailed installation guide, please refer to the [documentation](https://craftjarvis.github.io/MineStudio/overview/installation.html).
-
-MineStudio requires Python 3.10 or later. We recommend using conda to maintain an environment on Linux systems. JDK 8 is also required for running the Minecraft simulator.
+The [CPU test script](scripts/check_code.sh) checks control contracts, preprocessing, curation, MCU scoring, guidance publication, and branch bookkeeping without downloading a model or launching Minecraft:
 
 ```bash
-conda create -n minestudio python=3.10 -y
-conda activate minestudio
-conda install --channel=conda-forge openjdk=8 -y
+python3.10 -m venv .venv-code-checks
+source .venv-code-checks/bin/activate
+python -m pip install -r requirements-test.txt
+bash scripts/check_code.sh
 ```
 
-MineStudio is available on PyPI. You can install it via pip.
+`torch` is used for CPU tensor tests; a CPU-only wheel is sufficient. FFmpeg and ffprobe enable video-fixture tests. One full MCU decoder test imports the simulator stack and is excluded by default; run `bash scripts/check_code.sh --with-simulator` in the prepared simulator environment to include it. Real GPU training and Minecraft episodes require the runtime and assets described above. Passing the CPU suite does not establish paper-level reproduction.
+
+## Code upload
+
+Course §2.6 requests code without data files. Generate an archive from the committed source:
+
 ```bash
-pip install MineStudio
-```
-To install MineStudio from source, you can run the following command:
-```bash
-pip install git+https://github.com/CraftJarvis/MineStudio.git
+python scripts/package_submission.py --output dist/Minecraft-GenAI-code.zip
 ```
 
-[**Important**] Minecraft simulator requires rendering tools. For users with nvidia graphics cards, we recommend installing **VirtualGL**. For other users, we recommend using **Xvfb**, which supports CPU rendering but is slightly slower. Refer to the [documentation](https://craftjarvis.github.io/MineStudio/overview/installation.html#install-the-rendering-tool) for installation commands.
+The [packager](scripts/package_submission.py) includes tracked source, configuration, prompts, documentation, and licenses using an explicit extension/name allowlist. It excludes recordings, screenshots, videos, world archives, arrays, model weights, logs, caches, `.git`, and untracked files. `SUBMISSION.json` inside the ZIP records the source commit and file hashes. The ZIP also includes this packager, so it can be regenerated from a Git checkout.
 
-After the installation, you can run the following command to check if the installation is successful:
-```bash
-python -m minestudio.simulator.entry # using Xvfb
-MINESTUDIO_GPU_RENDER=1 python -m minestudio.simulator.entry # using VirtualGL
-```
+Upload that ZIP to Phigrade's **Code Upload** slot as one group submission. Do not upload a filesystem ZIP of the working directory or the Git repository history. Necessary runtime assets are obtained separately; optional upstream binary resources are not included in the code-only archive.
 
-### Docker
+## Attribution
 
-We provide a Docker image for users who want to run MineStudio in a container. The Dockerfile is available in the `assets` directory. You can build and run the image by running the following command:
-```bash
-cd assets
-docker build --platform=linux/amd64 -t minestudio .
-docker run -it minestudio
-```
-
-## Datasets on 🤗 Hugging Face
-
-We converted the [Contractor Data](https://github.com/openai/Video-Pre-Training?tab=readme-ov-file#contractor-demonstrations) the OpenAI VPT project provided to our trajectory structure and released them to the Hugging Face. (The old dataset is only available in v1.0.6 and earlier versions. From v1.1.0, we have changed the dataset structure to support more flexible data loading and processing.)
-
-- [CraftJarvis/minestudio-data-6xx](https://huggingface.co/datasets/CraftJarvis/minestudio-data-6xx-v110)
-- [CraftJarvis/minestudio-data-7xx](https://huggingface.co/datasets/CraftJarvis/minestudio-data-7xx-v110)
-- [CraftJarvis/minestudio-data-8xx](https://huggingface.co/datasets/CraftJarvis/minestudio-data-8xx-v110)
-- [CraftJarvis/minestudio-data-9xx](https://huggingface.co/datasets/CraftJarvis/minestudio-data-9xx-v110)
-- [CraftJarvis/minestudio-data-10xx](https://huggingface.co/datasets/CraftJarvis/minestudio-data-10xx-v110)
-
-```python
-from minestudio.data import RawDataset
-from minestudio.data.minecraft.callbacks import ImageKernelCallback, ActionKernelCallback
-
-dataset = RawDataset(
-    dataset_dirs=['6xx', '7xx', '8xx', '9xx', '10xx'],  # Specify the dataset directories
-    modal_kernel_callbacks=[
-        ImageKernelCallback(frame_width=224, frame_height=224, enable_video_aug=False), 
-        ActionKernelCallback(enable_prev_action=True, win_bias=1, read_bias=-1),
-    ],
-    win_len=128, 
-    split_ratio=0.9,
-    shuffle_episodes=True,
-)
-item = dataset[0]
-print(item.keys())
-```
-
-
-## Models on 🤗 Hugging Face
-
-We have pushed all the checkpoints to 🤗 Hugging Face, it is convenient to load the policy model. 
-
-```python
-from minestudio.simulator import MinecraftSim
-from minestudio.simulator.callbacks import RecordCallback
-from minestudio.models import VPTPolicy
-
-policy = VPTPolicy.from_pretrained("CraftJarvis/MineStudio_VPT.rl_from_early_game_2x").to("cuda")
-policy.eval()
-
-env = MinecraftSim(
-    obs_size=(128, 128), 
-    callbacks=[RecordCallback(record_path="./output", fps=30, frame_type="pov")]
-)
-memory = None
-obs, info = env.reset()
-for i in range(1200):
-    action, memory = policy.get_action(obs, memory, input_shape='*')
-    obs, reward, terminated, truncated, info = env.step(action)
-env.close()
-```
-
-Here is the checkpoint list:
-- [CraftJarvis/MineStudio_VPT.foundation_model_1x](https://huggingface.co/CraftJarvis/MineStudio_VPT.foundation_model_1x), trained by [OpenAI](https://github.com/openai/Video-Pre-Training)
-- [CraftJarvis/MineStudio_VPT.foundation_model_2x](https://huggingface.co/CraftJarvis/MineStudio_VPT.foundation_model_2x), trained by [OpenAI](https://github.com/openai/Video-Pre-Training)
-- [CraftJarvis/MineStudio_VPT.foundation_model_3x](https://huggingface.co/CraftJarvis/MineStudio_VPT.foundation_model_3x), trained by [OpenAI](https://github.com/openai/Video-Pre-Training)
-- [CraftJarvis/MineStudio_VPT.bc_early_game_2x](https://huggingface.co/CraftJarvis/MineStudio_VPT.bc_early_game_2x), trained by [OpenAI](https://github.com/openai/Video-Pre-Training)
-- [CraftJarvis/MineStudio_VPT.rl_from_house_2x](https://huggingface.co/CraftJarvis/MineStudio_VPT.rl_from_house_2x), trained by [OpenAI](https://github.com/openai/Video-Pre-Training)
-- [CraftJarvis/MineStudio_VPT.rl_from_early_game_2x](https://huggingface.co/CraftJarvis/MineStudio_VPT.rl_from_early_game_2x), trained by [OpenAI](https://github.com/openai/Video-Pre-Training)
-- [CraftJarvis/MineStudio_VPT.bc_house_3x](https://huggingface.co/CraftJarvis/MineStudio_VPT.bc_house_3x), trained by [OpenAI](https://github.com/openai/Video-Pre-Training)
-- [CraftJarvis/MineStudio_VPT.bc_early_game_3x](https://huggingface.co/CraftJarvis/MineStudio_VPT.bc_early_game_3x), trained by [OpenAI](https://github.com/openai/Video-Pre-Training)
-- [CraftJarvis/MineStudio_VPT.rl_for_shoot_animals_2x](https://huggingface.co/CraftJarvis/MineStudio_VPT.rl_for_shoot_animals_2x), trained by [CraftJarvis](https://craftjarvis.github.io/)
-- [CraftJarvis/MineStudio_VPT.rl_for_build_portal_2x](https://huggingface.co/CraftJarvis/MineStudio_VPT.rl_for_build_portal_2x), trained by [CraftJarvis](https://craftjarvis.github.io/)
-- [CraftJarvis/MineStudio_GROOT.18w_EMA](https://huggingface.co/CraftJarvis/MineStudio_GROOT.18w_EMA), trained by [CraftJarvis](https://craftjarvis.github.io/)
-- [CraftJarvis/MineStudio_STEVE-1.official](https://huggingface.co/CraftJarvis/MineStudio_STEVE-1.official), trained by [STEVE-1](https://github.com/Shalev-Lifshitz/STEVE-1)
-- [CraftJarvis/MineStudio_ROCKET-1.12w_EMA](https://huggingface.co/CraftJarvis/MineStudio_ROCKET-1.12w_EMA), trained by [CraftJarvis](https://craftjarvis.github.io/)
-- [CraftJarvis/MineStudio_ROCKET-2-1x-22w](https://huggingface.co/phython96/ROCKET-2-1x-22w), trained by [CraftJarvis](https://craftjarvis.github.io/)
-- [CraftJarvis/MineStudio_ROCKET-2-1.5x-17w](https://huggingface.co/phython96/ROCKET-2-1.5x-17w), trained by [CraftJarvis](https://craftjarvis.github.io/)
-
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=CraftJarvis/MineStudio&type=Date)](https://www.star-history.com/#CraftJarvis/MineStudio&Date)
-
-## Acknowledgement
-
-The simulation environment is built upon [MineRL](https://github.com/minerllabs/minerl) and [Project Malmo](https://github.com/microsoft/malmo).
-We also refer to [Ray](https://docs.ray.io/en/latest/index.html), [PyTorch Lightning](https://pytorch-lightning.readthedocs.io/en/latest/) for distributed training and inference.
-Thanks for their great work.
-
-## Citation
-
-```bibtex
-@inproceedings{MineStudio,
-  title={MineStudio: A Streamlined Package for Minecraft AI Agent Development},
-  author={Shaofei Cai and Zhancun Mu and Kaichen He and Bowei Zhang and Xinyue Zheng and Anji Liu and Yitao Liang},
-  year={2024},
-  url={https://api.semanticscholar.org/CorpusID:274992448}
-}
-```
+Rui: method, harness, and rubric adaptation. Andrew: data preparation and LoRA training. Haoyang: benchmark construction and evaluation. These describe workstreams, not exclusive commit authorship. [Integration provenance](docs/project/code_integration.md) records the source branches and commits. MineStudio's [MIT license](LICENSE) and the [GameScaling decoder license](experiments/effect_control/replication/gamescaling/vendor/LICENSE.GameScaling) and [notice](experiments/effect_control/replication/gamescaling/vendor/NOTICE) are preserved.

@@ -203,3 +203,18 @@ temp/
 mcu-archive/
 runs/
 !experiments/effect_control/replication/gamescaling/settings.json
+
+# External submission assets and generated runs
+.env
+.venv-*/
+.mcu-assets/
+.gamescaling-*/
+runs/
+mcu-archive/
+models/
+checkpoints/
+*.safetensors
+*.pt
+*.pth
+*.zip
+benchmarks/mcu-guide-ablation/archive/scenes/

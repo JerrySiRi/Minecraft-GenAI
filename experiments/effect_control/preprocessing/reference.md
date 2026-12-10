@@ -8,12 +8,6 @@ and commands you need when preparing more data or connecting a trainer.
 The builder works from already-downloaded recordings. Automatic downloading and
 large-scale clip selection are still separate work.
 
-The [wood pilot build file](examples/wood-pilot.build.json) is a concrete example.
-To rebuild it, copy that file into a data working directory and place the source
-video and log beside it as `recording.mp4` and `recording.jsonl`. Their public
-source URLs are recorded in the file. If you have the shared pilot ZIP, simply
-extract it and load its `wood-trajectories-v1` folder; rebuilding is unnecessary.
-
 Write a build file like this. Paths are relative to the build file; clip ranges
 include `start_step` and exclude `end_step_exclusive`.
 
@@ -55,8 +49,7 @@ changing them: the generated dataset has checksums that detect manual changes.
 Unreviewed or rejected clips are retained but excluded by the loader.
 
 Keep clips from the same recording/session in the same `split_group` and split.
-Cuts or re-encoded copies are not independent validation data. The wood pilot's
-two clips come from one recording.
+Cuts or re-encoded copies are not independent validation data. Two clips from the same recording are not independent worlds.
 
 ## Read source steps
 

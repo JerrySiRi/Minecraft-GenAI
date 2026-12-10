@@ -1,6 +1,6 @@
 # Effect Conditioned Control
 
-This package implements the first development slice of the course project without changing upstream MineStudio behavior. All project documentation is maintained in English. The [development plan](../../docs/project/effect_control_development_plan.md) describes the full research scope and later milestones.
+This package contains the control harness, trajectory preprocessing, action SFT, and MCU evaluation components. Start with the [repository code map](../../README.md#code-structure) and [current running instructions](../../docs/project/reproduction.md). The harness examples below describe the retained development fixtures. All project documentation is maintained in English. The [development plan](../../docs/project/effect_control_development_plan.md) describes the full research scope and later milestones.
 
 Algorithm contributors: read the [interface and integration guide](../../docs/project/algorithm_interface.md) for `predict(PolicyInput) -> str`, exact action syntax, temporal alignment, rollout outputs, and the model-adapter handoff. Run the hardware-independent example with `python -m experiments.effect_control.examples.policy_adapter` from the repository root.
 
@@ -16,7 +16,7 @@ Algorithm contributors: read the [interface and integration guide](../../docs/pr
 - Fixed task-feasibility recipes and an independent audit of recorded physical state.
 - Read-only environment reporting and protocol tests that do not launch Minecraft.
 
-The fixed arenas are integration fixtures, not the final benchmark. Offline trajectory conversion now has an initial implementation described below. Human task completion, robust provenance in broader scenes, annotation, LoRA training, manifest scheduling/resume, metrics aggregation, and STEVE-1 replication remain later work.
+The fixed arenas below are integration fixtures. For the integrated training and benchmark workflows, see [action SFT](action_sft/README.md), [five-task MCU evaluation](../../docs/project/mcu_evaluation.md), and [fixed-guide comparisons](../../benchmarks/mcu-guide-ablation/README.md).
 
 ## Dataset preprocessing
 

@@ -1,17 +1,8 @@
 # Filtering VPT demonstrations
 
-[Open the three examples](examples/index.html) from a local checkout. Each player uses a short video stored beside the page. Compare an approach to four oak logs, a two-block dirt pickup, and a possible backfill that the log could not verify. The examples include two [training rows](examples/train.jsonl) from the oak clip and one [validation row](examples/val.jsonl) from the dirt clip.
+[Code map](../../../README.md#code-structure) · [filter](filter_windows.py) · [exporter](export_sample.py) · [source selection](sample_sources.json)
 
-## What the filter kept
-
-| Task | Clips | Clips with four-item evidence | Training actions | Validation actions |
-| --- | ---: | ---: | ---: | ---: |
-| Collect four oak logs | 39 | 29 | 228 | 0 |
-| Collect four dirt blocks | 8 | 3 | 37 | 3 |
-| Dig three blocks and refill the bottom cell | 0 | — | 0 | 0 |
-| Total | 47 | 32 | 265 | 3 |
-
-One clip can yield several action targets. Of the 268 targets in this pilot, 18 oak and 8 dirt actions cover the approach to the mining site. The others cover collection.
+These tools select task-relevant VPT windows and generate review galleries. Source-selection and exclusion configuration is retained; generated videos, training rows, and example galleries are external outputs. The commands below regenerate them from separately obtained recordings. This workflow supports data inspection and is distinct from the final reviewed action-SFT archive.
 
 ## Recordings and alignment
 
@@ -49,7 +40,7 @@ Pitch and yaw each map to −20°, −5°, 0°, 5° or 20°. At every tick, the 
 
 The task requires the player to clear three cells in a designated column and refill only the bottom one with dirt. A dirt-use count cannot identify the cell or establish that the upper two stayed empty. The filter therefore exports dirt-use candidates as excluded examples. A zero here tells us what the logs can verify.
 
-## Reproduce the pilot
+## Run the filtering workflow
 
 From the MineStudio checkout, run the commands below with Python 3.10+, NumPy, requests and FFmpeg with libx264. The [pinned manifest](sample_sources.json) fixes all 24 sources. If FFmpeg is outside `PATH`, pass `--ffmpeg "path/to/ffmpeg"` to the preview and export commands.
 

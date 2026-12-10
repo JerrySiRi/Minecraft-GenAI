@@ -1,26 +1,22 @@
-# GameScaling action SFT pilot
+# GameScaling action SFT
 
-We fine-tuned GameScaling-2B-S1 to explain its next move and then issue the corresponding Minecraft controls. Most of the demonstrations were pig hunting or iron mining. The game script chose the target controls from the simulator state. A teacher saw the screenshots, recent controls, guide and proposed action and wrote a short explanation. The script could choose the same move with the guide removed.
+[Code map](../../../README.md#code-structure) · [environment and assets](../../../docs/project/reproduction.md#sft-training)
 
-## Play one benchmark scene
+This module contains the actual one-epoch language-layer LoRA training used by the project. Its historical branch name includes `pilot`, but the trainer is retained as a core implementation.
 
-Use the team’s MCU simulator environment from this checkout. In a separate CUDA model environment, install PyTorch and its matching torchvision build, Transformers 5.3.0, PEFT 0.18.1, Accelerate 1.x and Pillow. The pilot used PyTorch 2.8.0. Set the paths below from the repository root. Supply the trained weights from `haoyang-mcu.zip` and the archived scene from the benchmark team.
+## Files
 
-```bash
-KIT="$PWD/experiments/effect_control/action_sft/mcu"
-unzip -p /path/to/haoyang-mcu.zip haoyang-mcu/adapter/adapter_model.safetensors > "$KIT/adapter/adapter_model.safetensors"
-export MCU_GS_PYTHON=/path/to/model-venv/bin/python
-export MCU_ARCHIVE=/path/to/archive-containing-manifest-and-scenes
-python "$KIT/smoke_test.py"
-bash "$KIT/run_scene.sh" mine_iron_ore-s0001 gamescaling runs/iron-guided
-MCU_GS_GUIDE=none bash "$KIT/run_scene.sh" mine_iron_ore-s0001 gamescaling runs/iron-unguided
-```
+- [train_actions.py](train_actions.py): world-seed train/validation split, rank-16 LoRA (alpha 32), optimizer, checkpointing, and optional decoded-generation checks.
+- [training_batch.py](training_batch.py): render multimodal conversations and mask all tokens except the final assistant reply.
+- [pilot.json](pilot.json): recorded base revision, hyperparameters, 1,540 training/190 validation decisions, held-out worlds, and 193 optimizer steps. This is run configuration/provenance, not training data.
+- [mcu/model_worker.py](mcu/model_worker.py): separate-environment model loading with optional adapter.
+- [mcu/mcu_gamescaling.py](mcu/mcu_gamescaling.py): decision history and four-tick native controls for MCU replay.
+- [mcu/native.py](mcu/native.py): native packet decoding, also used by the trainer's optional generation check.
+- [mcu/run_scene.sh](mcu/run_scene.sh): archived-scene launch wrapper.
 
-The smoke test uses three saved screenshots and decodes four ticks. The two live runs restore the same archived world. Use a fresh output directory for each run. To compare checkpoints, replace `gamescaling` with `gamescaling-base`. The two default guides live in [mcu/guides.json](mcu/guides.json). The original [MCU evaluation code](../replication/) handles world restoration and scoring.
+## Train
 
-## Reproduce training
-
-The [recorded training configuration](pilot.json) gives the model revision, eligible task counts, held-out worlds and optimizer settings. Download that exact base revision. In the model environment, run the following from the repository root with the team's `minecraft-action-sft.zip`. Use fresh output and checkpoint directories.
+Use a separate CUDA environment with matching PyTorch/torchvision, Transformers 5.3.0, PEFT 0.18.1, Accelerate 1.x, and Pillow. The recorded training run used PyTorch 2.8.0. Download the base revision in [pilot.json](pilot.json), and obtain the team's external `minecraft-action-sft.zip`.
 
 ```bash
 python experiments/effect_control/action_sft/train_actions.py \
@@ -30,10 +26,24 @@ python experiments/effect_control/action_sft/train_actions.py \
   --checkpoints runs/action-sft/checkpoints --check-generation
 ```
 
-The archive contains the screenshots, labels and exact guide for each decision. The trainer selects 1,540 training decisions and reserves 190 from separate worlds. One epoch updates a rank-16 LoRA on the language layers. [training_batch.py](training_batch.py) constructs the prompt and masks the inputs so only the explanation and native controls contribute to the loss.
+The extracted directory must contain `action-labels-train.jsonl`. Each row has an `id`, `source.world_seed`, `source.split`, a `label_review` status for oak examples, and `messages`. The final message is the assistant explanation plus native action target. Earlier multimodal messages contain image blocks whose `path` resolves relative to the extracted directory. This is the reviewed conversation schema from the supplied training archive, not the generic preprocessing formatter's output.
 
-## What the tests showed
+Use new directories. `--smoke` runs one gradient/update check on external training data. The training time budget can stop the run early: inspect output `pilot.json` for `finished_epoch`, `seen`, and `optimizer_steps`. The trainer saves adapter tensors, configuration, checkpoints, and development metrics into the output directories; these artifacts do not belong in the code upload.
 
-On 14 reviewed pig and iron decisions, the tuned player's stated plan matched its controls in all 14. The original model stated a plan on seven and matched it on zero. On saved footage of four new block types, the tuned model held attack before a break and released it afterward on 11 of 11 events, versus 4 of 11 for the original. This check scored only the attack button.
+## Replay with the trained adapter
 
-On four paired MCU pig worlds, the tuned player succeeded on all four with either prompt. It collected five ore with either prompt on one archived MCU iron world. The companion results ZIP includes the per-scene outcomes, exact guides and two offline screenshot viewers.
+Use the simulator environment for the launcher and the SFT model environment for its child worker. Put matching `adapter_model.safetensors` and `adapter_config.json` in [mcu/adapter/](mcu/adapter/); use the supplied checkpoint package or your trainer's output. Then:
+
+```bash
+KIT="$PWD/experiments/effect_control/action_sft/mcu"
+export MCU_GS_PYTHON=/path/to/sft-model-env/bin/python
+export MCU_GS_BASE=/path/to/GameScaling-training-revision
+export MCU_ARCHIVE=/path/to/mcu-archive
+export MINESTUDIO_DIR=/path/to/mcu-assets
+bash "$KIT/run_scene.sh" mine_iron_ore-s0001 gamescaling runs/sft-iron-guided
+MCU_GS_GUIDE=none bash "$KIT/run_scene.sh" mine_iron_ore-s0001 gamescaling runs/sft-iron-unguided
+```
+
+`gamescaling-base` selects the base model. Included [guides](mcu/guides.json) cover pigs and iron; for other tasks use `MCU_GS_GUIDE=none` or a text-file path. This worker uses greedy explanation-plus-action generation. The [fixed-guide ablation kit](../../../benchmarks/mcu-guide-ablation/README.md) uses a separate sampled direct-action recipe; do not pool their results as identical conditions.
+
+No screenshots, labels, trained tensors, or generated development reports are included. Training/validation are split by world seed; independence from the final benchmark archive has not been established.

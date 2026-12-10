@@ -8,12 +8,12 @@ Compare guidance methods on **the same 75 Minecraft scenes**. Each index names t
 | Mine iron ore | `mine_iron_ore-s0101` | `mine_iron_ore-s0125` | The player mines and picks up iron ore, with a net gain of at least one in inventory. The scorer subtracts placed ore from the mining and pickup counts. |
 | Combat spiders | `combat_spiders-s0101` | `combat_spiders-s0125` | The player's spider-kill counter increases by at least one. |
 
-[All 75 case IDs](case_ids.tsv) · [Frozen manifest and seeds](archive/selection.json) · [Original world downloads](archive/scenes) · [Run protocol](protocol.json) · [Three fixed guides](guides.json)
+[All 75 case IDs](case_ids.tsv) · [Frozen manifest and seeds](archive/selection.json) · [External world downloads](https://github.com/JerrySiRi/Minecraft-GenAI/tree/58e78d5f70d389a047860fb44766e6eafc62ff89/benchmarks/mcu-guide-ablation/archive/scenes) · [Run protocol](protocol.json) · [Three fixed guides](guides.json)
 
 ## Get the cases
 
 ```bash
-git clone --branch Haoyang/mcu-guide-ablation-101-125 --single-branch \
+git clone --branch main --single-branch \
   https://github.com/JerrySiRi/Minecraft-GenAI.git
 cd Minecraft-GenAI
 K="$PWD/benchmarks/mcu-guide-ablation"
@@ -22,13 +22,13 @@ python "$K/cases.py" --list
 
 The listing prints each case ID and its verified world SHA-256. `pending` means its original world has yet to be published. The cloud run builds one world per task and index, validates a reachable start and the task setup, and saves the base world. Each method restores those same ZIP bytes, replays the task commands and checks the initial state. The ID is our index into this seeded MCU protocol. Each task has its own world seed at that index. [World generation and validation](../../experiments/effect_control/replication/mcu_subset_scene.py) · [Preparation entry point used on the worker](prepare.py)
 
-Refresh with `git pull --ff-only`. Before a full 75-case run, `python "$K/cases.py" --require-all` checks coverage, task definitions and ZIP hashes. For a partial run, pick published case IDs and compare the same IDs across methods.
+The code-only main branch does not bundle worlds. Obtain the original `scene.json` and `base-world.zip` files from the linked source branch or the benchmark owner, and place them under `archive/scenes/<scene-id>/`. The pinned source branch contains only a subset of the 75 worlds. Before a full 75-case run, `python "$K/cases.py" --require-all` checks coverage, task definitions and ZIP hashes. For a partial run, pick published case IDs and compare the same IDs across methods.
 
 ## Run the four conditions
 
 From the repository root, follow **Install on Linux** in the [GameScaling setup](../../docs/project/gamescaling_reproduction.md#install-on-linux). Activate its environment and export `MINESTUDIO_DIR`, `GAME_SCALING_WEIGHTS` and `GAME_SCALING_HF5`.
 
-The base is `THUSI-Lab/GameScaling-2B-S1`, revision `bac02003713b7f800e03780404108f7d1b72472b`. For the fine-tuned conditions, extract `adapter_model.safetensors` from [Andrew’s checkpoint package](https://drive.google.com/file/d/1raTrcVWgRjj6amPeIhiVrL29Gs-xvkU2/view) into `$K/mcu-sparse/adapter/`, next to the included config. The launcher checks both files. The weights have SHA-256 `dec3f9198b6aa0138ce09a7321bfacc022e575cca310d19444e0ffde9d611b7d`.
+The base is `THUSI-Lab/GameScaling-2B-S1`, revision `bac02003713b7f800e03780404108f7d1b72472b`. For the fine-tuned conditions, extract `adapter_model.safetensors` from [Andrew’s checkpoint package](https://drive.google.com/file/d/1raTrcVWgRjj6amPeIhiVrL29Gs-xvkU2/view) into `$K/mcu-sparse/adapter/`, next to the included config. The launcher checks both files. Install PEFT in the inference overlay used by the ablation worker before running the fine-tuned conditions; the base-only lock does not supply it. The weights have SHA-256 `dec3f9198b6aa0138ce09a7321bfacc022e575cca310d19444e0ffde9d611b7d`.
 
 ```bash
 # Validate the base, engine and first pig world without starting Minecraft.
