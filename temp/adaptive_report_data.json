@@ -1,0 +1,1070 @@
+{
+  "pdf": "/10623_GenAI/Minecraft-GenAI/temp/adaptive_guidance_method_report_zh.pdf",
+  "scope": "one_archived_scene_development_not_five_scene_benchmark",
+  "new_runs": [
+    {
+      "label": "baseline",
+      "episode": "/10623_GenAI/data/adaptive-stability/baseline-1701/attempt-00/episode",
+      "result": {
+        "status": "completed",
+        "scene_id": "mine_iron_ore-s0001",
+        "task_id": "mine_iron_ore",
+        "model": "gamescaling-2b-s1",
+        "revision": "bac02003713b7f800e03780404108f7d1b72472b",
+        "version": "mcu-simple5-event-v1-batch20",
+        "world_seed": 1374260117,
+        "policy_seed": 1701,
+        "steps": 300,
+        "decisions": 75,
+        "success": true,
+        "score": {
+          "success": true,
+          "current_count": 4,
+          "max_count": 4,
+          "delta": {
+            "mined": 5,
+            "pickup": 4,
+            "placed": 0,
+            "inventory": 4
+          },
+          "first_success_step": 120,
+          "first_progress_step": 68
+        },
+        "button_counts": {
+          "forward": 50,
+          "attack": 166
+        },
+        "deaths": 0,
+        "invalid_generations": 0,
+        "mean_inference_seconds": 1.2769643756002187,
+        "elapsed_seconds": 184.3001561500132,
+        "finished_at": "2026-12-04T21:23:25.508506+00:00"
+      },
+      "method": {
+        "mode": "baseline",
+        "frozen_weights": true,
+        "actor_settings": "MCU native recipe",
+        "guidance_costs": null,
+        "gameplay_seconds": 114.67630243115127,
+        "background_drain_seconds": 3.723427653312683e-06,
+        "scope": "single_scene_pilot_not_250_scene_benchmark"
+      }
+    },
+    {
+      "label": "v2",
+      "episode": "/10623_GenAI/data/adaptive-stability/stable-v2-1701/attempt-00/episode",
+      "result": {
+        "status": "completed",
+        "scene_id": "mine_iron_ore-s0001",
+        "task_id": "mine_iron_ore",
+        "model": "gamescaling-2b-s1",
+        "revision": "bac02003713b7f800e03780404108f7d1b72472b",
+        "version": "mcu-simple5-event-v1-batch20",
+        "world_seed": 1374260117,
+        "policy_seed": 1701,
+        "steps": 300,
+        "decisions": 75,
+        "success": true,
+        "score": {
+          "success": true,
+          "current_count": 5,
+          "max_count": 5,
+          "delta": {
+            "mined": 5,
+            "pickup": 5,
+            "placed": 0,
+            "inventory": 5
+          },
+          "first_success_step": 97,
+          "first_progress_step": 87
+        },
+        "button_counts": {
+          "forward": 51,
+          "attack": 176
+        },
+        "deaths": 0,
+        "invalid_generations": 0,
+        "mean_inference_seconds": 1.353292872235179,
+        "elapsed_seconds": 194.41156716644764,
+        "finished_at": "2026-12-04T21:28:12.817908+00:00"
+      },
+      "method": {
+        "mode": "hybrid",
+        "frozen_weights": true,
+        "actor_settings": "MCU native recipe",
+        "guidance_costs": {
+          "version": 6,
+          "refreshes": 5,
+          "model_calls": 25,
+          "input_tokens": 22417,
+          "output_tokens": 464,
+          "model_generation_seconds": 12.420468734577298,
+          "invalid_revisions": 0,
+          "published_version": 6,
+          "applied_updates": 6,
+          "stale_updates": 0,
+          "busy_action_boundaries": 15,
+          "background_pending": false,
+          "execution": "asynchronous",
+          "max_staleness_ticks": 80
+        },
+        "gameplay_seconds": 123.52503637596965,
+        "background_drain_seconds": 0.002108730375766754,
+        "scope": "single_scene_pilot_not_250_scene_benchmark"
+      }
+    },
+    {
+      "label": "v2.1",
+      "episode": "/10623_GenAI/data/adaptive-stability/stable-v21-1701/attempt-00/episode",
+      "result": {
+        "status": "completed",
+        "scene_id": "mine_iron_ore-s0001",
+        "task_id": "mine_iron_ore",
+        "model": "gamescaling-2b-s1",
+        "revision": "bac02003713b7f800e03780404108f7d1b72472b",
+        "version": "mcu-simple5-event-v1-batch20",
+        "world_seed": 1374260117,
+        "policy_seed": 1701,
+        "steps": 300,
+        "decisions": 75,
+        "success": true,
+        "score": {
+          "success": true,
+          "current_count": 4,
+          "max_count": 4,
+          "delta": {
+            "mined": 4,
+            "pickup": 4,
+            "placed": 0,
+            "inventory": 4
+          },
+          "first_success_step": 74,
+          "first_progress_step": 64
+        },
+        "button_counts": {
+          "forward": 62,
+          "attack": 178
+        },
+        "deaths": 0,
+        "invalid_generations": 0,
+        "mean_inference_seconds": 1.2899665159235398,
+        "elapsed_seconds": 180.33435103483498,
+        "finished_at": "2026-12-04T21:31:22.943124+00:00"
+      },
+      "method": {
+        "mode": "hybrid",
+        "frozen_weights": true,
+        "actor_settings": "MCU native recipe",
+        "guidance_costs": {
+          "version": 6,
+          "refreshes": 5,
+          "model_calls": 25,
+          "input_tokens": 21801,
+          "output_tokens": 342,
+          "model_generation_seconds": 9.658350942656398,
+          "invalid_revisions": 0,
+          "published_version": 6,
+          "applied_updates": 6,
+          "stale_updates": 0,
+          "busy_action_boundaries": 14,
+          "background_pending": false,
+          "execution": "asynchronous",
+          "max_staleness_ticks": 80
+        },
+        "gameplay_seconds": 111.51437979191542,
+        "background_drain_seconds": 0.004085659980773926,
+        "scope": "single_scene_pilot_not_250_scene_benchmark"
+      }
+    }
+  ],
+  "previous_four_condition_comparison": [
+    {
+      "run": "adaptive-mcu-iron-baseline-v2",
+      "status": "completed",
+      "success": false,
+      "scene": "mine_iron_ore-s0001",
+      "steps": 300,
+      "first_success_step": null,
+      "collected_count": 0,
+      "invalid_actions": 0,
+      "episode_seconds_including_setup": 191.84344183653593,
+      "supervised_seconds_including_cleanup": 199.2339212540537,
+      "mean_policy_wait_seconds": 1.25593264306585,
+      "policy_wait_p95_seconds": null,
+      "gpu": {
+        "samples_after_preflight": 120,
+        "mean_utilization_percent": 17.791666666666668,
+        "peak_memory_mib": 6232.0
+      },
+      "actor_queue_mean_seconds": 7.474477092425029e-05,
+      "actor_queue_p95_seconds": 9.736604988574982e-05,
+      "actor": {
+        "calls": 75,
+        "input_tokens": 69631,
+        "output_tokens": 2168,
+        "generation_seconds": 79.55031941086054
+      },
+      "guidance": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "generation_seconds": 0
+      },
+      "method": {
+        "mode": "baseline",
+        "frozen_weights": true,
+        "actor_settings": "MCU native recipe",
+        "guidance_costs": null,
+        "scope": "single_scene_pilot_not_250_scene_benchmark"
+      },
+      "refresh_reasons": {},
+      "monitor_labels": {},
+      "publication_counts": {},
+      "actor_guidance_versions": {
+        "0": 75
+      },
+      "scope": "single_archived_scene_no_statistical_improvement_claim"
+    },
+    {
+      "run": "adaptive-mcu-iron-fixed-sync-v1",
+      "status": "completed",
+      "success": false,
+      "scene": "mine_iron_ore-s0001",
+      "steps": 300,
+      "first_success_step": null,
+      "collected_count": 0,
+      "invalid_actions": 0,
+      "episode_seconds_including_setup": 199.2114738225937,
+      "supervised_seconds_including_cleanup": 206.10789621062577,
+      "mean_policy_wait_seconds": 1.3815380485355855,
+      "policy_wait_p95_seconds": null,
+      "gpu": {
+        "samples_after_preflight": 128,
+        "mean_utilization_percent": 21.1875,
+        "peak_memory_mib": 6232.0
+      },
+      "actor_queue_mean_seconds": 7.443889975547791e-05,
+      "actor_queue_p95_seconds": 9.48682427406311e-05,
+      "actor": {
+        "calls": 75,
+        "input_tokens": 92649,
+        "output_tokens": 2318,
+        "generation_seconds": 81.99479308724403
+      },
+      "guidance": {
+        "calls": 5,
+        "input_tokens": 2153,
+        "output_tokens": 272,
+        "generation_seconds": 6.390937438234687
+      },
+      "method": {
+        "mode": "fixed",
+        "frozen_weights": true,
+        "actor_settings": "MCU native recipe",
+        "guidance_costs": {
+          "version": 1,
+          "refreshes": 0,
+          "model_calls": 5,
+          "input_tokens": 2153,
+          "output_tokens": 272,
+          "model_generation_seconds": 6.390937438234687,
+          "invalid_revisions": 0
+        },
+        "gameplay_seconds": 127.16492284089327,
+        "background_drain_seconds": 1.2701377272605896e-05,
+        "scope": "single_scene_pilot_not_250_scene_benchmark"
+      },
+      "refresh_reasons": {
+        "initial": 1
+      },
+      "monitor_labels": {},
+      "publication_counts": {},
+      "actor_guidance_versions": {
+        "1": 75
+      },
+      "scope": "single_archived_scene_no_statistical_improvement_claim"
+    },
+    {
+      "run": "adaptive-mcu-iron-hybrid-sync-v1",
+      "status": "completed",
+      "success": false,
+      "scene": "mine_iron_ore-s0001",
+      "steps": 300,
+      "first_success_step": null,
+      "collected_count": 0,
+      "invalid_actions": 0,
+      "episode_seconds_including_setup": 213.13918386399746,
+      "supervised_seconds_including_cleanup": 221.2114592473954,
+      "mean_policy_wait_seconds": 1.564743039732178,
+      "policy_wait_p95_seconds": null,
+      "gpu": {
+        "samples_after_preflight": 140,
+        "mean_utilization_percent": 23.385714285714286,
+        "peak_memory_mib": 6234.0
+      },
+      "actor_queue_mean_seconds": 6.945816179116567e-05,
+      "actor_queue_p95_seconds": 9.654276072978973e-05,
+      "actor": {
+        "calls": 75,
+        "input_tokens": 92989,
+        "output_tokens": 2267,
+        "generation_seconds": 81.4039323553443
+      },
+      "guidance": {
+        "calls": 25,
+        "input_tokens": 24665,
+        "output_tokens": 891,
+        "generation_seconds": 21.83296872675419
+      },
+      "method": {
+        "mode": "hybrid",
+        "frozen_weights": true,
+        "actor_settings": "MCU native recipe",
+        "guidance_costs": {
+          "version": 6,
+          "refreshes": 5,
+          "model_calls": 25,
+          "input_tokens": 24665,
+          "output_tokens": 891,
+          "model_generation_seconds": 21.83296872675419,
+          "invalid_revisions": 0
+        },
+        "gameplay_seconds": 139.765151347965,
+        "background_drain_seconds": 9.065493941307068e-06,
+        "scope": "single_scene_pilot_not_250_scene_benchmark"
+      },
+      "refresh_reasons": {
+        "initial": 1,
+        "interval": 5
+      },
+      "monitor_labels": {
+        "WORKING": 3,
+        "SUSPECTED_STALL": 7
+      },
+      "publication_counts": {},
+      "actor_guidance_versions": {
+        "1": 12,
+        "2": 12,
+        "3": 12,
+        "4": 12,
+        "5": 12,
+        "6": 15
+      },
+      "scope": "single_archived_scene_no_statistical_improvement_claim"
+    },
+    {
+      "run": "adaptive-mcu-iron-hybrid-async-v1",
+      "status": "completed",
+      "success": true,
+      "scene": "mine_iron_ore-s0001",
+      "steps": 300,
+      "first_success_step": 255,
+      "collected_count": 2,
+      "invalid_actions": 0,
+      "episode_seconds_including_setup": 200.2199779432267,
+      "supervised_seconds_including_cleanup": 208.08484751544893,
+      "mean_policy_wait_seconds": 1.459415028442939,
+      "policy_wait_p95_seconds": 2.3086068108677864,
+      "gpu": {
+        "samples_after_preflight": 129,
+        "mean_utilization_percent": 25.224806201550386,
+        "peak_memory_mib": 6234.0
+      },
+      "actor_queue_mean_seconds": 0.20858117995162806,
+      "actor_queue_p95_seconds": 1.104631582275033,
+      "actor": {
+        "calls": 75,
+        "input_tokens": 91208,
+        "output_tokens": 2235,
+        "generation_seconds": 79.37318802252412
+      },
+      "guidance": {
+        "calls": 25,
+        "input_tokens": 25363,
+        "output_tokens": 861,
+        "generation_seconds": 21.476875444874167
+      },
+      "method": {
+        "mode": "hybrid",
+        "frozen_weights": true,
+        "actor_settings": "MCU native recipe",
+        "guidance_costs": {
+          "version": 6,
+          "refreshes": 5,
+          "model_calls": 25,
+          "input_tokens": 25363,
+          "output_tokens": 861,
+          "model_generation_seconds": 21.476875444874167,
+          "invalid_revisions": 0,
+          "published_version": 6,
+          "applied_updates": 6,
+          "stale_updates": 0,
+          "busy_action_boundaries": 14,
+          "background_pending": false,
+          "execution": "asynchronous",
+          "max_staleness_ticks": 80
+        },
+        "gameplay_seconds": 129.4490395206958,
+        "background_drain_seconds": 0.003437051549553871,
+        "scope": "single_scene_pilot_not_250_scene_benchmark"
+      },
+      "refresh_reasons": {
+        "initial": 1,
+        "interval": 5
+      },
+      "monitor_labels": {
+        "WORKING": 8,
+        "SUSPECTED_STALL": 2
+      },
+      "publication_counts": {
+        "applied": 6,
+        "monitor_only": 5,
+        "drain": 1
+      },
+      "actor_guidance_versions": {
+        "0": 5,
+        "1": 10,
+        "2": 12,
+        "3": 12,
+        "4": 12,
+        "5": 12,
+        "6": 12
+      },
+      "scope": "single_archived_scene_no_statistical_improvement_claim"
+    }
+  ],
+  "v21_offline_probe": {
+    "scope": "development_trajectory_format_probe_not_semantic_accuracy_or_held_out_evaluation",
+    "source": "/10623_GenAI/data/runs/adaptive-mcu-iron-hybrid-async-v1/attempt-00/episode",
+    "config": {
+      "mode": "periodic",
+      "refresh_ticks": 1,
+      "monitor_ticks": 16,
+      "cooldown_ticks": 16,
+      "stall_patience": 2,
+      "max_refreshes": 2,
+      "max_calls": 80,
+      "rule_tokens": 80,
+      "rubrics_per_refresh": 5
+    },
+    "observations": [
+      0,
+      96,
+      192
+    ],
+    "v2_candidates": 15,
+    "v2_accepted": 15,
+    "historical_v1_candidates": 15,
+    "historical_v1_accepted_by_v2_contract": 0,
+    "costs": {
+      "version": 3,
+      "refreshes": 2,
+      "model_calls": 15,
+      "input_tokens": 15921,
+      "output_tokens": 297,
+      "model_generation_seconds": 7.736409917473793,
+      "invalid_revisions": 0
+    },
+    "quality": [
+      {
+        "kind": "rule_quality",
+        "tick": 0,
+        "axis": "action_history",
+        "accepted": true,
+        "reason": "accepted_complete_sentence",
+        "literal_completion_prefix": "If the target ",
+        "text": "If the target  is the iron ore, use the stone pickaxe to mine it."
+      },
+      {
+        "kind": "rule_quality",
+        "tick": 0,
+        "axis": "aim",
+        "accepted": true,
+        "reason": "accepted_complete_sentence",
+        "literal_completion_prefix": "If the target ",
+        "text": "If the target  is the iron ore block, keep the crosshair on it and hold LB to mine it."
+      },
+      {
+        "kind": "rule_quality",
+        "tick": 0,
+        "axis": "range",
+        "accepted": true,
+        "reason": "accepted_complete_sentence",
+        "literal_completion_prefix": "If the target ",
+        "text": "If the target  is the iron ore, approach with W and adjust aim to the ore."
+      },
+      {
+        "kind": "rule_quality",
+        "tick": 0,
+        "axis": "progress",
+        "accepted": true,
+        "reason": "accepted_complete_sentence",
+        "literal_completion_prefix": "If the target ",
+        "text": "If the target  is the iron ore block, mine it with the stone pickaxe until it breaks."
+      },
+      {
+        "kind": "rule_quality",
+        "tick": 0,
+        "axis": "next_action",
+        "accepted": true,
+        "reason": "accepted_complete_sentence",
+        "literal_completion_prefix": "If the target ",
+        "text": "If the target  is the iron ore, mine it with the stone pickaxe."
+      },
+      {
+        "kind": "rule_quality",
+        "tick": 96,
+        "axis": "action_history",
+        "accepted": true,
+        "reason": "accepted_complete_sentence",
+        "literal_completion_prefix": "If the target ",
+        "text": "If the target  is the iron ore, mine it with the stone pickaxe."
+      },
+      {
+        "kind": "rule_quality",
+        "tick": 96,
+        "axis": "aim",
+        "accepted": true,
+        "reason": "accepted_complete_sentence",
+        "literal_completion_prefix": "If the target ",
+        "text": "If the target  is the iron ore, keep the crosshair on it and hold LB to mine it."
+      },
+      {
+        "kind": "rule_quality",
+        "tick": 96,
+        "axis": "range",
+        "accepted": true,
+        "reason": "accepted_complete_sentence",
+        "literal_completion_prefix": "If the target ",
+        "text": "If the target  is the iron ore, mine it with the stone pickaxe until it breaks."
+      },
+      {
+        "kind": "rule_quality",
+        "tick": 96,
+        "axis": "progress",
+        "accepted": true,
+        "reason": "accepted_complete_sentence",
+        "literal_completion_prefix": "If the target ",
+        "text": "If the target  is the iron ore block, keep the crosshair on it and hold LB to mine it."
+      },
+      {
+        "kind": "rule_quality",
+        "tick": 96,
+        "axis": "next_action",
+        "accepted": true,
+        "reason": "accepted_complete_sentence",
+        "literal_completion_prefix": "If the target ",
+        "text": "If the target  is the iron ore, mine it with the stone pickaxe."
+      },
+      {
+        "kind": "rule_quality",
+        "tick": 192,
+        "axis": "action_history",
+        "accepted": true,
+        "reason": "accepted_complete_sentence",
+        "literal_completion_prefix": "If the target ",
+        "text": "If the target  is the iron ore, keep the crosshair on it and hold LB to mine it."
+      },
+      {
+        "kind": "rule_quality",
+        "tick": 192,
+        "axis": "aim",
+        "accepted": true,
+        "reason": "accepted_complete_sentence",
+        "literal_completion_prefix": "If the target ",
+        "text": "If the target  is the iron ore, keep the crosshair on it and hold LB to mine it."
+      },
+      {
+        "kind": "rule_quality",
+        "tick": 192,
+        "axis": "range",
+        "accepted": true,
+        "reason": "accepted_complete_sentence",
+        "literal_completion_prefix": "If the target ",
+        "text": "If the target  is the iron ore, keep the crosshair on it and hold LB to mine it."
+      },
+      {
+        "kind": "rule_quality",
+        "tick": 192,
+        "axis": "progress",
+        "accepted": true,
+        "reason": "accepted_complete_sentence",
+        "literal_completion_prefix": "If the target ",
+        "text": "If the target  is the iron ore, keep the crosshair on it and hold LB to mine it."
+      },
+      {
+        "kind": "rule_quality",
+        "tick": 192,
+        "axis": "next_action",
+        "accepted": true,
+        "reason": "accepted_complete_sentence",
+        "literal_completion_prefix": "If the target ",
+        "text": "If the target  is the iron ore, keep the crosshair on it and hold LB to mine it."
+      }
+    ],
+    "historical_quality": [
+      {
+        "tick": 0,
+        "axis": "action_history",
+        "accepted_by_v2_contract": false,
+        "reason": "missing_condition"
+      },
+      {
+        "tick": 0,
+        "axis": "aim",
+        "accepted_by_v2_contract": false,
+        "reason": "missing_condition"
+      },
+      {
+        "tick": 0,
+        "axis": "range",
+        "accepted_by_v2_contract": false,
+        "reason": "missing_condition"
+      },
+      {
+        "tick": 0,
+        "axis": "progress",
+        "accepted_by_v2_contract": false,
+        "reason": "missing_condition"
+      },
+      {
+        "tick": 0,
+        "axis": "next_action",
+        "accepted_by_v2_contract": false,
+        "reason": "missing_condition"
+      },
+      {
+        "tick": 48,
+        "axis": "action_history",
+        "accepted_by_v2_contract": false,
+        "reason": "missing_condition"
+      },
+      {
+        "tick": 48,
+        "axis": "aim",
+        "accepted_by_v2_contract": false,
+        "reason": "missing_condition"
+      },
+      {
+        "tick": 96,
+        "axis": "range",
+        "accepted_by_v2_contract": false,
+        "reason": "missing_condition"
+      },
+      {
+        "tick": 96,
+        "axis": "progress",
+        "accepted_by_v2_contract": false,
+        "reason": "missing_condition"
+      },
+      {
+        "tick": 144,
+        "axis": "next_action",
+        "accepted_by_v2_contract": false,
+        "reason": "missing_condition"
+      },
+      {
+        "tick": 144,
+        "axis": "action_history",
+        "accepted_by_v2_contract": false,
+        "reason": "missing_condition"
+      },
+      {
+        "tick": 192,
+        "axis": "aim",
+        "accepted_by_v2_contract": false,
+        "reason": "missing_condition"
+      },
+      {
+        "tick": 192,
+        "axis": "range",
+        "accepted_by_v2_contract": false,
+        "reason": "missing_condition"
+      },
+      {
+        "tick": 240,
+        "axis": "progress",
+        "accepted_by_v2_contract": false,
+        "reason": "missing_condition"
+      },
+      {
+        "tick": 240,
+        "axis": "next_action",
+        "accepted_by_v2_contract": false,
+        "reason": "missing_condition"
+      }
+    ],
+    "snapshots": [
+      {
+        "tick": 0,
+        "pool": {
+          "action_history": {
+            "text": "If the target  is the iron ore, use the stone pickaxe to mine it.",
+            "updated_tick": 0,
+            "version": 1,
+            "attribution": "revision_input_window_not_claim_level",
+            "verified": false,
+            "possibly_truncated": false
+          },
+          "aim": {
+            "text": "If the target  is the iron ore block, keep the crosshair on it and hold LB to mine it.",
+            "updated_tick": 0,
+            "version": 1,
+            "attribution": "revision_input_window_not_claim_level",
+            "verified": false,
+            "possibly_truncated": false
+          },
+          "range": {
+            "text": "If the target  is the iron ore, approach with W and adjust aim to the ore.",
+            "updated_tick": 0,
+            "version": 1,
+            "attribution": "revision_input_window_not_claim_level",
+            "verified": false,
+            "possibly_truncated": false
+          },
+          "progress": {
+            "text": "If the target  is the iron ore block, mine it with the stone pickaxe until it breaks.",
+            "updated_tick": 0,
+            "version": 1,
+            "attribution": "revision_input_window_not_claim_level",
+            "verified": false,
+            "possibly_truncated": false
+          },
+          "next_action": {
+            "text": "If the target  is the iron ore, mine it with the stone pickaxe.",
+            "updated_tick": 0,
+            "version": 1,
+            "attribution": "revision_input_window_not_claim_level",
+            "verified": false,
+            "possibly_truncated": false
+          }
+        }
+      },
+      {
+        "tick": 96,
+        "pool": {
+          "action_history": {
+            "text": "If the target  is the iron ore, mine it with the stone pickaxe.",
+            "updated_tick": 96,
+            "version": 2,
+            "attribution": "revision_input_window_not_claim_level",
+            "verified": false,
+            "possibly_truncated": false
+          },
+          "aim": {
+            "text": "If the target  is the iron ore, keep the crosshair on it and hold LB to mine it.",
+            "updated_tick": 96,
+            "version": 2,
+            "attribution": "revision_input_window_not_claim_level",
+            "verified": false,
+            "possibly_truncated": false
+          },
+          "range": {
+            "text": "If the target  is the iron ore, mine it with the stone pickaxe until it breaks.",
+            "updated_tick": 96,
+            "version": 2,
+            "attribution": "revision_input_window_not_claim_level",
+            "verified": false,
+            "possibly_truncated": false
+          },
+          "progress": {
+            "text": "If the target  is the iron ore block, keep the crosshair on it and hold LB to mine it.",
+            "updated_tick": 96,
+            "version": 2,
+            "attribution": "revision_input_window_not_claim_level",
+            "verified": false,
+            "possibly_truncated": false
+          },
+          "next_action": {
+            "text": "If the target  is the iron ore, mine it with the stone pickaxe.",
+            "updated_tick": 96,
+            "version": 2,
+            "attribution": "revision_input_window_not_claim_level",
+            "verified": false,
+            "possibly_truncated": false
+          }
+        }
+      },
+      {
+        "tick": 192,
+        "pool": {
+          "action_history": {
+            "text": "If the target  is the iron ore, keep the crosshair on it and hold LB to mine it.",
+            "updated_tick": 192,
+            "version": 3,
+            "attribution": "revision_input_window_not_claim_level",
+            "verified": false,
+            "possibly_truncated": false
+          },
+          "aim": {
+            "text": "If the target  is the iron ore, keep the crosshair on it and hold LB to mine it.",
+            "updated_tick": 192,
+            "version": 3,
+            "attribution": "revision_input_window_not_claim_level",
+            "verified": false,
+            "possibly_truncated": false
+          },
+          "range": {
+            "text": "If the target  is the iron ore, keep the crosshair on it and hold LB to mine it.",
+            "updated_tick": 192,
+            "version": 3,
+            "attribution": "revision_input_window_not_claim_level",
+            "verified": false,
+            "possibly_truncated": false
+          },
+          "progress": {
+            "text": "If the target  is the iron ore, keep the crosshair on it and hold LB to mine it.",
+            "updated_tick": 192,
+            "version": 3,
+            "attribution": "revision_input_window_not_claim_level",
+            "verified": false,
+            "possibly_truncated": false
+          },
+          "next_action": {
+            "text": "If the target  is the iron ore, keep the crosshair on it and hold LB to mine it.",
+            "updated_tick": 192,
+            "version": 3,
+            "attribution": "revision_input_window_not_claim_level",
+            "verified": false,
+            "possibly_truncated": false
+          }
+        }
+      }
+    ]
+  },
+  "verification": [
+    {
+      "run": "baseline-1701",
+      "expected_policy_seed": 1701,
+      "steps_verified": 300,
+      "controls_verified": 300,
+      "success": true,
+      "first_success_step": 120,
+      "result_sha256": "faf4322848ead801e863423b8a1ac673cf7f337e3604b2d2fb09bc3772776220"
+    },
+    {
+      "run": "stable-v2-1701",
+      "expected_policy_seed": 1701,
+      "steps_verified": 300,
+      "controls_verified": 300,
+      "success": true,
+      "first_success_step": 97,
+      "result_sha256": "c126636eefffa644a58ffecfd446c653ea887204d69dc780e2c5d55ced47cef1"
+    },
+    {
+      "run": "stable-v21-1701",
+      "expected_policy_seed": 1701,
+      "steps_verified": 300,
+      "controls_verified": 300,
+      "success": true,
+      "first_success_step": 74,
+      "result_sha256": "41c762a57c1e203777625548f94340cddf1003fd008f019d68fa501434715499"
+    }
+  ],
+  "guidance_schedule": {
+    "config": {
+      "mode": "hybrid",
+      "refresh_ticks": 48,
+      "monitor_ticks": 24,
+      "cooldown_ticks": 24,
+      "stall_patience": 2,
+      "max_refreshes": 5,
+      "max_calls": 40,
+      "rule_tokens": 80,
+      "rubrics_per_refresh": 2
+    },
+    "publications": [
+      {
+        "kind": "applied",
+        "source_tick": 0,
+        "applied_at_tick": 20,
+        "candidate_version": 1,
+        "published_version": 1,
+        "age_ticks": 20,
+        "background_seconds": 7.175686264410615
+      },
+      {
+        "kind": "monitor_only",
+        "source_tick": 24,
+        "applied_at_tick": 28,
+        "candidate_version": 1,
+        "published_version": 1,
+        "age_ticks": 4,
+        "background_seconds": 0.25182914547622204
+      },
+      {
+        "kind": "applied",
+        "source_tick": 48,
+        "applied_at_tick": 60,
+        "candidate_version": 2,
+        "published_version": 2,
+        "age_ticks": 12,
+        "background_seconds": 3.5859158243983984
+      },
+      {
+        "kind": "monitor_only",
+        "source_tick": 72,
+        "applied_at_tick": 76,
+        "candidate_version": 2,
+        "published_version": 2,
+        "age_ticks": 4,
+        "background_seconds": 0.24256693571805954
+      },
+      {
+        "kind": "applied",
+        "source_tick": 96,
+        "applied_at_tick": 108,
+        "candidate_version": 3,
+        "published_version": 3,
+        "age_ticks": 12,
+        "background_seconds": 3.5513823702931404
+      },
+      {
+        "kind": "monitor_only",
+        "source_tick": 120,
+        "applied_at_tick": 124,
+        "candidate_version": 3,
+        "published_version": 3,
+        "age_ticks": 4,
+        "background_seconds": 0.23432644456624985
+      },
+      {
+        "kind": "applied",
+        "source_tick": 144,
+        "applied_at_tick": 156,
+        "candidate_version": 4,
+        "published_version": 4,
+        "age_ticks": 12,
+        "background_seconds": 3.5352654941380024
+      },
+      {
+        "kind": "monitor_only",
+        "source_tick": 168,
+        "applied_at_tick": 172,
+        "candidate_version": 4,
+        "published_version": 4,
+        "age_ticks": 4,
+        "background_seconds": 0.26332974061369896
+      },
+      {
+        "kind": "applied",
+        "source_tick": 192,
+        "applied_at_tick": 204,
+        "candidate_version": 5,
+        "published_version": 5,
+        "age_ticks": 12,
+        "background_seconds": 3.4919089004397392
+      },
+      {
+        "kind": "monitor_only",
+        "source_tick": 216,
+        "applied_at_tick": 220,
+        "candidate_version": 5,
+        "published_version": 5,
+        "age_ticks": 4,
+        "background_seconds": 0.23781952634453773
+      },
+      {
+        "kind": "applied",
+        "source_tick": 240,
+        "applied_at_tick": 252,
+        "candidate_version": 6,
+        "published_version": 6,
+        "age_ticks": 12,
+        "background_seconds": 3.3953617326915264
+      },
+      {
+        "kind": "drain",
+        "seconds": 0.00012833252549171448
+      }
+    ],
+    "revision_events": [
+      {
+        "kind": "revision",
+        "tick": 0,
+        "version": 1,
+        "reason": "initial",
+        "accepted": [
+          "action_history",
+          "aim",
+          "range",
+          "progress",
+          "next_action"
+        ],
+        "rejected": [],
+        "changed": true,
+        "guidance_sha256": "da1760611e76cf1f28a215c807e8f956d43709b0ae33e7bcf62fa6e13d806121"
+      },
+      {
+        "kind": "revision",
+        "tick": 48,
+        "version": 2,
+        "reason": "interval",
+        "accepted": [
+          "action_history",
+          "aim"
+        ],
+        "rejected": [],
+        "changed": true,
+        "guidance_sha256": "b40b926105c1e9643aa4fd857d185529fe180f2025dc74cc7c1adff0e51a68a8"
+      },
+      {
+        "kind": "revision",
+        "tick": 96,
+        "version": 3,
+        "reason": "interval",
+        "accepted": [
+          "range",
+          "progress"
+        ],
+        "rejected": [],
+        "changed": true,
+        "guidance_sha256": "30e06f6680d619eb4eda28f4999a5a7b27962a4c0c24f318ebe1c8d9b1cbda1d"
+      },
+      {
+        "kind": "revision",
+        "tick": 144,
+        "version": 4,
+        "reason": "interval",
+        "accepted": [
+          "next_action",
+          "action_history"
+        ],
+        "rejected": [],
+        "changed": true,
+        "guidance_sha256": "fc7e554bd05757616f6d8d64864dfe48c1aa5a6fb1044898370404f74202523c"
+      },
+      {
+        "kind": "revision",
+        "tick": 192,
+        "version": 5,
+        "reason": "interval",
+        "accepted": [
+          "aim",
+          "range"
+        ],
+        "rejected": [],
+        "changed": false,
+        "guidance_sha256": "fc7e554bd05757616f6d8d64864dfe48c1aa5a6fb1044898370404f74202523c"
+      },
+      {
+        "kind": "revision",
+        "tick": 240,
+        "version": 6,
+        "reason": "interval",
+        "accepted": [
+          "progress",
+          "next_action"
+        ],
+        "rejected": [],
+        "changed": false,
+        "guidance_sha256": "fc7e554bd05757616f6d8d64864dfe48c1aa5a6fb1044898370404f74202523c"
+      }
+    ],
+    "frequency_optimality_tested": false,
+    "report_pages": [
+      9,
+      10
+    ]
+  }
+}

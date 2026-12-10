@@ -1,0 +1,27 @@
+\documentclass[11pt,border=15pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+
+\begin{document}
+\begin{minipage}{530pt}
+{\Large\bfseries MCU Baseline Replication Results}\par
+\vspace{8pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule
+\textbf{Task} & \textbf{STEVE-1} & \textbf{JarvisVLA} & \textbf{GameScaling-2B-S1} \\
+\midrule
+Collect Wood  & \textbf{92.0\% (46/50)} & 40.0\% (20/50) & 82.0\% (41/50) \\
+Collect Dirt  & \textbf{60.0\% (30/50)} & 10.0\% (5/50) & 20.0\% (10/50) \\
+Hunt Pigs     &  0.0\% (0/50)  & 32.0\% (16/50) & \textbf{38.0\% (19/50)} \\
+Mine Iron Ore &  8.0\% (4/50)  & 60.0\% (30/50) & \textbf{74.0\% (37/50)} \\
+Combat Spiders & 0.0\% (0/50)  & \textbf{46.0\% (23/50)} & 34.0\% (17/50) \\
+\midrule
+\textbf{Overall} & \textbf{32.0\% (80/250)} & \textbf{37.6\% (94/250)} & \textbf{49.6\% (124/250)} \\
+\bottomrule
+\end{tabular*}\par
+\vspace{7pt}
+{\small Completion rate (successful episodes / evaluated episodes).}
+\end{minipage}
+\end{document}

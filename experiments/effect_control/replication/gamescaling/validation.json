@@ -1,0 +1,74 @@
+{
+  "verified_at_utc": "2026-12-01T00:35:54Z",
+  "fresh_environment": {
+    "python": "3.10.12",
+    "pip_check_passed": true,
+    "torch": "2.6.0+cu124",
+    "inference_transformers": "5.14.1",
+    "installation_from_lock_files": true
+  },
+  "protocol_tests_passed": 24,
+  "original_reference": {
+    "verified_episodes": 5,
+    "verified_steps": 1500,
+    "verified_decoded_actions": 1500,
+    "successes": 2
+  },
+  "all_scenes_preflight": {
+    "checked_scenes": 250,
+    "engine_and_archives_verified": true
+  },
+  "live_validation": {
+    "completed_tasks": 5,
+    "completed_episodes": 5,
+    "verified_steps": 1500,
+    "rows": [
+      {
+        "scene_id": "collect_wood-s0001",
+        "task_id": "collect_wood",
+        "steps": 300,
+        "decisions": 75,
+        "success": false,
+        "invalid_generations": 0,
+        "initial_state_matched": true
+      },
+      {
+        "scene_id": "collect_dirt-s0001",
+        "task_id": "collect_dirt",
+        "steps": 300,
+        "decisions": 75,
+        "success": false,
+        "invalid_generations": 0,
+        "initial_state_matched": true
+      },
+      {
+        "scene_id": "hunt_pigs-s0001",
+        "task_id": "hunt_pigs",
+        "steps": 300,
+        "decisions": 75,
+        "success": true,
+        "invalid_generations": 0,
+        "initial_state_matched": true
+      },
+      {
+        "scene_id": "mine_iron_ore-s0001",
+        "task_id": "mine_iron_ore",
+        "steps": 300,
+        "decisions": 75,
+        "success": false,
+        "invalid_generations": 0,
+        "initial_state_matched": true
+      },
+      {
+        "scene_id": "combat_spiders-s0001",
+        "task_id": "combat_spiders",
+        "steps": 300,
+        "decisions": 75,
+        "success": true,
+        "invalid_generations": 0,
+        "initial_state_matched": true
+      }
+    ]
+  },
+  "original_baseline_outcomes_modified": false
+}

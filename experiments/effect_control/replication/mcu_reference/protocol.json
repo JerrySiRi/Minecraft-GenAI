@@ -1,0 +1,45 @@
+{
+  "action_repeat": 1,
+  "advance_after_each_batch": "continue automatically after technical validation within budget",
+  "batch_unit": "20 paired task scenes, four per task",
+  "budget": {
+    "external_judge_usd_max": 0,
+    "gcp_usd_max": 190.0
+  },
+  "early_stop_on_success": false,
+  "master_seed": 20261126,
+  "max_steps": 300,
+  "mcu_revision": "9321ac9e4d1f4b23e1f444b65567ababcf79985c",
+  "model_executions_per_batch": 40,
+  "model_order": "alternate per scene and task; both models finish a scene before next scene",
+  "models": [
+    "steve",
+    "jarvis"
+  ],
+  "pilot_batches": 5,
+  "scene_selection": "environment preconditions only; never model success",
+  "scenes_per_batch": 20,
+  "scoring": {
+    "collection": "newly mined AND newly picked up AND inventory gain, excluding recycled supplies, >= 1",
+    "combat": "player kill counter for target increases by >= 1",
+    "partial": "mining, pickup, damage and kill deltas reported separately",
+    "primary": "project_event_success_rate; no VLM judge"
+  },
+  "target_scenes_per_task": 200,
+  "task_sha256": {
+    "collect_dirt": "21fff7ce095128a7487f1821f1af2f062124b56be004372e319ed9bd3f4e792e",
+    "collect_wood": "43d8b47e9acac10a92c8db74f34bf04896bd3d57dbc090badfa4d69221d94258",
+    "combat_spiders": "d3297feb2a849defa38cf61ec165dc7b865d641bad05b8d16ee55a0adb78b5a0",
+    "hunt_pigs": "d886261928aee8fa7cb287af9048830ed469bd8ac04049e7f02ff36a1952666f",
+    "mine_iron_ore": "49a6396dc868bf902823a4c6db0a71736525fcb3d7baf12b8103461a33af639d"
+  },
+  "tasks": [
+    "collect_wood",
+    "collect_dirt",
+    "hunt_pigs",
+    "mine_iron_ore",
+    "combat_spiders"
+  ],
+  "version": "mcu-simple5-event-v1-batch20",
+  "world_seed_rule": "SHA256(':'.join(master_seed, version, 'world', task, index, candidate)); first four bytes big-endian & 0x7fffffff"
+}

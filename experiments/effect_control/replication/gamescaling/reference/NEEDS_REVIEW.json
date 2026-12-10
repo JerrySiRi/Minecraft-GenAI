@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-30T06:50:47Z",
+  "plan": "gamescaling-mcu50-fixed-scenes-v1",
+  "scenes": [
+    "hunt_pigs-s0009",
+    "collect_wood-s0011"
+  ],
+  "error": "Archived initial state did not match on retries"
+}

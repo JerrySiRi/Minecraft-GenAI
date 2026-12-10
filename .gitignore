@@ -194,3 +194,12 @@ logs
 # vibe coding
 cn_docs/
 temp/
+
+# Local GameScaling reproduction assets and results.
+.venv-gamescaling/
+.gamescaling-hf5/
+.gamescaling-s1/
+.mcu-assets/
+mcu-archive/
+runs/
+!experiments/effect_control/replication/gamescaling/settings.json

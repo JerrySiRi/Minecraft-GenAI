@@ -1,0 +1,71 @@
+{
+  "model": {
+    "repo": "THUSI-Lab/GameScaling-2B-S1",
+    "revision": "bac02003713b7f800e03780404108f7d1b72472b",
+    "dtype": "bfloat16",
+    "attention": "sdpa",
+    "adapter": null
+  },
+  "input": {
+    "render_size": [
+      640,
+      360
+    ],
+    "model_image_size": [
+      448,
+      252
+    ],
+    "format": "JPEG",
+    "quality": 90,
+    "resize": "cv2.INTER_LINEAR",
+    "image_history": 3,
+    "action_history": 2,
+    "task_text": "mcu_tasks/<task>.yaml:text",
+    "reasoning_prefill": "<think>\n\n</think>\n\n"
+  },
+  "generation": {
+    "do_sample": true,
+    "temperature": 0.9,
+    "top_p": 0.99,
+    "top_k": 0,
+    "max_new_tokens": 128,
+    "stop_strings": [
+      "<|action_end|>"
+    ],
+    "seed": "seed_for(policy, task, index, gamescaling-2b-s1) + from_step"
+  },
+  "action": {
+    "native_steps_per_packet": 4,
+    "packet_milliseconds": 200,
+    "yaw_scale": 0.192,
+    "pitch_scale": 0.108,
+    "resample_substeps": true,
+    "invalid_generation": "execute four no-op actions"
+  },
+  "evaluation": {
+    "native_steps": 300,
+    "model_calls": 75,
+    "early_stop_on_success": false,
+    "rounds": 50,
+    "scenes_per_task": 50,
+    "manifest_sha256": "e118e46bafed72db846507467c6068a6e80cde44f91fd0834aafdebab353d2ae",
+    "protocol_sha256": "f7802336dbf9dbad082933e8abad977af58341769cf527542eb66b6bd0575e16"
+  },
+  "upstream": {
+    "repository": "THUSI-Lab/GameScaling",
+    "commit": "b9c856bc6d8d1c499b8db1c8b9b406cad1dd83fe",
+    "decoder_path": "evaluation/openha_minecraft/openagents/agents/utils/action_mapping.py"
+  },
+  "engine": {
+    "repo": "CraftJarvis/SimulatorEngine",
+    "revision": "48d4809cfddc7e2b85295e8c39b3c5e8c6d46ae7",
+    "filename": "engine.zip",
+    "jar_sha256": "ec966a21a7bfc82ce56c4980649dc351254d4bb4d69ab08f5f836f1aa02afe30"
+  },
+  "deployment_files": {
+    "../mcu_gamescaling_smoke.py": "4090ae31dae53fbe14f406a3a820f6a209b68eccbc546cd8163782de64359edd",
+    "inference.py": "fb7d455acf1e318f7b6f4d3095df7596b704063fb370359901b82b294a0bd238",
+    "prompt.txt": "2a6ac807fa3998e58c99c36f29e1bb73c51f2411faef848af14f69c85f26085e",
+    "vendor/action_mapping.py": "ac93c3ed49e684a57a9835f086915594c7d6af84edf206deb493501214d12c06"
+  }
+}

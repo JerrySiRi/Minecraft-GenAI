@@ -1,0 +1,5 @@
+GameScaling action decoder, copied without modification from the deployed run.
+Upstream: https://github.com/THUSI-Lab/GameScaling
+Commit: b9c856bc6d8d1c499b8db1c8b9b406cad1dd83fe
+Path: evaluation/openha_minecraft/openagents/agents/utils/action_mapping.py
+License: Apache-2.0; see LICENSE.GameScaling.
